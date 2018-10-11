@@ -22,3 +22,9 @@ Docker installation, but installing Docker requires root, so we have made
 AMRFinder also compatible with uDocker and included instructions for uDocker
 installation as well. AMRFinder runs considerably slower under uDocker than 
 Docker.
+
+See the [[Installation Instructions|Installing AMRFinder]] for details.
+
+## Help
+
+If you have questions that are not answered here please email us at pd_help@ncbi.nlm.nih.gov
