@@ -1,6 +1,6 @@
 # Quick start
 
-These instructions assume that you have python, pip, and docker installed. We provide more details about how to install these prerequisites below. 
+These instructions assume that you have python, pip, and docker installed. We provide more details about how to install these prerequisites on the [[Installing AMRFinder page|Installing-AMRFinder]]. 
 
 ```shell
 ~$ virtualenv --python=python2 ~/cwl
