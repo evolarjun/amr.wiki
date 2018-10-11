@@ -13,6 +13,9 @@ to search protein sequences for AMR genes along with a hierarchical tree of
 gene families to classify and name novel sequences. With nucleotide sequences
 it uses BLASTX translated searches and the hierarchical tree of gene families.
 
+[[Running AMRFinder]]  
+[[Methods]]  
+
 ## Installation
 
 To run AMRFinder you will need Linux, Docker, and CWL (Common Workflow
@@ -27,4 +30,4 @@ See the [[Installation Instructions|Installing AMRFinder]] for details.
 
 ## Help
 
-If you have questions that are not answered here please email us at pd_help@ncbi.nlm.nih.gov
+If you have questions that are not answered here please email us at pd-help@ncbi.nlm.nih.gov
