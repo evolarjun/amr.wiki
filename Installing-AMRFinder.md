@@ -171,3 +171,34 @@ invoke amrfinder:
 source $HOME/cwl/bin/activate   # activate virtualenv
 $HOME/amr_finder/amrfinder $@
 ```
+
+### Testing your installation
+
+A small set of test data are included with AMRFinder just to make sure things
+are working
+
+```shell
+~$ source cwl/bin/activate   # to enter the virtualenv
+(cwl) ~$ cd amr_finder
+(cwl) ~$ ./amrfinder -p test_prot.fa -g test_prot.gff
+```
+You should see something like:
+
+    Target identifier  Contig id Start Stop Strand Gene symbol Protein name                         Method  Target lengthReference protein length % Coverage of reference protein % Identity to reference protein Alignment length Accession of closest protein Name of closest protein HMM id                                                              HMM description
+    blaOXA-436_partial contig1    4001 4699      + blaOXA      OXA-48 family class D beta-lactamase PARTIAL                                   233                             265                           87.92           100.00                          233 WP_058842180.1          OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436 NF000387.2      OXA-48 family class D beta-lactamase
+    blaPDC-114_blast   contig1    2001 3191      + blaPDC      PDC family class C beta-lactamase    BLAST                                     397                             397                          100.00            99.75                          397 WP_061189306.1          class C beta-lactamase PDC-114                                      NF000422.2      PDC family class C beta-lactamase
+    blaTEM-156         contig1       1  858      + blaTEM-156  class A beta-lactamase TEM-156       ALLELE                                    286                             286                          100.00           100.00                          286 WP_061158039.1          class A beta-lactamase TEM-156                                      NF000531.2      TEM family class A beta-lactamase
+    vanG               contig1    5001 6047      + vanG        D-alanine--D-serine ligase VanG      EXACT                                     349                             349                          100.00           100.00                          349 WP_063856695.1          D-alanine--D-serine ligase VanG                                     NF000091.3      D-alanine--D-serine ligase VanG
+
+
+```shell
+~$ ./amrfinder -n test_dna.fa
+```
+
+You should see something like:
+
+    Target identifier      Contig id              Start Stop Strand Gene symbol Protein name                                Method Target lengthReference protein length % Coverage of reference protein % Identity to reference protein Alignment length Accession of closest protein Name of closest protein                                             HMM id                          HMM description
+    blaOXA-436_partial_cds blaOXA-436_partial_cds   101  802      + blaOXA      OXA-48 family class D beta-lactamasePARTIAL    234                                   265                           88.30                          100.00              234 WP_058842180.1               OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436 NF000387.2                      OXA-48 family class D beta-lactamase
+    blaPDC-114_blast       blaPDC-114_blast           1 1191      + blaPDC      PDC family class C beta-lactamase            BLAST                                   397                             397                          100.00            99.75 397                          WP_061189306.1                                                      class C beta-lactamase PDC-114  NF000422.2                           PDC family class C beta-lactamase
+    blaTEM-156             blaTEM-156               101  958      + blaTEM-156  class A beta-lactamase TEM-156              ALLELE                                   286                             286                          100.00           100.00 286                          WP_061158039.1                                                      class A beta-lactamase TEM-156  NF000531.2                           TEM family class A beta-lactamase
+    vanG                   vanG                     101 1147      + vanG        D-alanine--D-serine ligase VanG              EXACT                                   349                             349                          100.00           100.00 349                          WP_063856695.1                                                      D-alanine--D-serine ligase VanG NF000091.3                           D-alanine--D-serine ligase VanG
