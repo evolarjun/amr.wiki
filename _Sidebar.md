@@ -1,7 +1,8 @@
 
-### [[Home]]  
-### [[Quick start]]  
-### [[Installing AMRFinder]]  
-### [[Running AMRFinder]]  
-### [[Methods]]  
-### [[Licenses]]
+**[[Home]]**  
+**[[Quick start]]**  
+**[[Installing AMRFinder]]**  
+**[[Running AMRFinder]]**  
+**[[Methods]]**  
+**[[Licenses]]**  
+ 
