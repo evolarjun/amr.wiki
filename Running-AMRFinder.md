@@ -63,6 +63,13 @@ Fields:
 - HMM id - Accession for the HMM
 - HMM description - The family name associated with the HMM
 
+## Common errors and what they mean
+
+### If parameters --prot and --nucleotide are present then parameter --gff must be present
+### Protein id "<protein id>" is not in the .gff-file
+
+To automatically combine overlapping results from protein and nucleotide searches the coordinates of the protein in the assembly contigs must be indicated by the GFF file. This requires a GFF file where the value of the 'Name=' variable of the 9th field in the GFF must match the identifier in the protein FASTA file (everything between the '>' and the first whitespace character on the defline).
+
 ## Known Issues
 
 Handling of fusion genes is still under active development. Currently they are
