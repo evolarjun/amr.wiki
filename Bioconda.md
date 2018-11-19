@@ -10,7 +10,7 @@ First, install Bioconda. The full instructions may be found at the [Bioconda sit
 ~$ conda config --add channels bioconda
 ~$ conda config --add channels conda-forge
 ~$ conda install blast hmmer git cwltool pyyaml
-~$ curl -s ftp.ncbi.nlm.nih.gov/pub/slottad/amr_binaries.tgz | tar xvz -C $HOME/tmp/miniconda3/bin
+~$ curl -s ftp.ncbi.nlm.nih.gov/pub/slottad/amr_binaries.tgz | tar xvz -C $HOME/miniconda3/bin
 ~$ git clone https://github.com/ncbi/amr.git
 ~$ cd amr
 ~/amr$ ./amrfinder -p test_prot.fa
