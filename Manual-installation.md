@@ -29,7 +29,7 @@ AMRFinder also requires the Net::FTP module, to confirm it's installed run:
 perldoc -lm Net::FTP
 ```
 
-### Installation
+# Installation
 
 1. Download AMRFinder:
 ```
