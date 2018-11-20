@@ -22,6 +22,6 @@ Download and test AMRFinder
 ```bash
 ~$ mkdir amr && cd amr
 ~/amr$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v1.0.tgz | tar xvz 
-~/amr$ ./amrfinder -U
-~/amr$ ./amrfinder -p test_prot.fa
+~/amr$ ./amrfinder.pl -U
+~/amr$ ./amrfinder.pl -p test_prot.fa
 ```
