@@ -7,13 +7,27 @@ Manual installation is available for people who have all prerequisites (BLAST, H
 Executables must be in your path for AMRFinder to work. Code is included below to verify that all of the prerequisites are in your path.
 
 ### [HMMER](http://hmmer.org/)
-To make sure HMMER is working and in your path try running `hmmsearch -h`. 
+To make sure HMMER is working and in your path try running:
+```
+hmmsearch -h
+``` 
 
 ### [BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/)
-To make sure blast is in your path try running `blastp -version`. See the link above for installation instructions.
+To make sure blast is in your path try running:
+```
+blastp -version
+```
+See the link above for installation instructions.
 
 ### [Perl](https://www.perl.org/)
-To make sure perl is installed and in your path try running `perl -v`. AMRFinder also requires the Net::FTP module, run `perldoc -lm Net::FTP` to confirm it is installed.
+To make sure perl is installed and in your path try running: 
+```
+perl -v
+``` 
+AMRFinder also requires the Net::FTP module, to confirm it's installed run:
+```
+perldoc -lm Net::FTP
+```
 
 ### Installation
 
