@@ -17,10 +17,11 @@ Then use conda to install the prerequisites
 ~$ conda install -y blast hmmer perl
 ```
 
-Now download and test AMRFinder
+Download and test AMRFinder
 
 ```bash
 ~$ mkdir amr && cd amr
-~/amr$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.0/amrfinder_binaries_v1.0.tgz | tar xvz 
+~/amr$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v1.0.tgz | tar xvz 
+~/amr$ ./amrfinder -U
 ~/amr$ ./amrfinder -p test_prot.fa
 ```
