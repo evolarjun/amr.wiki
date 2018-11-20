@@ -1,4 +1,4 @@
-# Installing via bioconda
+# Installing via Bioconda
 
 First, install Bioconda. The full instructions may be found at the [Bioconda site](https://bioconda.github.io/). However, here is a synopsis:
 
@@ -9,9 +9,8 @@ First, install Bioconda. The full instructions may be found at the [Bioconda sit
 ~$ conda config --add channels defaults
 ~$ conda config --add channels bioconda
 ~$ conda config --add channels conda-forge
-~$ conda install blast hmmer git cwltool pyyaml
-~$ curl -s ftp.ncbi.nlm.nih.gov/pub/slottad/amr_binaries.tgz | tar xvz -C $HOME/miniconda3/bin
-~$ git clone https://github.com/ncbi/amr.git
-~$ cd amr
+~$ conda install -y blast hmmer perl
+~$ mkdir amr && cd amr
+~/amr$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.0/amrfinder_binaries_v1.0.tgz | tar xvz 
 ~/amr$ ./amrfinder -p test_prot.fa
 ```
