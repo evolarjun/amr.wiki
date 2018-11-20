@@ -20,7 +20,7 @@ To make sure perl is installed and in your path try running `perl -v`. AMRFinder
 1. Download AMRFinder:
 ```
 mkdir amrfinder && cd amrfinder
-curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.0/amrfinder_binaries_v1.0.tgz | tar xvz`
+curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v1.0.tgz | tar xvz
 ```
 
 2. Download the latest database version
