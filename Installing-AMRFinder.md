@@ -30,17 +30,16 @@ With bioconda the three prerequisites can be installed in one command
 # Installing AMRFinder
 
 ```bash
-~$ mkdir amr && cd amr
+~$ mkdir amrfinder && cd amrfinder
 ~/amr$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v1.0.tgz | tar xvz
-~/amr$ ./amrfinder.pl -U
-~/amr$ ./amrfinder.pl -p test_prot.fa
+~/amrfinder$ ./amrfinder.pl -U
+~/amrfinder$ ./amrfinder.pl -p test_prot.fa
 ```
-
 
 # Testing your installation
 
 ```bash
-~/amr$ ./amrfinder.pl -p test_prot.fa
+~/amrfinder$ ./amrfinder.pl -p test_prot.fa
 ```
 
 You should see something like:
@@ -54,7 +53,7 @@ You should see something like:
 
 
 ```shell
-~$ ./amrfinder -n test_dna.fa
+~amrfinder$ ./amrfinder -n test_dna.fa
 ```
 
 You should see something like:
@@ -68,7 +67,7 @@ You should see something like:
 
 # Troubleshooting
 
-To run AMRFinder all of the prerequisites must be installed and in your PATH.
+To run AMRFinder all of the prerequisites must be installed and in your PATH. We also recommend placing the AMRFinder executables in your path (e.g., `export PATH=~/amrfinder`)
 
 ## Testing the prerequisites
 
