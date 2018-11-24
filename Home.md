@@ -7,15 +7,9 @@ antimicrobial resistance genes in protein or nucleotide sequences.
 
 ## Installation
 
-To run AMRFinder you will need Linux, Docker, and CWL (Common Workflow
-Language). We provide instructions here for two installation modes. One
-using Docker and the other using the docker emulator uDocker. We recommend the
-Docker installation, but installing Docker requires root, so we have made
-AMRFinder also compatible with uDocker and included instructions for uDocker
-installation as well. AMRFinder runs considerably slower under uDocker than 
-Docker.
+AMRFinder requires BLAST, HMMER, and perl. We provide instructions using BioConda to install the prerequisites (and eventually AMRFinder).
 
-See the [[Installation Instructions|Installing AMRFinder]] for details.
+[[Installation Instructions|Installing AMRFinder]]
 
 ## Mechanism
 
