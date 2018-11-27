@@ -24,4 +24,4 @@ it uses BLASTX translated searches and the hierarchical tree of gene families.
 
 ## Help
 
-If you have questions that are not answered here please email us at pd-help@ncbi.nlm.nih.gov
+Note that this version of AMRFinder is an alpha version. If you have any questions about or experience problems running AMRFinder, please contact pd-help@ncbi.nlm.nih.gov.
