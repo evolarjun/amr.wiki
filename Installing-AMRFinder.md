@@ -92,3 +92,6 @@ AMRFinder also requires the Net::FTP module to download the AMRFinder database, 
 ```
 perldoc -lm Net::FTP
 ```
+
+## Email
+If you are still having trouble installing AMRFinder let us know by emailing us at pd-help@ncbi.nlm.nih.gov, and we'll do what we can to help.
