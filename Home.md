@@ -1,4 +1,4 @@
-# NCBI Antimicrobial Resistance Gene Finder (alpha)
+# NCBI Antimicrobial Resistance Gene Finder (AMRFinder)
 
 ## Overview
 
