@@ -31,7 +31,7 @@ With bioconda the three prerequisites can be installed in one command
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amr$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v1.0.tgz | tar xvz
+~/amr$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.01/amrfinder_binaries_v1.01.tar.gz | tar xvz
 ~/amrfinder$ ./amrfinder.pl -U
 ~/amrfinder$ ./amrfinder.pl -p test_prot.fa
 ```
