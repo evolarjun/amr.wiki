@@ -4,7 +4,7 @@ AMRFinder requires HMMER, BLAST+, and perl. And we provide binaries for Linux. T
 
 # Prerequisites
 
-We recommend using Bioconda to install the prerequisites and provide instructions for how to do that below. The executables for [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [Perl](https://www.perl.org/) will need to be in your path. See the [Troubleshooting](#Troubleshooting) section below to test them.
+We recommend using Bioconda to install the prerequisites and provide instructions for how to do that below. The executables for [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [Perl](https://www.perl.org/) will need to be in your path. See the [Troubleshooting](#Troubleshooting) section below to test them.  Note, it's not a prerequisite, but these instructions use Borne shell style syntax (e.g., that from bash). If you're using another shell syntax you might have to modify them slightly.
 
 ## Bioconda
 
@@ -31,7 +31,7 @@ With bioconda the three prerequisites can be installed in one command
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amr$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.02/amrfinder_binaries_v1.02.tar.gz | tar xvz
+~/amrfinder$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.02/amrfinder_binaries_v1.02.tar.gz | tar xvz
 ~/amrfinder$ ./amrfinder.pl -U
 ~/amrfinder$ ./amrfinder.pl -p test_prot.fa
 ```
