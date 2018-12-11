@@ -42,7 +42,7 @@ With bioconda the three prerequisites can be installed in one command
 ~/amrfinder$ ./amrfinder.pl -p test_prot.fa
 ```
 
-You should see something like [test_prot.expected](https://github.com/ncbi/amr/test_prot.expected)
+You should see something like [test_prot.expected](https://github.com/ncbi/amr/blob/master/test_prot.expected)
 
     Target identifier	Gene symbol	Protein name	Method	Target length	Reference protein length	% Coverage of reference protein	% Identity to reference protein	Alignment length	Accession of closest protein	Name of closest protein	HMM id	HMM description
     blaOXA-436_partial	blaOXA	OXA-48 family class D beta-lactamase	PARTIAL	233	265	87.92	100.00	233	WP_058842180.1	OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436	NF000387.2	OXA-48 family class D beta-lactamase
@@ -55,7 +55,7 @@ You should see something like [test_prot.expected](https://github.com/ncbi/amr/t
 ~amrfinder$ ./amrfinder -n test_dna.fa
 ```
 
-You should see something like [test_dna.expected](https://github.com/ncbi/amr/test_dna.expected)
+You should see something like [test_dna.expected](https://github.com/ncbi/amr/blob/master/test_dna.expected)
 
 
     Target identifier	Contig id	Start	Stop	Strand	Gene symbol	Protein name	Method	Target length	Reference protein length	% Coverage of reference protein	% Identity to reference protein	Alignment length	Accession of closest protein	Name of closest protein	HMM id	HMM description
