@@ -1,6 +1,6 @@
 # Installation Summary
 
-AMRFinder requires HMMER, BLAST+, and perl. And we provide binaries for Linux. The source code is also available if you want to [[compile it yourself|Compile-AMRFinder-from-source]], though we haven't extensively tested compiling AMRFinder on other systems.
+AMRFinder requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available if you want to [[compile it yourself|Compile-AMRFinder-from-source]], though we haven't extensively tested compiling AMRFinder on other systems and aren't supporting non-Linux systems at this time.
 
 # Prerequisites
 
