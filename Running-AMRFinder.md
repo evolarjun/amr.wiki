@@ -11,16 +11,18 @@ flags.
 
 ## Input file formats
 
-`-p <protein_fasta>` and `-n <nucleotide_fasta>`:
+`-p <protein_fasta>` and `-n <nucleotide_fasta>`
+
 FASTA files are in standard format. The identifiers reported in the output are
-the first non-whitespace characters on the defline.
+the first non-whitespace characters on the defline. Example: [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa) or [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa).
 
 `-g <gff_file>`
+
 GFF files are used to get sequence coordinates for AMRFinder hits from protein
 sequence. The identifier from the identifier from the FASTA file is matched up
-with the 'Name=' attribute from field 9 in the GFF file. See test_prot.gff for
-a simple example. (e.g., `amrfinder -p test_prot.fa -g test_prot.gff` should
-result in the sample output shown below)
+with the 'Name=' attribute from field 9 in the GFF file. See [`test_prot.gff`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) for
+a simple example. 
+
 
 ## Output format
 
@@ -29,7 +31,13 @@ on the options `-p`, `-n`, and `-g`. Protein searches with gff files (`-p
 <file.fa> -g <file.gff>` and translated dna searches (`-n <file.fa>`) will also 
 include contig, start, and stop columns. 
 
-A sample AMRFinder report:
+For example:
+
+`amrfinder -p `[`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa)` -g `[`test_prot.gff`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) 
+
+Should
+result in the sample output shown below and in [`test_prot.expected`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.expected).
+
 
     Target identifier  Contig id Start Stop Strand Gene symbol Protein name                                   Method  Target length Reference protein length % Coverage of reference protein % Identity to reference protein Alignment length Accession of closest protein Name of closest protein                                             HMM id     HMM description
     blaOXA-436_partial contig1    4001 4699      + blaOXA      OXA-48 family class D beta-lactamase           PARTIAL           233                      265                           87.92                          100.00              233 WP_058842180.1               OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436 NF000387.2 OXA-48 family class D beta-lactamase
