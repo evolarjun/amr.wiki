@@ -1,0 +1,29 @@
+# NCBI Antimicrobial Resistance Gene Finder (AMRFinder)
+
+## Overview
+
+This software and the accompanying database are designed to find acquired
+antimicrobial resistance genes in protein or nucleotide sequences.
+
+## Installation
+
+AMRFinder requires BLAST, HMMER, and perl. We provide instructions using BioConda to install the prerequisites (and eventually AMRFinder).
+
+[[Installation Instructions|Installing AMRFinder]]
+
+## Mechanism
+
+AMRFinder can be run in two modes with protein sequence as input or with DNA
+sequence as input. When run with protein sequence it uses both BLASTP and HMMER
+to search protein sequences for AMR genes along with a hierarchical tree of
+gene families to classify and name novel sequences. With nucleotide sequences
+it uses BLASTX translated searches and the hierarchical tree of gene families.
+
+[[Running AMRFinder]]  
+[[Methods]]  
+
+## Help
+
+Note that this version of AMRFinder is an alpha version. If you have any questions about or experience problems running AMRFinder, please contact pd-help@ncbi.nlm.nih.gov.
+
+[[Licenses]]
