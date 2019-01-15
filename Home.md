@@ -24,6 +24,9 @@ it uses BLASTX translated searches and the hierarchical tree of gene families.
 
 ## Help
 
+[Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-announce) to get updates when we release new versions of
+the software or database. This is a low-traffic list.
+
 Note that this version of AMRFinder is an alpha version. If you have any questions about or experience problems running AMRFinder, please contact pd-help@ncbi.nlm.nih.gov.
 
 [[Licenses]]
