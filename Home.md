@@ -21,6 +21,7 @@ it uses BLASTX translated searches and the hierarchical tree of gene families.
 
 [[Running AMRFinder]]  
 [[Methods]]  
+[[AMRFinder database]]
 
 ## Help
 
