@@ -1,8 +1,8 @@
 
 **[[Home]]**  
 **[[Installing AMRFinder]]**  
-**[[Running AMRFinder]]** 
-**[[AMRFinder database]]** 
+**[[Running AMRFinder]]**  
+**[[AMRFinder database]]**   
 **[[Methods]]**  
 **[[Licenses]]**  
  
