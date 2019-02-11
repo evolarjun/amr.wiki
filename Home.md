@@ -9,7 +9,8 @@ antimicrobial resistance genes in protein or nucleotide sequences.
 
 AMRFinder requires BLAST, HMMER, and perl. We provide instructions using BioConda to install the prerequisites (and eventually AMRFinder).
 
-[[Installation Instructions|Installing AMRFinder]]
+[[Standard installation instructions|Installing AMRFinder]]  
+[[Compile AMRFinder from source]]
 
 ## Mechanism
 
