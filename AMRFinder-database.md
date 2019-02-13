@@ -2,7 +2,7 @@
 
 The AMRFinder database files are used by the AMRFinder process as part of the Pathogen Detection Pipeline (https://www.ncbi.nlm.nih.gov/pathogens) as well as the command-line version of AMRFinder. The current version focuses on acquired or intrinsic AMR gene products. Currently it does not include tools for analyzing adaptive resistance mutations such as point mutations in ribosomal RNA genes, or promoter-affecting mutations.
 
-Note that this database is compiled as part of the National Database of Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the data is available at https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of this document describes the format and structure of the database as used by AMRFinder.
+Note that this database is compiled as part of the National Database of Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the data is available at https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of this document describes the format and structure of the database as it used by AMRFinder. 
 
 ## Genotype vs. Phenotype
 
