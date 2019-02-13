@@ -2,6 +2,8 @@
 
 The AMRFinder database files are used by the AMRFinder process as part of the Pathogen Detection Pipeline (https://www.ncbi.nlm.nih.gov/pathogens) as well as the command-line version of AMRFinder. The current version focuses on acquired or intrinsic AMR gene products. Currently it does not include tools for analyzing adaptive resistance mutations such as point mutations in ribosomal RNA genes, or promoter-affecting mutations.
 
+Note that this database is compiled as part of the National Database of Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the data is available at https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of this document describes the format and structure of the database as used by AMRFinder.
+
 ## Genotype vs. Phenotype
 
 Users of AMRFinder or its supporting data files are cautioned that presence of a gene encoding an antimicrobial resistance (AMR) protein does not necessarily indicate that the isolate carrying the gene is resistant to the corresponding antibiotic.  AMR genes must be expressed to confer resistance. An enzyme that acts on a class of antibiotic, such as the cephalosporins, may confer resistance to some but not others. Many AMR proteins reduce antibiotic susceptibility somewhat, but not sufficiently to change the isolate from "sensitive" to "intermediate" or "resistant."   Meanwhile, an isolate may gain resistance to an antibiotic by mutational processes, such as the loss of porin required to allow the antibiotic into the cell.  For some families of AMR proteins, especially those borne on plasmids, correlations of genotype to phenotype are much more easily deciphered, but users are cautioned against over-interpretation.
