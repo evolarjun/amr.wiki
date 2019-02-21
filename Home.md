@@ -22,7 +22,9 @@ it uses BLASTX translated searches and the hierarchical tree of gene families.
 
 [[Running AMRFinder]]  
 [[Methods]]  
-[[AMRFinder database]]
+[[AMRFinder database]]  
+
+[Paper at bioRxiv](https://www.biorxiv.org/content/10.1101/550707v1): Using the NCBI AMRFinder Tool to Determine Antimicrobial Resistance Genotype-Phenotype Correlations Within a Collection of NARMS Isolates 
 
 ## Help
 
