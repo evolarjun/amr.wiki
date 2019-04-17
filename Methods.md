@@ -44,6 +44,10 @@ proteins using the -task tblastn-fast -word_size 3 -evalue 1e-20 -seg no
 above for proteins, but note that HMM searches are not performed against the
 unannotated assembly.
 
+## Publication
+
+See our our [paper at bioRxiv](https://www.biorxiv.org/content/10.1101/550707v1) for more details.
+
 ## Help
 
 If you have questions about AMRFinder that aren't answered in this document you
