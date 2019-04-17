@@ -26,6 +26,10 @@ it uses BLASTX translated searches and the hierarchical tree of gene families.
 
 [Paper at bioRxiv](https://www.biorxiv.org/content/10.1101/550707v1): Using the NCBI AMRFinder Tool to Determine Antimicrobial Resistance Genotype-Phenotype Correlations Within a Collection of NARMS Isolates 
 
+## Citation
+
+Feldgarden, Michael, Vyacheslav Brover, Daniel H. Haft, Arjun B. Prasad, Douglas J. Slotta, Igor Tolstoy, Gregory H. Tyson, et al. “Using the NCBI AMRFinder Tool to Determine Antimicrobial Resistance Genotype-Phenotype Correlations Within a Collection of NARMS Isolates.” BioRxiv, February 15, 2019, 550707. https://doi.org/10.1101/550707.
+
 ## Help
 
 [Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-announce) to get updates when we release new versions of
