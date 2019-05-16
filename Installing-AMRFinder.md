@@ -24,72 +24,16 @@ While not strictly a prerequisite Bioconda is how we recommend installing the pr
 With bioconda the three prerequisites can be installed in one command
 
 ```bash
-~$ conda install -y blast hmmer perl
+~$ conda install -y blast hmmer perl libcurl
 ```
 
 # Installing AMRFinder
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amrfinder$ curl -sL https://github.com/ncbi/amr/releases/download/amrfinder_v1.02/amrfinder_binaries_v1.02.tar.gz | tar xvz
-~/amrfinder$ ./amrfinder.pl -U
-~/amrfinder$ ./amrfinder.pl -p test_prot.fa
-```
-
-# Testing your installation
-
-```bash
-~/amrfinder$ ./amrfinder.pl -p test_prot.fa
-```
-
-You should see something like [test_prot.expected](https://github.com/ncbi/amr/blob/master/test_prot.expected)
-
-    Target identifier	Gene symbol	Protein name	Method	Target length	Reference protein length	% Coverage of reference protein	% Identity to reference protein	Alignment length	Accession of closest protein	Name of closest protein	HMM id	HMM description
-    blaOXA-436_partial	blaOXA	OXA-48 family class D beta-lactamase	PARTIAL	233	265	87.92	100.00	233	WP_058842180.1	OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436	NF000387.2	OXA-48 family class D beta-lactamase
-    blaPDC-114_blast	blaPDC	PDC family class C beta-lactamase	BLAST	397	397	100.00	99.75	397	WP_061189306.1	class C beta-lactamase PDC-114	NF000422.2	PDC family class C beta-lactamase
-    blaTEM-156	blaTEM-156	class A beta-lactamase TEM-156	ALLELE	286	286	100.00	100.00	286	WP_061158039.1	class A beta-lactamase TEM-156	NF000531.2	TEM family class A beta-lactamase
-    nimIJ_hmm	nimIJ	NimIJ family nitroimidazole resistance protein	HMM	166	NA	NA	NA	NA	NA	NA	NF000262.1	NimIJ family nitroimidazole resistance protein
-    vanG	vanG	D-alanine--D-serine ligase VanG	EXACT	349	349	100.00	100.00	349	WP_063856695.1	D-alanine--D-serine ligase VanG	NF000091.3	D-alanine--D-serine ligase VanG
-
-```shell
-~/amrfinder$ ./amrfinder -n test_dna.fa
-```
-
-You should see something like [test_dna.expected](https://github.com/ncbi/amr/blob/master/test_dna.expected)
-
-
-    Target identifier	Contig id	Start	Stop	Strand	Gene symbol	Protein name	Method	Target length	Reference protein length	% Coverage of reference protein	% Identity to reference protein	Alignment length	Accession of closest protein	Name of closest protein	HMM id	HMM description
-    contig1	contig1	101	958	+	blaTEM-156	class A beta-lactamase TEM-156	ALLELE	286	286	100.00	100.00	286	WP_061158039.1	class A beta-lactamase TEM-156	NF000531.2	TEM family class A beta-lactamase
-    contig2	contig2	1	1191	+	blaPDC	PDC family class C beta-lactamase	BLAST	397	397	100.00	99.75	397	WP_061189306.1	class C beta-lactamase PDC-114	NF000422.2	PDC family class C beta-lactamase
-    contig3	contig3	101	802	+	blaOXA	OXA-48 family class D beta-lactamase	PARTIAL	234	265	88.30	100.00	234	WP_058842180.1	OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-436	NF000387.2	OXA-48 family class D beta-lactamase
-    contig4	contig4	101	1147	+	vanG	D-alanine--D-serine ligase VanG	EXACT	349	349	100.00	100.00	349	WP_063856695.1	D-alanine--D-serine ligase VanG	NF000091.3	D-alanine--D-serine ligase VanG
-
-# Troubleshooting
-
-To run AMRFinder all of the prerequisites must be installed and in your PATH. We also recommend placing the AMRFinder executables in your path (e.g., `export PATH=~/amrfinder`)
-
-## Testing the prerequisites
-
-### [BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/)
-To make sure blast is in your path try running:
-```
-blastp -version
-```
-
-### [HMMER](http://hmmer.org/)
-To make sure HMMER is working and in your path try running:
-```
-hmmsearch -h
-```
-
-### [Perl](https://www.perl.org/)
-To make sure perl is installed and in your path try running:
-```
-perl -v
-```
-AMRFinder also requires the Net::FTP module to download the AMRFinder database, to confirm it is installed run:
-```
-perldoc -lm Net::FTP
+~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0.tar.gz | tar xvz
+~/amrfinder$ ./amrfinder -u
+~/amrfinder$ ./amrfinder -p test_prot.fa
 ```
 
 ## Email
