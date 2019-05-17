@@ -24,7 +24,7 @@ While not strictly a prerequisite Bioconda is how we recommend installing the pr
 With bioconda the three prerequisites can be installed in one command
 
 ```bash
-~$ conda install -y blast hmmer perl libcurl
+~$ conda install -y blast hmmer libcurl
 ```
 
 # Installing AMRFinder
