@@ -10,13 +10,19 @@
     * heat resistance
 * Combined and integrated results from nucleotide and protein searches
 
+## Known bugs
+
+* Right now AMRFinder will only run on machines with 4 or more cores. This will be fixed in the release version.
+* The association between GFF lines and FASTA entries is fragile. AMRFinder works with NCBI produced GFF and protein files, but possibly not others. 
+* Customers have sometimes had linking problems because of glibc versions and libcurl. Please let us know if you have problems.
+
 # Installation
 
-AMRFinder requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available if you want to [[compile it yourself|Compile-AMRFinder-from-source]], though we haven't extensively tested compiling AMRFinder on other systems and aren't supporting non-Linux systems at this time.
+AMRFinder requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available on github if you want to compile it yourself, though we haven't extensively tested compiling AMRFinder on other systems and aren't supporting non-Linux systems at this time.
 
 ## Prerequisites
 
-We recommend using Bioconda to install the prerequisites and provide instructions for how to do that below. The executables for [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [Perl](https://www.perl.org/) will need to be in your path. See the [Troubleshooting](#Troubleshooting) section below to test them.  Note, it's not a prerequisite, but these instructions use Borne shell style syntax (e.g., that from bash). If you're using another shell syntax you might have to modify them slightly.
+We recommend using Bioconda to install the prerequisites and provide instructions for how to do that below. The executables for [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and [HMMER](http://hmmer.org/) will need to be in your path. Note, it's not a prerequisite, but these instructions use Borne shell syntax (e.g., bash). If you're using another shell you might have to modify them slightly.
 
 ### Bioconda
 
@@ -55,7 +61,7 @@ Note that to run AMRFinder you will need to have the BLAST and HMMER binaries in
 ```
 
 ### Email
-If you are still having trouble installing AMRFinder or have any questions let me know by emailing me at aprasad@ncbi.nlm.nih.gov for now
+If you are still having trouble installing AMRFinder or have any questions let me know by emailing me at aprasad@ncbi.nlm.nih.gov.
 
 *NOTE:* The handling of threading is incomplete, this version will not run on machines with < 4 cores.
 
