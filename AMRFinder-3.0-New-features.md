@@ -10,7 +10,12 @@
     * heat resistance
 * Combined and integrated results from nucleotide and protein searches
 
-# Usage: 
+# Installation
+I put some installation instructions at https://github.com/evolarjun/amr/wiki/Installing-AMRFinder
+
+*NOTE:* The handling of threading is incomplete, this version will not run on machines with < 4 cores.
+
+Usage: 
 
     # print a list of command-line options
     amrfinder --help 
