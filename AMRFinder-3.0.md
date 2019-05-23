@@ -45,7 +45,7 @@ With bioconda the three prerequisites can be installed in one command
 ~$ conda install -y blast hmmer libcurl
 ```
 
-## Installing AMRFinder
+### Installing AMRFinder itself
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
