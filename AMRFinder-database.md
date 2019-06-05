@@ -171,26 +171,28 @@ https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 
 ### Types of AMR proteins covered.
 
+#### Core AMR collection
+
 This collection covers AMR resistance proteins only if they confer resistance
 in bacteria. Alleles for AMR proteins are included in the data set only if they
 are naturally-occurring. The antibiotic affected by the AMR protein does not
-need to be used clinically as an antibiotic in human patients.  Our collection
+need to be used clinically as an antibiotic in human patients. Our collection
 includes proteins that contribute to resistance quaternary ammonium compounds
 (which are not antibiotics, strictly speaking) and to antibiotics whose use is
-restricted to agricultural or veterinary applications, e.q. olaquindox.  Source
+restricted to agricultural or veterinary applications, e.q. olaquindox. Source
 databases we drew from (e.g. CARD) contained a large number of intrinsic
 proteins that contribute weakly to resistance (loss-of-function mutants show
 increased susceptibility), and that may contribute more strongly after
-mutational events increase their expression. We avoided including such proteins
-in the release, for now, since flagging such proteins makes the reports on AMR
+mutational events increase their expression. We avoided including most such proteins
+in the release, since flagging such proteins makes the reports on AMR
 proteins identified far more difficult to read and understand.
 
-At present, AMRFinderPlus provides analysis of adaptive resistance, in which mutational
-processes rather than gene acquisition or intrinsic function are responsible of
-the resistance that may be observed for only a few taxonomic groups. Thus, the files provided will not help
+At present, AMRFinderPlus primarily provides analysis of adaptive resistance, in which mutational
+processes rather than gene acquisition or intrinsic function are responsible for
+the resistance that may be observed. We have expanded to assess point-mutation based resistant variants for only a few groups. Thus, the files provided will not help
 much in finding sources of resistance in _Mycobacterium tuberculosis_, where
 nearly all the recent increase in antimicrobial resistance is attributable to
-mutational changes. We expect to increase coverage of point-mutations in the future.
+mutational changes that are not included in the database. We expect to increase coverage of point-mutations in the future.
 
 As we collected AMR proteins from various sources, we examined them in multiple
 sequence alignments to determine whether we judged any to have structural
@@ -230,11 +232,10 @@ AMRFinderPlus uses `--cut_tc`.
 ## "Plus" proteins
 
 At the request of our collaborators we have added an expanded set of genes
-that are of interest in pathogens. This set includes Stress response, Biocide
-resistance, Virulence factors, and porins. These "plus" proteins have been
-added with curated percent identites, and are generally identified by blast
-searches. Some of these may not be aquired genes or mutations, but may be
-intrinsic in some organisms. 
+that are of interest in pathogens. This set includes stress response (biocide, metal, and heat resistance), virulence factors, and porins. These "plus" proteins have been primarily been
+added to the database with curated blast cutoffs, and are generally identified by blast
+searches. Some of these may not be acquired genes or mutations, but may be
+intrinsic in some organisms. The genes in this set have undergone a less stringent selection process and the database is not expected to be comprehensive.
 
 ## Gene/Protein Hierarchy
 
