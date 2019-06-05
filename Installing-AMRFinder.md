@@ -33,7 +33,7 @@ With bioconda the three prerequisites can be installed in one command
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.01b.tar.gz | tar xvz
+~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0-beta.2.tar.gz | tar xvz
 ~/amrfinder$ ./amrfinder -u
 ~/amrfinder$ ./amrfinder -p test_prot.fa
 ```
@@ -45,7 +45,6 @@ Note that to run AMRFinderPlus you will need to have the BLAST and HMMER binarie
 ```
 
 ### Test your installation
-
 
 ```bash
 ./amrfinder -p test_prot.fa -g test_prot.gff > test_prot.got
@@ -85,4 +84,4 @@ If you are still having trouble installing AMRFinderPlus or have any questions l
     # AMR genes, plus genes, protein and nucleotide point mutations and combine results
     amrfinder -p <protein.fa> -O Campylobacter -g <protein.gff> -n <assembly.fa> 
     
-The one fragile part of running combined nucleotide and protein analyses is the association between proteins and GFF file lines. AMRFinderPlus works ok with NCBI's public formats for those files, but since there's no standard for how to associate FASTA entries with GFF lines it can be finicky. If you have any problems email us at pd-help@ncbi.nlm.nih.gov with examples.
+The one fragile part of running combined nucleotide and protein analyses is the association between proteins and GFF file lines. AMRFinderPlus works with NCBI's public formats for those files, but since there's no standard for how to associate FASTA entries with GFF lines it can be finicky. If you have any problems email us at pd-help@ncbi.nlm.nih.gov with examples.
