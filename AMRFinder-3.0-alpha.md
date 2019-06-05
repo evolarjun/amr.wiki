@@ -28,7 +28,7 @@
 
     # Download the latest AMRFinderPlus database
     amrfinder -u
-  
+    
     # Protein AMRFinderPlus
     amrfinder -p <protein.fa> 
 
