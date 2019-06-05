@@ -7,7 +7,7 @@ antimicrobial resistance genes in protein or nucleotide sequences. With 3.0b
 we have added select members of additional classes of genes of interest such
 as virulence factors, biocide, heat, acid, and metal resistance genes.
 
-### New in version 3.0   *alpha*  (AMRFinderPlus)
+### New in version 3.0-*alpha*  (AMRFinderPlus)
 
 **NOTE** This is *alpha* software still under active development. Production users are encouraged to use Version 1 in mission-critical applications.
 
