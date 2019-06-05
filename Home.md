@@ -27,7 +27,7 @@ See [[AMRFinder 3.0b|AMRFinder-3.0b.md]] for details
 
 AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to install the prerequisites.
 
-[[Installation Instructions|Installing-AMRFinder.md]<BR>
+[[Installation Instructions|Installing-AMRFinder.md]]<BR>
 [[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source.md]]
 
 ## Mechanism
