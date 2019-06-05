@@ -11,7 +11,7 @@ as virulence factors, biocide, heat, acid, and metal resistance genes.
 
 **NOTE** This is *alpha* software still under active development. Production users are encouraged to use Version 1 in mission-critical applications.
 
-See [[AMRFinder 3.0b|AMRFinder-3.0b.md]] for details
+See [[AMRFinder 3.0b|AMRFinder-3.0b]] for details
 
 - Screening for point mutations in Salmonella, E. coli and Camplyobacter added
 - New "plus" genes of interest requested by our collaborators
