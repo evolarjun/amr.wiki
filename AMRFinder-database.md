@@ -58,7 +58,7 @@ For easier analysis with other tools we provide the reference genes used by
 AMRFinderPlus along with with additional metadata in the [Reference Gene
 Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as a
 [tab-delimited
-file](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest/Bacterial_Reference_Gene_Database.txt).
+file](https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/v2.data/latest/AMRFinderPlus_gene_catalog.tsv).
 The HMMs along with seed alignments are published on [our ftp site](https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest) as well.
 
 # Files
