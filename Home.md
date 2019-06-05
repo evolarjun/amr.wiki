@@ -11,7 +11,7 @@ as virulence factors, biocide, heat, acid, and metal resistance genes.
 
 **NOTE** This is *alpha* software still under active development. Production users are encouraged to use Version 1 in mission-critical applications.
 
-See [[AMRFinder 3.0b|AMRFinder-3.0b.md]] for details
+See [[AMRFinder 3.0b|AMRFinder-3.0b]] for details
 
 - Screening for point mutations in Salmonella, E. coli and Camplyobacter added
 - New "plus" genes of interest requested by our collaborators
@@ -27,8 +27,8 @@ See [[AMRFinder 3.0b|AMRFinder-3.0b.md]] for details
 
 AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to install the prerequisites.
 
-[[Installation Instructions|Installing-AMRFinder.md]]<BR>
-[[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source.md]]
+[[Installation Instructions|Installing-AMRFinder]]<BR>
+[[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source]]
 
 ## Mechanism
 
@@ -38,9 +38,9 @@ to search protein sequences for AMR genes along with a hierarchical tree of
 gene families to classify and name novel sequences. With nucleotide sequences
 it uses BLASTX translated searches and the hierarchical tree of gene families.
 
-[[Running AMRFinderPlus|Running-AMRFinder.md]]<br>
-[[Methods|Methods.md]]<br>
-[[AMRFinderPlus database|AMRFinder-database.md]]
+[[Running AMRFinderPlus|Running-AMRFinder]]<br>
+[[Methods|Methods]]<br>
+[[AMRFinderPlus database|AMRFinder-database]]
 
 ## Other Resources
 

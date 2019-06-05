@@ -2,7 +2,7 @@
 
 AMRFinderPlus requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available to compile AMRFinderPlus yourself though we haven't extensively tested compiling AMRFinderPlus on other systems and aren't supporting non-Linux systems at this time.
 
-For basic instructions on compiling AMRFinderPlus see [[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source.md]].
+For basic instructions on compiling AMRFinderPlus see [[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source]].
 
 ## Prerequisites
 
