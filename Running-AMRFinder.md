@@ -35,6 +35,8 @@ not be screened if only a protein file is provided. To screen known Shigella
 mutations use Escherichia as the organism.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
+
+`--core` Only provide results from the core AMRFinder database. This will skip "Plus" gene results from virulence factors, stress-response genes, etc.
     
 ## Less frequently used options:
 
