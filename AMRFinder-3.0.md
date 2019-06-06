@@ -1,4 +1,4 @@
-# New features
+# New features in AMRFinderPlus 3.0
 * Screen for select point mutations for antibiotic resistance from Salmonella, E. coli, and Campylobacter
     * Protein mutations in: 50S_L22 protein, acrB, acrR, basR, cmeR, cyaA, fabG, fabI, folP, gyrA, gyrB, lon, marR, murA, nfsA, ompF, parC, parE, pmrA, pmrB, ptsI, ramR, rpoB, rpsL, soxR, soxS, tufA, uhpA, uhpT
     * Nucleotide mutations in 16S and 23S rRNA
@@ -48,7 +48,7 @@ With bioconda the three prerequisites can be installed in one command
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.01b.tar.gz | tar xvz
+~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0-alpha.5.tar.gz | tar xvz
 ~/amrfinder$ ./amrfinder -u
 ~/amrfinder$ ./amrfinder -p test_prot.fa
 ```
