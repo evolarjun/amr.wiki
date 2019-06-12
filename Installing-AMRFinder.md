@@ -33,7 +33,7 @@ With bioconda the three prerequisites can be installed in one command
 
 ```bash
 ~$ mkdir amrfinder && cd amrfinder
-~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0-alpha.5.tar.gz | tar xvz
+~/amrfinder$ curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0-alpha.6.tar.gz | tar xvz
 ~/amrfinder$ ./amrfinder -u
 ~/amrfinder$ ./amrfinder -p test_prot.fa
 ```
@@ -46,9 +46,18 @@ Note that to run AMRFinderPlus you will need to have the BLAST and HMMER binarie
 
 ### Test your installation
 
+Don't forget to run `./amrfinder -u` to download the latest database first.
+
+Protein only search:
 ```bash
-./amrfinder -p test_prot.fa -g test_prot.gff > test_prot.got
+./amrfinder -p test_prot.fa -g test_prot.gff -O Campylobacter > test_prot.got
 diff test_prot.expected test_prot.got
+```
+
+Nucleotide only search:
+```bash
+./amrfinder -n test_dna.fa -O Campylobacter > test_dna.got
+diff test_dna.expected test_dna.got
 ```
 
 There should be no differences in output
