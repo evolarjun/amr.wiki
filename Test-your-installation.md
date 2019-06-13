@@ -1,6 +1,8 @@
 
 ### Test your installation
 
+With the [[binary installation|Install with binary]] and the [[Source code installation|Compile from source]] we include the test files. To run the following tests you should be in the AMRFinder installation directory (usually named `amr` or `amrfinder`.  Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
+
 Don't forget to run `./amrfinder -u` to download the latest database first.
 
 Protein only search:
@@ -17,35 +19,20 @@ diff test_dna.expected test_dna.got
 
 There should be no differences in output
 
+### Troubleshooting
+
+The most common issues are that the program can't find blast or HMMER binaries. Make sure you can run the following:
+
+```bash
+blastp -help
+```
+If that does not print out a long help message from blastp then AMRFinder may not know where to find your blast executables. If you installed blast via bioconda then running `source ~/miniconda3/bin/activate` may fix this issue.
+
+```bash
+hmmsearch -h
+```
+If that command doesn't print a help message from HMMER then AMRFinder may not know where to find the HMMER executables.  If you installed HMMER via bioconda then running `source ~/miniconda3/bin/activate` may fix this issue.
 
 ### Email
 
 If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov. 
-
-*NOTE:* The handling of threading is incomplete, this version will not run on machines with < 4 cores.
-
-# Usage: 
-
-    # print a list of command-line options
-    amrfinder --help 
-
-    # Download the latest AMRFinderPlus database
-    amrfinder -u
-  
-    # Protein AMRFinderPlus
-    amrfinder -p <protein.fa> 
-
-    # Translated nucleotide AMRFinderPlus genes
-    amrfinder -n <assembly.fa>
-
-    # protein AMRFinderPlus using GFF to get genomic coordinates
-    amrfinder -p <protein.fa> -g <protein.gff> 
-
-    # search for AMRFinderPlus genes and Campylobacter protein mutations
-    amrfinder -p <protein.fa> -O Campylobacter 
-
-    # Search for everything AMRFinderPlus can find:
-    # AMR genes, plus genes, protein and nucleotide point mutations and combine results
-    amrfinder -p <protein.fa> -O Campylobacter -g <protein.gff> -n <assembly.fa> 
-    
-The one fragile part of running combined nucleotide and protein analyses is the association between proteins and GFF file lines. AMRFinderPlus works with NCBI's public formats for those files, but since there's no standard for how to associate FASTA entries with GFF lines it can be finicky. If you have any problems email us at pd-help@ncbi.nlm.nih.gov with examples.
