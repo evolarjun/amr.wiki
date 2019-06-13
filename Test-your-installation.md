@@ -1,5 +1,5 @@
 
-### Test your installation
+## Test your installation
 
 With the [[binary installation|Install with binary]] and the [[Source code installation|Compile from source]] we include the test files. To run the following tests you should be in the AMRFinder installation directory (usually named `amr` or `amrfinder`.  Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
 
@@ -19,7 +19,7 @@ diff test_dna.expected test_dna.got
 
 There should be no differences in output
 
-### Troubleshooting
+## Troubleshooting
 
 The most common issues are that the program can't find blast or HMMER binaries. Make sure you can run the following:
 
@@ -33,6 +33,6 @@ hmmsearch -h
 ```
 If that command doesn't print a help message from HMMER then AMRFinder may not know where to find the HMMER executables.  If you installed HMMER via bioconda then running `source ~/miniconda3/bin/activate` may fix this issue.
 
-### Email
+## Email
 
 If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov. 
