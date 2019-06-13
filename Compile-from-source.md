@@ -34,3 +34,5 @@ will copy the AMRFinderPlus executables to `/usr/local/share/amrfinder`. To chan
 ```bash
 make install INSTALL_DIR=$HOME/amrfinder
 ```
+
+See [[Test your installation]].

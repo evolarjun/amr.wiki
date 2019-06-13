@@ -27,16 +27,18 @@ See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
 AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to install the prerequisites.
 
-[[Installation Instructions|Installing-AMRFinder]]<BR>
-[[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source]]
+[[Installation Instructions|Installing-AMRFinder]]
 
-## Mechanism
+## Methods
 
-AMRFinder can be run in two modes with protein sequence as input or with DNA
-sequence as input. When run with protein sequence it uses both BLASTP and HMMER
-to search protein sequences for AMR genes along with a hierarchical tree of
-gene families to classify and name novel sequences. With nucleotide sequences
-it uses BLASTX translated searches and the hierarchical tree of gene families.
+AMRFinder can be run in multiple modes with protein sequence as input and/or
+with DNA sequence as input. To get maximum information it should be run with
+both protein and nucleotide. When run with protein sequence it uses both BLASTP
+and HMMER to search protein sequences for AMR genes along with a hierarchical
+tree of gene families to classify and name novel sequences. With nucleotide
+sequences it uses BLASTX translated searches and the hierarchical tree of gene
+families. Adding the `--organism` option enables screening for point mutations
+in select organisms.
 
 [[Running AMRFinderPlus|Running-AMRFinder]]<br>
 [[Methods|Methods]]<br>
