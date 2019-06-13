@@ -62,3 +62,7 @@ Note that this version of AMRFinderPlus is an alpha version. If you have any que
 ## Publication
 
 See our our [paper at bioRxiv](https://www.biorxiv.org/content/10.1101/550707v1) for more details.
+
+### Citation
+
+Feldgarden, Michael, Vyacheslav Brover, Daniel H. Haft, Arjun B. Prasad, Douglas J. Slotta, Igor Tolstoy, Gregory H. Tyson, et al. “Using the NCBI AMRFinder Tool to Determine Antimicrobial Resistance Genotype-Phenotype Correlations Within a Collection of NARMS Isolates.” BioRxiv, February 15, 2019, 550707. https://doi.org/10.1101/550707.
