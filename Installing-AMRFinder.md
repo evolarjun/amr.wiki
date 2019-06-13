@@ -2,6 +2,8 @@
 
 AMRFinder requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available if you want to [[compile it yourself|Compile-AMRFinder-from-source]], though we haven't extensively tested compiling AMRFinder on other systems and aren't supporting non-Linux systems at this time.
 
+## New! [[Install AMRFinder via Bioconda|BioConda installation]]
+
 # Prerequisites
 
 We recommend using Bioconda to install the prerequisites and provide instructions for how to do that below. The executables for [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [Perl](https://www.perl.org/) will need to be in your path. See the [Troubleshooting](#Troubleshooting) section below to test them.  Note, it's not a prerequisite, but these instructions use Borne shell style syntax (e.g., that from bash). If you're using another shell syntax you might have to modify them slightly.
