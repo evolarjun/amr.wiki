@@ -2,7 +2,7 @@
 
 AMRFinderPlus requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available to compile AMRFinderPlus yourself though we haven't extensively tested compiling AMRFinderPlus on other systems and aren't supporting non-Linux systems at this time.
 
-For basic instructions on compiling AMRFinderPlus see [[Compile AMRFinderPlus from source|Compile-AMRFinder-from-source]].
+For basic instructions on compiling AMRFinderPlus see [[Compile from source]].
 
 ## Prerequisites
 
@@ -69,28 +69,4 @@ If you are still having trouble installing AMRFinderPlus or have any questions l
 
 *NOTE:* The handling of threading is incomplete, this version will not run on machines with < 4 cores.
 
-# Usage: 
 
-    # print a list of command-line options
-    amrfinder --help 
-
-    # Download the latest AMRFinderPlus database
-    amrfinder -u
-  
-    # Protein AMRFinderPlus
-    amrfinder -p <protein.fa> 
-
-    # Translated nucleotide AMRFinderPlus genes
-    amrfinder -n <assembly.fa>
-
-    # protein AMRFinderPlus using GFF to get genomic coordinates
-    amrfinder -p <protein.fa> -g <protein.gff> 
-
-    # search for AMRFinderPlus genes and Campylobacter protein mutations
-    amrfinder -p <protein.fa> -O Campylobacter 
-
-    # Search for everything AMRFinderPlus can find:
-    # AMR genes, plus genes, protein and nucleotide point mutations and combine results
-    amrfinder -p <protein.fa> -O Campylobacter -g <protein.gff> -n <assembly.fa> 
-    
-The one fragile part of running combined nucleotide and protein analyses is the association between proteins and GFF file lines. AMRFinderPlus works with NCBI's public formats for those files, but since there's no standard for how to associate FASTA entries with GFF lines it can be finicky. If you have any problems email us at pd-help@ncbi.nlm.nih.gov with examples.
