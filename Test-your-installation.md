@@ -1,6 +1,3 @@
-
-## Test your installation
-
 With the [[binary installation|Install with binary]] and the [[Source code installation|Compile from source]] we include the test files. To run the following tests you should be in the AMRFinder installation directory (usually named `amr` or `amrfinder`.  Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
 
 Don't forget to run `./amrfinder -u` to download the latest database first.
