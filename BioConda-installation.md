@@ -6,11 +6,28 @@ This new bioconda installation should install all of the prerequisites as well a
 
 # Installing bioconda
 
-The simplest way to install AMRFinder is using the Bioconda package. If you already have bioconda installed skip ahead to the Installing AMRFinder section. If you need to install bioconda for the first time. Here are the steps:
+The simplest way to install AMRFinder is using the [Bioconda](https://bioconda.github.io/) package. If you already have bioconda installed skip ahead to the Installing AMRFinder section. If you need to install bioconda for the first time. 
+
+### Install Miniconda on linux
 
 ```bash
 ~$ curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-~$ bash ./Miniconda3-latest-Linux-x86_64.sh # Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+~$ bash ./Miniconda3-latest-Linux-x86_64.sh 
+```
+Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+
+### Install Miniconda on MacOS
+
+```bash
+~$ curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOS-x86_64.sh
+~$ bash ./Miniconda3-latest-MacOS-x86_64.sh 
+# Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+```
+Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+
+## Set up Bioconda channel
+
+```bash
 ~$ export PATH=$HOME/miniconda3/bin:$PATH # Change to match installation location, if not default.
 ~$ conda config --add channels defaults
 ~$ conda config --add channels bioconda
