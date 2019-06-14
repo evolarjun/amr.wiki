@@ -1,0 +1,38 @@
+# Install bioconda
+
+If you don't already have bioconda installed.
+
+### Install miniconda on Linux
+```bash
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash ./Miniconda3-latest-Linux-x86_64.sh 
+```
+Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+
+### Install Miniconda on MacOS
+
+```bash
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOS-x86_64.sh
+bash ./Miniconda3-latest-MacOS-x86_64.sh 
+# Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+```
+Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
+
+### Set up Bioconda channel
+
+```bash
+export PATH=$HOME/miniconda3/bin:$PATH # Change to match installation location, if not default.
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
+
+# Install AMRFinder with bioconda
+
+This will install AMRFinder and all of the prerequisites. 
+
+```bash
+conda install -y ncbi-amrfinderplus
+```
+
+
