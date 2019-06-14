@@ -48,7 +48,7 @@ in select organisms.
 
 The Pathogen Detection team at NCBI has curated other [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/)
-we encourage you to checkout. Most notably the data used by AMRFinder in
+we encourage you to check out. Most notably the data used by AMRFinder in
 a table form with additional metadata is available in the [Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
