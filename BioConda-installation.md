@@ -2,6 +2,8 @@
 
 AMRFinder requires HMMER, BLAST+, Linux, and perl. We provide bioconda packages, Linux binaries, and source code  if you want to compile it yourself, though we haven't extensively tested compiling AMRFinder on other systems and aren't supporting non-Linux systems at this time.
 
+This new bioconda installation should install all of the prerequisites as well as AMRFinder once you have bioconda installed. It should also run on both Mac and Linux without recompilation. 
+
 # Installing bioconda
 
 The simplest way to install AMRFinder is using the Bioconda package. If you already have bioconda installed skip ahead to the Installing AMRFinder section. If you need to install bioconda for the first time. Here are the steps:
