@@ -2,7 +2,7 @@
 **[[Home]]**  
 * [[New in AMRFinderPlus|AMRFinder 3.0 alpha]]  
 
-**Installing AMRFinder**  
+**Installing AMRFinderPlus**  
 * [[Overview|Installing AMRFinder]]
 * [[Install with bioconda]]   
 * [[Install with binary]]   
