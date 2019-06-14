@@ -1,4 +1,4 @@
-The bioconda installation doesn't yet include the test files, so you can use the following commands to download them:
+The [[bioconda installation|Install with bioconda]] doesn't yet include the test files, so you can use the following commands to download them:
 
 ```bash
 curl -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa \
