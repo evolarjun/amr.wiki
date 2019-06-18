@@ -56,3 +56,8 @@ source ~/miniconda3/bin/activate
 ## Testing your installation
 
 See [[Test your installation]] for testing instructions
+
+## Email
+
+If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov and we'll do what we can to help.
+
