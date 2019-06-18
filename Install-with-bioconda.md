@@ -40,4 +40,19 @@ This will install AMRFinder and all of the prerequisites.
 conda install -y ncbi-amrfinderplus
 ```
 
+# What next?
 
+Note that conda will have to be activated for AMRFinderPlus and its prerequisites to be in your path. To make that happen automatically on login run:
+
+```bash
+~miniconda3/bin/conda init
+```
+
+Otherwise to activate conda on a case-by-case basis use:
+```bash
+source ~/miniconda3/bin/activate
+```
+
+## Testing your installation
+
+See [[Test your installation]] for testing instructions
