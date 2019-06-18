@@ -42,10 +42,10 @@ conda install -y ncbi-amrfinderplus
 
 # What next?
 
-Note that conda will have to be activated for AMRFinderPlus and its prerequisites to be in your path. To make that happen automatically on login run:
+Note that conda will have to be activated for AMRFinderPlus and its prerequisites to be in your path. To make that happen automatically on login run the following to add activation commands to your login scripts:
 
 ```bash
-~miniconda3/bin/conda init
+~/miniconda3/bin/conda init
 ```
 
 Otherwise to activate conda on a case-by-case basis use:
