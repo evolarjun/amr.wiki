@@ -9,25 +9,25 @@ curl -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa \
      -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.expected 
 ```
 
-With the [[binary installation|Install with binary]] and the [[Source code installation|Compile from source]] we include the test files. To run the following tests you should be in the AMRFinder installation directory (usually named `amr` or `amrfinder`).  Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
+Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
 
-Don't forget to run `./amrfinder -u` to download the latest database first.
+Don't forget to run `amrfinder -u` to download the latest database first. The following instructions assume that the `amrfinder` binary is in your path.
 
 Protein only search:
 ```bash
-./amrfinder -p test_prot.fa -g test_prot.gff -O Campylobacter > test_prot.got
+amrfinder -p test_prot.fa -g test_prot.gff -O Campylobacter > test_prot.got
 diff test_prot.expected test_prot.got
 ```
 
 Nucleotide only search:
 ```bash
-./amrfinder -n test_dna.fa -O Campylobacter > test_dna.got
+amrfinder -n test_dna.fa -O Campylobacter > test_dna.got
 diff test_dna.expected test_dna.got
 ```
 
 Full combined search:
 ```bash
-./amrfinder -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Campylobacter > test_both.got
+amrfinder -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Campylobacter > test_both.got
 diff test_both.got test_both.expected
 ```
 
