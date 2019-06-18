@@ -3,13 +3,15 @@
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
 This software and the accompanying database are designed to find acquired
-antimicrobial resistance genes in protein or nucleotide sequences. With 3.0b
-we have added select members of additional classes of genes of interest such
-as virulence factors, biocide, heat, acid, and metal resistance genes.
+antimicrobial resistance genes in bacterial protein or nucleotide sequences.
+With 3.0b we have added select members of additional classes of genes of
+interest such as virulence factors, biocide, heat, acid, and metal resistance
+genes.
 
 ### New in version 3.0-*alpha*  (AMRFinderPlus)
 
-**NOTE** This is *alpha* software still under active development. Production users are encouraged to use Version 1 in mission-critical applications.
+**NOTE** This is *alpha* software still under active development. Production
+users are encouraged to use Version 1 in mission-critical applications.
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
