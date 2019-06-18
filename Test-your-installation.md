@@ -15,19 +15,19 @@ Don't forget to run `amrfinder -u` to download the latest database first. The fo
 
 Protein only search:
 ```bash
-amrfinder -p test_prot.fa -g test_prot.gff -O Campylobacter > test_prot.got
+amrfinder --plus -p test_prot.fa -g test_prot.gff -O Campylobacter > test_prot.got
 diff test_prot.expected test_prot.got
 ```
 
 Nucleotide only search:
 ```bash
-amrfinder -n test_dna.fa -O Campylobacter > test_dna.got
+amrfinder --plus -n test_dna.fa -O Campylobacter > test_dna.got
 diff test_dna.expected test_dna.got
 ```
 
 Full combined search:
 ```bash
-amrfinder -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Campylobacter > test_both.got
+amrfinder --plus -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Campylobacter > test_both.got
 diff test_both.got test_both.expected
 ```
 
