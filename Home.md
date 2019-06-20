@@ -5,10 +5,10 @@ See [[Version 1 documentation|v1 Home]] for Version 1 documentation. We will con
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
 This software and the accompanying database are designed to find acquired
-antimicrobial resistance genes in bacterial protein or nucleotide sequences.
-With 3.0b we have added select members of additional classes of genes of
-interest such as virulence factors, biocide, heat, acid, and metal resistance
-genes.
+antimicrobial resistance genes in bacterial protein or nucleotide sequences as 
+well as known point mutations for several taxa.
+With AMRFinderPlus we have added select members of additional classes of genes such as 
+virulence factors, biocide, heat, acid, and metal resistance genes.
 
 ### New in version 3.0-*alpha*  (AMRFinderPlus)
 
@@ -17,7 +17,7 @@ users are encouraged to use Version 1 in mission-critical applications.
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
-- Screening for point mutations in Salmonella, E. coli and Camplyobacter added
+- Screening for point mutations in Salmonella, E. coli and Camplyobacter
 - New "plus" genes of interest requested by our collaborators
     - virulence factors
     - biocide resistance
