@@ -1,6 +1,6 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
-See [[Version 1 documentation|v1 Home]] for Version 1 documentation.
+See [[Version 1 documentation|v1 Home]] for Version 1 documentation. We will continue to support version 1 until AMRFinderPlus has been more thoroughly tested and is ready for full release.
 
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
@@ -58,6 +58,9 @@ Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
 
 ## Help
+
+[Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-        announce) to get updates when we release new versions of
+the software or database. This is a low-traffic list.
 
 Note that this version of AMRFinderPlus is an alpha version. If you have any questions about or experience problems running AMRFinderPlus, please contact pd-help@ncbi.nlm.nih.gov.
 
