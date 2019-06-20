@@ -1,6 +1,6 @@
 # Introduction
 
-This database derives from the Pathogen Detection Reference Gene
+This database derives from the [Pathogen Detection Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and is used
 by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
@@ -141,7 +141,7 @@ any) that is used at this level in the heirarchy.
 
 Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7 (Complete target identity) and 10 (Partial identity).
 
-# Methods
+# Database curation methods
 
 ## AMR Proteins
 
@@ -174,7 +174,9 @@ incorporated into AMRFinderPlus. See this page for more information:
 
 https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 
-### Types of AMR proteins covered.
+Plus proteins were covered
+
+### Types of proteins covered
 
 #### Core AMR collection
 
@@ -199,6 +201,16 @@ much in finding sources of resistance in _Mycobacterium tuberculosis_, where
 nearly all the recent increase in antimicrobial resistance is attributable to
 mutational changes that are not included in the database. We expect to increase coverage of point-mutations in the future.
 
+#### "Plus" proteins
+
+At the request of our collaborators we have added an expanded set of genes
+that are of interest in pathogens. This set includes stress response (biocide, metal, and heat resistance), virulence factors, and porins. These "plus" proteins have been primarily been
+added to the database with curated blast cutoffs, and are generally identified by blast
+searches. Some of these may not be acquired genes or mutations, but may be
+intrinsic in some organisms. The genes in this set have undergone a less stringent selection process and the database is not expected to be comprehensive.
+
+### Protein sequence curation
+
 As we collected AMR proteins from various sources, we examined them in multiple
 sequence alignments to determine whether we judged any to have structural
 problems, including truncations, frameshifts, or incorrect start sites. For
@@ -207,6 +219,7 @@ appropriate start site to choose often is unclear. We chose start sites such
 that regions of homology across a family were preserved, but regions clearly
 derived from the sites at which the genes integrated were removed. Note that
 this is separate from the alignment trimming step below.
+
 
 ### HMMs
 
@@ -222,7 +235,7 @@ improving bacterial genome annotation. A paper by [Haft et
 al. 2018](https://www.ncbi.nlm.nih.gov/pubmed/29112715) provides additional
 information about NCBIfams, which is part of NCBI's Reference Sequence ([RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)) project.
 
-The AMR library
+The AMRFinderPlus library
 consists of a subset of models designed for detecting and classifying candidate
 AMR proteins.  Each model was built from a manually reviewed and trimmed
 multiple sequence alignment, called the seed alignment. Regions of sequence
@@ -240,14 +253,6 @@ this indicates that the noise cutoff has not yet been manually reviewed.
 Because all three types of cutoff are provided, searches may be performed
 using any of the HMMER package switches, `--cut_tc`, `--cut_ga`, or `--cut_nc`.
 AMRFinderPlus uses `--cut_tc`.
-
-## "Plus" proteins
-
-At the request of our collaborators we have added an expanded set of genes
-that are of interest in pathogens. This set includes stress response (biocide, metal, and heat resistance), virulence factors, and porins. These "plus" proteins have been primarily been
-added to the database with curated blast cutoffs, and are generally identified by blast
-searches. Some of these may not be acquired genes or mutations, but may be
-intrinsic in some organisms. The genes in this set have undergone a less stringent selection process and the database is not expected to be comprehensive.
 
 ## Gene/Protein Hierarchy
 
