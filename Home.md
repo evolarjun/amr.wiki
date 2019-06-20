@@ -1,14 +1,14 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
-See [[Version 1 documentation|v1 Home]] for Version 1 documentation.
+See [[Version 1 documentation|v1 Home]] for Version 1 documentation. We will continue to support version 1 until AMRFinderPlus has been more thoroughly tested and is ready for full release.
 
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
 This software and the accompanying database are designed to find acquired
-antimicrobial resistance genes in bacterial protein or nucleotide sequences.
-With 3.0b we have added select members of additional classes of genes of
-interest such as virulence factors, biocide, heat, acid, and metal resistance
-genes.
+antimicrobial resistance genes in bacterial protein or nucleotide sequences as 
+well as known point mutations for several taxa.
+With AMRFinderPlus we have added select members of additional classes of genes such as 
+virulence factors, biocide, heat, acid, and metal resistance genes.
 
 ### New in version 3.0-*alpha*  (AMRFinderPlus)
 
@@ -20,7 +20,7 @@ See [[Running AMRFinder]] for information on how to get the additional hit types
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
-- Screening for point mutations in Salmonella, E. coli and Camplyobacter added
+- Screening for point mutations in Salmonella, E. coli and Camplyobacter
 - New "plus" genes of interest requested by our collaborators
     - virulence factors
     - biocide resistance
@@ -61,6 +61,9 @@ Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
 
 ## Help
+
+[Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-        announce) to get updates when we release new versions of
+the software or database. This is a low-traffic list.
 
 Note that this version of AMRFinderPlus is an alpha version. If you have any questions about or experience problems running AMRFinderPlus, please contact pd-help@ncbi.nlm.nih.gov.
 
