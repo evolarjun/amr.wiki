@@ -36,7 +36,7 @@ mutations use Escherichia as the organism.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
 
-`--core` Only provide results from the core AMRFinder database. This will skip "Plus" gene results from virulence factors, stress-response genes, etc.
+`--core` Only provide results from the core AMRFinderPlus database. This will skip "Plus" gene results from virulence factors, stress-response genes, etc.
     
 ## Less frequently used options:
 
@@ -55,8 +55,8 @@ is running. Error messages will still be printed.
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
-databases, but it is not a trivial exercise. See [AMRFinderPlus
-database](AMRFinder-database.md) for details on the format.
+databases, but it is not a trivial exercise. See [[AMRFinderPlus
+database]] for details on the format.
 
 `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
@@ -174,9 +174,9 @@ Fields:
 - Class - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
 - Subclass - If more specificity about drugs within the drug class is known it is elaborated here. 
 - Method - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
-  - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinder database.
+  - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinderPlus database.
   - EXACT - 100% sequence match over 100% of length to a protein in the database that is not a named allele.
-  - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinder database.
+  - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinderPlus database.
   - PARTIAL - BLAST alignment is > 50% of length, but < 90% of length and > 90% identity to the reference, and does not end at a contig boundary.
   - PARTIAL_CONTIG_END - BLAST alignment is > 50% of length, but < 90% of length and > 90% identity to the reference, and the break occurrs at a contig boundary indicating that this gene is more likely to have been split by an assembly issue.
   - HMM - HMM was hit above the cutoff, but there was not a BLAST hit that met standards for BLAST or PARTIAL. This does not have a suffix because only protein sequences are searched by HMM. 

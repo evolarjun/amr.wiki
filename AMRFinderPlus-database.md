@@ -1,11 +1,16 @@
 # Introduction
 
-The AMRFinderPlus database files are used by the AMRFinderPlus process as part of the
-Pathogen Detection Pipeline (https://www.ncbi.nlm.nih.gov/pathogens) as well as
-the command-line version of AMRFinderPlus. The current version focuses on acquired
-or intrinsic AMR gene products. Currently it does not include tools for
-analyzing adaptive resistance mutations such as point mutations in ribosomal
-RNA genes, or promoter-affecting mutations.
+This database derives from the Pathogen Detection Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and is used
+by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
+analysis system to provide results to the [Isolates
+browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) as well as the
+command-line version of [AMRFinderPlus|Home]. The 'core' subset version focuses
+on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa.
+
+The 'plus' subset include a less-selective set of genes of interest including
+genes involved in virulence, biocide, heat, metal, and acid
+resistance. 
 
 Note that this database is compiled as part of the National Database of
 Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the
@@ -134,7 +139,7 @@ any) that is used at this level in the heirarchy.
 13. **Reportable 0/1/2** - Whether a hit at this level will be reported as an AMRFinderPlus hit (0 = non-reportable, 1 = reportable 'plus' gene/family, 2 = AMRFinder core gene/family
 14. **Family name** - The gene name to be reported for hits at this level
 
-Note that the only Blast rule cutoffs used are fields 7 (Complete target identity) and 10 (Partial identity).
+Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7 (Complete target identity) and 10 (Partial identity).
 
 # Methods
 
@@ -206,11 +211,18 @@ this is separate from the alignment trimming step below.
 ### HMMs
 
 All HMMs used by AMRFinderPlus can be found in the library
-[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinder/data/latest/AMR.LIB)
+[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/AMR.LIB)
 and with seed alignments and some additional data on our [NCBIfam ftp
 site](https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest). This library
 is a special subset from a larger collection of protein profile HMMs being
-constructed at NCBI, and referred to on the whole as NCBIfams.  The AMR library
+constructed at NCBI, and referred to on the whole as
+[NCBIfams](https://www.ncbi.nlm.nih.gov/Structure/cdd/cdd_help.shtml#CDSource_NCBIfams).
+NCBIfams is a collection of protein family hidden Markov models (HMMs) for
+improving bacterial genome annotation. A paper by [Haft et
+al. 2018](https://www.ncbi.nlm.nih.gov/pubmed/29112715) provides additional
+information about NCBIfams, which is part of NCBI's Reference Sequence ([RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)) project.
+
+The AMR library
 consists of a subset of models designed for detecting and classifying candidate
 AMR proteins.  Each model was built from a manually reviewed and trimmed
 multiple sequence alignment, called the seed alignment. Regions of sequence

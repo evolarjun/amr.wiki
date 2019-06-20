@@ -11,7 +11,7 @@
 
 **[[Running AMRFinderPlus|Running AMRFinder]]**  
 **[[Methods]]**  
-**[[AMRFinder database]]**  
+**[[AMRFinderPlus database]]**  
 
 **[[Licenses]]**  
  

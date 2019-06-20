@@ -12,8 +12,11 @@ genes.
 
 ### New in version 3.0-*alpha*  (AMRFinderPlus)
 
-**NOTE** This is *alpha* software still under active development. Production
-users are encouraged to use Version 1 in mission-critical applications.
+**NOTE** This is *alpha* software still under active development. Once
+AMRFinderPlus is available as a full release, it will supercede the original
+version of AMRFinder. By default the results returned by AMRFinderPlus will be
+similar to those returned by AMRFinder with some additional data on function.
+See [[Running AMRFinder]] for information on how to get the additional hit types.
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
@@ -46,7 +49,7 @@ in select organisms.
 
 [[Running AMRFinderPlus|Running-AMRFinder]]<br>
 [[Methods|Methods]]<br>
-[[AMRFinderPlus database|AMRFinder-database]]
+[[AMRFinderPlus database]]
 
 ## Other Resources
 
