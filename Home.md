@@ -1,5 +1,7 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
+See [[Version 1 documentation|v1 Home]] for Version 1 documentation.
+
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
 This software and the accompanying database are designed to find acquired
