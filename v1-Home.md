@@ -1,6 +1,6 @@
 # NCBI Antimicrobial Resistance Gene Finder (AMRFinder)
 
-# Just released: [Try our new AMRFinderPlus with many new features](https://github.com/evolarjun/amr/wiki)
+We have a newer version [[AMRFinderPlus v3.0-alpha.8|Home.md]] that has slightly changed options and significant new features. We are supporting AMRFinder version 1 until AMRFinderPlus is fully tested. If you have issues or concerns please let us know by emailing us at pd-help@ncbi.nlm.nih.gov.
 
 ## Overview
 
