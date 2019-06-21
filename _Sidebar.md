@@ -22,9 +22,9 @@
 **[[Methods]]**  
 * **[[AMRFinderPlus database]]**  
 * [[Protein searches|Methods#Protein-searches--p]]
-* [[Translated nucleotide searches|translated-dna-searches--n]]
-* [[Point mutations|point-mutation-identification]]
-* [[Combining translated and protein searches|combining-translated-nucleotide-and-protein-hits]]
+* [[Translated nucleotide searches|Methods#translated-dna-searches--n]]
+* [[Point mutations|Methods#point-mutation-identification]]
+* [[Combining translated and protein searches|Methods#combining-translated-nucleotide-and-protein-hits]]
 
 **[[Licenses]]**  
  
