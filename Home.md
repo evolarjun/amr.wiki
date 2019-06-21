@@ -1,6 +1,6 @@
 # NCBI Antimicrobial Resistance Gene Finder (AMRFinder)
 
-# Just released: [Try our new AMRFinderPlus with many new features](https://github.com/evolarjun/amr/wiki)
+# Just released: [AMRFinderPlus with many new features](https://github.com/evolarjun/amr/wiki)
 
 ## Overview
 
