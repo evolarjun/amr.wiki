@@ -17,7 +17,7 @@ Follow prompts to accept license, choose install path, and allow the new bin dir
 ### Install Miniconda on MacOS
 
 ```bash
-curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOS-x86_64.sh
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
 bash ./Miniconda3-latest-MacOS-x86_64.sh 
 # Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
 ```
