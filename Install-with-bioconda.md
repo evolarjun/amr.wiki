@@ -1,5 +1,3 @@
-# NOT CURRENTLY WORKING PLEASE TRY ONE OF THE OTHER INSTALLATION METHODS
-
 * [[Install with binary]]
 * [[Compile from source]]
 
