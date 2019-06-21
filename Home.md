@@ -62,7 +62,7 @@ a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.go
 
 ## Help
 
-[Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-        announce) to get updates when we release new versions of
+[Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-announce) to get updates when we release new versions of
 the software or database. This is a low-traffic list.
 
 Note that this version of AMRFinderPlus is an alpha version. If you have any questions about or experience problems running AMRFinderPlus, please contact pd-help@ncbi.nlm.nih.gov.
