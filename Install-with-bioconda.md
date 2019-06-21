@@ -1,6 +1,8 @@
 * [[Install with binary]]
 * [[Compile from source]]
 
+AMRFinderPlus supports installation to Linux and MacOS via bioconda
+
 # Install bioconda
 
 If you don't already have bioconda installed.
