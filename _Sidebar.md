@@ -1,5 +1,5 @@
 
-**[[Home]]**  
+**[[Home/Overview|Home]]**  
 * [[New in AMRFinderPlus|AMRFinder 3.0 alpha]]  
 
 **Installing AMRFinderPlus**  
@@ -17,8 +17,14 @@
 * [[Common errors|Running Amrfinder#common errors and what they mean]]
 * [[Genotypes vs. Phenotypes|Running AMRFinder#genotype vs. phenotypes]]
 * [[Known issues|Running AMRFinder#known issues]]
+
+
 **[[Methods]]**  
-**[[AMRFinderPlus database]]**  
+* **[[AMRFinderPlus database]]**  
+* [[Protein searches|Methods#Protein-searches--p]]
+* [[Translated nucleotide searches|translated-dna-searches--n]]
+* [[Point mutations|point-mutation-identification]]
+* [[Combining translated and protein searches|combining-translated-nucleotide-and-protein-hits]]
 
 **[[Licenses]]**  
  
