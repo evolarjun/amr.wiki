@@ -1,3 +1,12 @@
+Make sure `amrfinder` and the dependencies blast and HMMER are executable and in your path. If you installed via bioconda you may need to run:
+```bash
+source ~/miniconda3/bin/activate
+```
+Make sure you have the latest AMRFinder database files:
+```bash
+amrfinder -u
+```
+
 The [[bioconda installation|Install with bioconda]] doesn't yet include the test files, so you can use the following commands to download them:
 
 ```bash
@@ -9,9 +18,6 @@ curl -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa \
      -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.expected 
 ```
 
-Make sure the dependencies blast and HMMER executable and in your path. To do that you may need to run `source ~/miniconda3/bin/activate` if you installed via bioconda. 
-
-Don't forget to run `amrfinder -u` to download the latest database first. The following instructions assume that the `amrfinder` binary is in your path.
 
 Protein only search:
 ```bash
