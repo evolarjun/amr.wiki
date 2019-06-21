@@ -5,7 +5,7 @@ AMRFinderPlus supports installation to Linux and MacOS via bioconda
 
 # Install bioconda
 
-If you don't already have bioconda installed.
+If you don't already have bioconda installed, otherwise [[skip ahead|Install with bioconda#Install AMRFinder with bioconda]].
 
 ### Install miniconda on Linux
 ```bash
