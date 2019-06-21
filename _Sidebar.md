@@ -10,6 +10,13 @@
 * [[Test your installation]]  
 
 **[[Running AMRFinderPlus|Running AMRFinder]]**  
+* [[Usage (syntax/options)|Running AMRFinder#usage]]
+* [[Examples|Running AMRFinder#examples]]
+* [[Input file formats|Running AMRFinder#input file formats]]
+* [[Output format|Running AMRFinder#output format]]
+* [[Common errors|Running Amrfinder#common errors and what they mean]]
+* [[Genotypes vs. Phenotypes|Running AMRFinder#genotype vs. phenotypes]]
+* [[Known issues|Running AMRFinder#known issues]]
 **[[Methods]]**  
 **[[AMRFinderPlus database]]**  
 
