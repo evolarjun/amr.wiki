@@ -7,23 +7,23 @@ AMRFinderPlus supports installation to Linux and MacOS via bioconda
 
 If you don't already have bioconda installed, otherwise [[skip ahead|Install with bioconda#Install AMRFinder with bioconda]].
 
-### Install miniconda on Linux
+### [Install miniconda](https://docs.conda.io/en/latest/miniconda.html) on Linux
 ```bash
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash ./Miniconda3-latest-Linux-x86_64.sh 
 ```
 Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
 
-### Install Miniconda on MacOS
+### [Install miniconda](https://docs.conda.io/en/latest/miniconda.html) on MacOS
 
 ```bash
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
-bash ./Miniconda3-latest-MacOS-x86_64.sh 
+bash ./Miniconda3-latest-MacOSX-x86_64.sh 
 # Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
 ```
 Follow prompts to accept license, choose install path, and allow the new bin directory to be added to .bashrc
 
-### Set up Bioconda channel
+### Set up [bioconda channel](https://bioconda.github.io/#using-bioconda)
 
 ```bash
 export PATH=$HOME/miniconda3/bin:$PATH # Change to match installation location, if not default.
