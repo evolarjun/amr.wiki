@@ -1,7 +1,7 @@
 
 **[[Home/Overview|Home]]**  
 * [[New in AMRFinderPlus|AMRFinder 3.0 alpha]]  
-* [[Documentation AMRFinder v1|v1-Home]]   
+* [[Documentation for AMRFinder v1|v1-Home]]   
 
 **[[Installing AMRFinderPlus|Installing AMRFinder]]**  
 * [[Overview|Installing AMRFinder]]
