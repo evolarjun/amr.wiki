@@ -27,4 +27,4 @@
 * [[Combining translated and protein searches|Methods#combining-translated-nucleotide-and-protein-hits]]
 
 **[[Licenses]]**  
- 
+**[[Citation|https://github.com/evolarjun/amr/wiki#citation]]**  
