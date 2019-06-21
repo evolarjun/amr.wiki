@@ -1,9 +1,9 @@
 
 **[[Home/Overview|Home]]**  
 * [[New in AMRFinderPlus|AMRFinder 3.0 alpha]]  
-* [[Documentation for version 1|v1-Home]]  
+* [[Documentation AMRFinder v1|v1-Home]]   
 
-**Installing AMRFinderPlus**  
+**[[Installing AMRFinderPlus|Installing AMRFinder]]**  
 * [[Overview|Installing AMRFinder]]
 * [[Install with bioconda]] (recommended)   
 * [[Install with binary]]   
