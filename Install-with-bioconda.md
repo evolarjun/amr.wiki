@@ -36,7 +36,12 @@ conda config --add channels conda-forge
 
 # 2. Install AMRFinder with bioconda
 
-This will install AMRFinder and all of the prerequisites. 
+Make sure the conda environment you just created is activated
+```bash
+source miniconda3/bin/activate
+```
+
+Install AMRFinder and all of the prerequisites. 
 
 ```bash
 conda install -y -c bioconda ncbi-amrfinderplus
