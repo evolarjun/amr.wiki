@@ -41,6 +41,8 @@ There should be no differences in output.
 
 ## Troubleshooting
 
+### Make sure the dependencies are executable
+
 The most common issues are that the AMRFinderPlus can't find blast or HMMER binaries. Make sure you can run the following:
 
 ```bash
@@ -53,6 +55,11 @@ hmmsearch -h
 ```
 If that command doesn't print a help message from HMMER then AMRFinder may not know where to find the HMMER executables.  If you installed HMMER via bioconda then running `source ~/miniconda3/bin/activate` may fix this issue.
 
+### Download the latest database
+
+```bash
+amrfinder -u
+```
 ### Try updating to the latest version
 
 ```bash
