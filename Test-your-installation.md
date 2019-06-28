@@ -53,6 +53,12 @@ hmmsearch -h
 ```
 If that command doesn't print a help message from HMMER then AMRFinder may not know where to find the HMMER executables.  If you installed HMMER via bioconda then running `source ~/miniconda3/bin/activate` may fix this issue.
 
+### Try updating to the latest version
+
+```bash
+conda update -c bioconda -y ncbi-amrfinderplus
+```
+
 ## Email
 
 If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov. 
