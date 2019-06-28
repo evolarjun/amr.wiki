@@ -207,7 +207,7 @@ reported as two lines, one for each portion of the fusion. Gene symbol, Protein
 name, Name of closest protein, HMM id, and HMM description are with respect to
 the individual elements of the fusion. This behavior is subject to change.
 
-File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error messages.
+File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
 
-If you find bugs not listed here or have other questions/comments please email
+If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov.
