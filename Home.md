@@ -51,7 +51,7 @@ in select organisms.
 [[Methods|Methods]]<br>
 [[AMRFinderPlus database]]
 
-## Other Resources
+## Related Resources
 
 The Pathogen Detection team at NCBI has curated other [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/)
