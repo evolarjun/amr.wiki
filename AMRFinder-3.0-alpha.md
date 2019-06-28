@@ -4,7 +4,7 @@
 * Screen for select point mutations for antibiotic resistance from Salmonella, E. coli, and Campylobacter
     * Protein mutations in: 50S_L22 protein, acrB, acrR, basR, cmeR, cyaA, fabG, fabI, folP, gyrA, gyrB, lon, marR, murA, nfsA, ompF, parC, parE, pmrA, pmrB, ptsI, ramR, rpoB, rpsL, soxR, soxS, tufA, uhpA, uhpT
     * Nucleotide mutations in 16S and 23S rRNA
-    * Included point mutations are listed in the reference gene database (https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/)
+    * Included point mutations are listed in the reference gene catalog (https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/)
 * New "Plus" genes 
     * virulence factors
     * biocide resistance
