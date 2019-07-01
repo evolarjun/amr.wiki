@@ -108,22 +108,23 @@ hmmer) if not in the path.
 
 ## Input file formats
 
-`-p <protein_fasta>` and `-n <nucleotide_fasta>`: FASTA files are in standard
-format. The identifiers reported in the output are the first non-whitespace
-characters on the defline.
+#### `-g <gff_file>` 
 
-`-g <gff_file>` GFF files are used to get sequence coordinates for AMRFinder
-hits from protein sequence. The identifier from the identifier from the FASTA
-file is matched up with the 'Name=' attribute from field 9 in the GFF file. See
+GFF files are used to get sequence coordinates for AMRFinder
+hits from protein sequence. The value of the 'Name=' variable in the 9th field in
+the GFF must match the identifier in the protein FASTA file (everything between
+the '>' and the first whitespace character on the defline). The first
+column of the GFF must be the nucleotide sequence identifier in the
+nucleotide_fasta if provided (everything between the '>' and the first
+whitespace character on the defline). See
 [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.gff) for a simple example. See [[Test your installation]] for full examples.
 
-`-p <protein_fasta>` and `-n <nucleotide_fasta>`
-
-FASTA files are in standard format. The identifiers reported in the output are
-the first non-whitespace characters on the defline. Example:
+#### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
+FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
+the first non-whitespace characters on the defline. Sequence identifiers are what is reported AMRFinder output Example FASTA files:
 [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.fa)
-or
-[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa).
+and
+[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
 
 ## Output format
 
