@@ -54,7 +54,7 @@ You should see something like [test_prot.expected](https://github.com/ncbi/amr/b
     vanG	vanG	D-alanine--D-serine ligase VanG	EXACT	349	349	100.00	100.00	349	WP_063856695.1	D-alanine--D-serine ligase VanG	NF000091.3	D-alanine--D-serine ligase VanG
 
 ```shell
-~/amrfinder$ ./amrfinder -n test_dna.fa
+~/amrfinder$ ./amrfinder.pl -n test_dna.fa
 ```
 
 You should see something like [test_dna.expected](https://github.com/ncbi/amr/blob/master/test_dna.expected)
