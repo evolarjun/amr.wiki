@@ -50,7 +50,7 @@ Note that you may need to run `source ~/miniconda3/bin/activate` before running 
 mkdir amrfinder && cd amrfinder
 
 # Download the binaries
-curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0.11.tar.gz | tar xvz
+curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0.12.tar.gz | tar xvz
 
 # Download the latest AMRFinderPlus database
 ./amrfinder -u
