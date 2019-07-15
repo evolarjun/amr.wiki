@@ -16,7 +16,7 @@ virulence factors, biocide, heat, acid, and metal resistance genes.
 AMRFinderPlus is available as a full release, it will supercede the original
 version of AMRFinder. By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
-See [[Running AMRFinder]] for information on how to get the additional hit types.
+See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
@@ -47,7 +47,7 @@ sequences it uses BLASTX translated searches and the hierarchical tree of gene
 families. Adding the `--organism` option enables screening for point mutations
 in select organisms.
 
-[[Running AMRFinderPlus|Running-AMRFinder]]<br>
+[[Running AMRFinderPlus]]<br>
 [[Methods|Methods]]<br>
 [[AMRFinderPlus database]]
 
