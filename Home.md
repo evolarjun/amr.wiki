@@ -5,7 +5,7 @@ See [[Version 1 documentation|v1 Home]] for Version 1 documentation. We will con
 ## Overview for AMRFinderPlus 3.0-*alpha*
 
 This software and the accompanying database are designed to find acquired
-antimicrobial resistance genes in bacterial protein or nucleotide sequences as 
+antimicrobial resistance genes in bacterial protein or assembled nucleotide sequences as 
 well as known point mutations for several taxa.
 With AMRFinderPlus we have added select members of additional classes of genes such as 
 virulence factors, biocide, heat, acid, and metal resistance genes.
