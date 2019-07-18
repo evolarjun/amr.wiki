@@ -34,7 +34,7 @@ diff test_dna.expected test_dna.got
 Full combined search:
 ```bash
 amrfinder --plus -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Campylobacter > test_both.got
-diff test_both.got test_both.expected
+diff test_both.expected test_both.got
 ```
 
 There should be no differences in output.
