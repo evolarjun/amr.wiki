@@ -83,7 +83,7 @@ Within each database directory there are the following files
 # File formats
 
 ## `AMRProt`
-FASTA formatted file containing curated AMR Protein sequences along with thename of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
+FASTA formatted file containing curated AMR Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI
