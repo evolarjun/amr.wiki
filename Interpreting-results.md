@@ -88,7 +88,7 @@ These are classifications of the effect of the gene on resistance to specific
 substences. These fields are also used to add typing information in the cases
 of stx and intimins. These fields are blank for many "plus" genes.
 
-[[class-subclass]] has a list of possible value combinations for the class
+[[class-subclass]] is the list of possible value combinations for the class
 and subclass fields. For AMR genes "Class" can be thought of as drug class, and
 'Subclass' contains a more specific drug designations where known. For some
 antigen and virulence genes that are often referred to by type specific type
