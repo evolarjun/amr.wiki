@@ -20,9 +20,9 @@
 
 **[[Interpreting results]]**  
 * [[Genotypes vs. Phenotypes|Interpreting results#genotype-vs-phenotype]]
-* [["plus" vs. "core"|the-scope-column-and-the---plus-option]]
+* [["plus" vs. "core"|Interpreting results#the-scope-column-and-the---plus-option]]
 * [[AMRFinderPlus "Method" column|Interpreting results#the-method-column]]
-* [[Element type and Subtype|Interpeting results#element-type-and-subtype]]
+* [[Element type and Subtype|Interpreting results#element-type-and-subtype]]
 * [[Class and Subclass|Interpreting results#class-and-subclass]]
 
 
