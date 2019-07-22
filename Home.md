@@ -49,7 +49,8 @@ in select organisms.
 
 [[Running AMRFinderPlus]]<br>
 [[Methods|Methods]]<br>
-[[AMRFinderPlus database]]
+[[AMRFinderPlus database]]<br>
+[[Interpreting results]]
 
 ## Related Resources
 
