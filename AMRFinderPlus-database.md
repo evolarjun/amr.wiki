@@ -37,33 +37,39 @@ over-interpretation.
 
 ## Availability
 
-The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/v2.data. Files on the FTP site are in the structure:
+The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial\_resistance/
+ Files on the FTP site are in the structure:
 
+     |- /AMRFinder
          |- data
               |- latest
               |- YYYY-MM-DD.#
                    |- fam.tab
                    |- AMRProt
                    |- AMR.LIB
-				   |- AMR_CDS
-				   |- AMRProt-point_mut.tab
-				   |- AMR_DNA-Campylobacter
-				   |- AMR_DNA-Campylobacter.tab
-				   |- AMR_DNA-Escherichia
-				   |- AMR_DNA-Escherichia.tab
-				   |- AMR_DNA-Salmonella
-				   |- AMR_DNA-Salmonella.tab
                    |- changes.txt
               |- YYYY-MM-DD.#
                 ...
+    |- /AMRFinderPlus
+         |- data
+              |- latest
+              |- YYYY-MM-DD.#
+                   |- fam.tab
+                   |- AMRProt
+                   |- AMR.LIB
+                   |- changes.txt
+                   |- ReferenceGeneCatalog.txt
+                   ...
+              |- YYYY-MM-DD.#
+                ...
 
-Where [data/latest](https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/v2.data/latest) is a link to the most recent version of the AMRFinderPlus database.
+Where [data/latest](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/) is a link to the most recent version of the AMRFinderPlus database.
 
 For easier analysis with other tools we provide the reference genes used by
 AMRFinderPlus along with with additional metadata in the [Reference Gene
 Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as a
 [tab-delimited
-file](https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/v2.data/latest/AMRFinderPlus_gene_catalog.tsv).
+file](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/ReferenceGeneCatalog.txt).
 The HMMs along with seed alignments are published on [our ftp site](https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest) as well.
 
 # Files
