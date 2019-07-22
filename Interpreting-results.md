@@ -1,12 +1,30 @@
-## The "Scope" column and the `--plus` option
-
-By default AMRFinderPlus presents a list of genes of use to those interested primarily in antimicrobial resistance prediction or epidemiology. These genes have a "Scope" value of "core", and are the set of genes and mutations that we find to have evidence of phenotypic effect in wildtype backgrounds. In a few cases the curators may also include genes that have certain functional alleles, or are of particuar public health interest.
-
 ## Genotype vs. Phenotype
 
-Users of AMRFinderPlus or its supporting data files are cautioned that presence of a gene encoding an antimicrobial resistance (AMR) protein does not necessarily indicate that the isolate carrying the gene is resistant to the corresponding antibiotic. AMR genes must be expressed to confer resistance. An enzyme that acts on a class of antibiotic, such as the cephalosporins, may confer resistance to some but not others. Many AMR proteins reduce antibiotic susceptibility somewhat, but not sufficiently to change the isolate from "sensitive" to "intermediate" or "resistant." Meanwhile, an isolate may gain resistance to an antibiotic by mutational processes, such as the loss of porin required to allow the antibiotic into the cell. For some families of AMR proteins, especially those borne on plasmids, correlations of genotype to phenotype are much more easily deciphered, but users are cautioned against over-interpretation.
+Users of AMRFinderPlus or its supporting data files are cautioned that presence
+of a gene encoding an antimicrobial resistance (AMR) protein does not
+necessarily indicate that the isolate carrying the gene is resistant to the
+corresponding antibiotic. AMR genes must be expressed to confer resistance. An
+enzyme that acts on a class of antibiotic, such as the cephalosporins, may
+confer resistance to some but not others. Many AMR proteins reduce antibiotic
+susceptibility somewhat, but not sufficiently to change the isolate from
+"sensitive" to "intermediate" or "resistant." Meanwhile, an isolate may gain
+resistance to an antibiotic by mutational processes, such as the loss of porin
+required to allow the antibiotic into the cell. For some families of AMR
+proteins, especially those borne by plasmids, correlations of genotype to
+phenotype are much more easily deciphered, but users are cautioned against
+over-interpretation.
 
-## The hit "method"
+## The "Scope" column and the `--plus` option
+
+By default AMRFinderPlus presents a list of genes of use to those interested
+primarily in antimicrobial resistance prediction or epidemiology. These genes
+have a "Scope" value of "core", and are the set of genes and mutations that we
+find to have evidence of phenotypic effect in wildtype backgrounds. In a few
+cases the curators may also include genes that have certain functional alleles,
+or are of particuar public health interest.
+
+
+## The "Method" column
 
 Important information about how likely the hit is to be functional and/or how novel a hit is can be found in the "method" column. A description of possible values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P' that indicates whether it was found using translated genomic sequence or protein sequence. 
 
@@ -66,9 +84,33 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 
 ## Class and Subclass
 
-These are classifications of the effect of the gene on resistance to specific substences. These fields are also used to add typing information in the cases of stx and intimins.
+These are classifications of the effect of the gene on resistance to specific
+substences. These fields are also used to add typing information in the cases
+of stx and intimins. These fields are blank for many "plus" genes.
 
-# ----------- Work remains to be done here ---------- #
+[class_subclass.txt] has a list of possible value combinations for the class
+and subclass fields. For AMR genes "Class" can be thought of as drug class, and
+'Subclass' contains a more specific drug designations where known. For some
+antigen and virulence genes that are often referred to by type specific type
+information is included here as follows:
+
+For eae (Intimin) genes the "Class" is INTIMIN, while the subclass contains the intimin type (ALPHA, BETA, EPSILON, GAMMA, IOTA, LAMBDA, or RHO).
+
+For stx (Siga toxin) genes the possibilities for "Class" and "Subclass" provide typing information as follows:
+
+| Class | Subclass |
+| ----- | -------- |
+| STX1  |  STX1A   |
+| STX1  |  STX1B   |
+| STX1  |  STX1C   |
+| STX1  |  STX1D   |
+| STX2  |  STX2A   |
+| STX2  |  STX2B   |
+| STX2  |  STX2C   |
+| STX2  |  STX2D   |
+| STX2  |  STX2E   |
+| STX2  |  STX2F   |
+| STX2  |  STX2G   |
 
 ## Known Issues
 
