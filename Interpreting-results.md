@@ -14,6 +14,20 @@ proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
 over-interpretation.
 
+## Summary
+
+There are several columns that can help inform your understanding of function.
+See [[An example report|Running-AMRFinderPlus#sample-amrfinder-report]] for an
+example of the possible values for the different columns described below. To
+briefly summarize, the "Method" column combined with the % identity  indicates
+how a hit was identified, and whether the protein is a partial, an exact match
+to a known sequence, etc. This should give an indication of how confident you
+should be that this is a full-length functional gene. The "core" vs. "plus"
+column should help you to determine the level of curation that went into the
+inclusion of that gene in the database. The Sequence name, Type, Subtype,
+Class, and Subclass provides an estimation of the category and
+function for the gene.
+
 ## The "Scope" column and the `--plus` option
 
 By default AMRFinderPlus presents a list of genes of use to those interested
@@ -26,7 +40,12 @@ or are of particuar public health interest.
 
 ## The "Method" column
 
-Important information about how likely the hit is to be functional and/or how novel a hit is can be found in the "method" column. A description of possible values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P' that indicates whether it was found using translated genomic sequence or protein sequence. 
+Important information about how likely the hit is to be functional and/or how
+novel a hit is can be found in the "method" column. A description of possible
+values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. 
+Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P'
+that indicates whether it was found using translated genomic sequence or
+protein sequence. 
 
 ### EXACTX, EXACTP, ALLELEX, and ALLELEP
 
@@ -48,11 +67,19 @@ usually occurrs for 'plus' genes where no HMM and cutoff have been curated.
 
 ### PARTIALX, PARTIALP, PARTIAL_CONTIG_ENDX, and PARTIAL_CONTIG_ENDP
 
-Hits < 90% of the length of the database protein are called either "PARTIAL" if the hit is internal to a contig or "PARTIAL_CONTIG_END" if the gene could have been broken by a contig boundary. Because assemblers sometimes split genes over multiple contigs, genes that are PARTIAL_CONTIG_END are often full-length in reality. Note that searches using only protein FASTA files (`-p <protein_fasta`) do not know about contig boundaries and so all <90% coverage hits will just be called PARTIAL.
+Hits < 90% of the length of the database protein are called either "PARTIAL" if
+the hit is internal to a contig or "PARTIAL_CONTIG_END" if the gene could have
+been broken by a contig boundary. Because assemblers sometimes split genes over
+multiple contigs, genes that are PARTIAL_CONTIG_END are often full-length in
+reality. Note that searches using only protein FASTA files (`-p <protein_fasta`) 
+do not know about contig boundaries and so all <90% coverage hits will just
+be called PARTIAL.
 
 ### INTERNAL_STOP
 
-These are genes that when translated from genomic sequence have a stop codon before the end of the database protein. These are less likely to be functional, and can only be assessed if the `-n <nucleotide_fasta>` option is used.
+These are genes that when translated from genomic sequence have a stop codon
+before the end of the database protein. These are less likely to be functional,
+and can only be assessed if the `-n <nucleotide_fasta>` option is used.
 
 ### HMM
 
@@ -65,7 +92,7 @@ meet the BLAST cutoffs will show up as HMM-only hits.
 
 ### POINTX and POINTP
 
-Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their funtional relevance. Thus the absence of a POINTP or POINTX result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser|https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT] for a list of known point mutations. 
+Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their funtional relevance. Thus the absence of a POINTP or POINTX result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. 
 
 ## Element Type and Subtype
 
@@ -94,9 +121,11 @@ and subclass fields. For AMR genes "Class" can be thought of as drug class, and
 antigen and virulence genes that are often referred to by type, specific type
 information is included here as follows:
 
-For eae (Intimin) genes the "Class" is INTIMIN, while the subclass contains the intimin type (ALPHA, BETA, EPSILON, GAMMA, IOTA, LAMBDA, or RHO).
+For eae (Intimin) genes the "Class" is INTIMIN, while the subclass contains the
+intimin type (ALPHA, BETA, EPSILON, GAMMA, IOTA, LAMBDA, or RHO).
 
-For stx (Siga toxin) genes the possibilities for "Class" and "Subclass" provide typing information as follows:
+For stx (Siga toxin) genes the possibilities for "Class" and "Subclass" provide
+typing information as follows:
 
 | Class | Subclass |
 | ----- | -------- |
