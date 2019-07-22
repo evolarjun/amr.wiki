@@ -1,10 +1,3 @@
-## HMMER
-
-This distribution includes HMMER (c) Sean Eddy and the Howard Hughes Medical
-Institue and licensed under the GNU General Public License version 3 (GPLv3)
-(https://www.gnu.org/licenses/)
-
-See http://hmmer.org for details.
 
 ## PUBLIC DOMAIN NOTICE
 
@@ -26,3 +19,5 @@ In any work or product derived from this material, proper attribution of the
 authors as the source of the software or data should be made, using:
 https://ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/ as the 
 citation.
+
+
