@@ -15,9 +15,12 @@
 * [[Examples|Running AMRFinderPlus#examples]]
 * [[Input file formats|Running AMRFinderPlus#input file formats]]
 * [[Output format|Running AMRFinderPlus#output format]]
-* [[Common errors|Running Amrfinder#common errors and what they mean]]
-* [[Genotypes vs. Phenotypes|Running AMRFinderPlus#genotype vs. phenotypes]]
+* [[Common errors|Running AmrfinderPlus#common errors and what they mean]]
 * [[Known issues|Running AMRFinderPlus#known issues]]
+
+**[[Interpreting results]]**
+* [[Genotypes vs. Phenotypes|Interpreting results#genotype vs. phenotypes]]
+* [[AMRFinderPlus "Method" column|Interpreting results#The "Method" column]]
 
 
 **[[Methods]]**  
