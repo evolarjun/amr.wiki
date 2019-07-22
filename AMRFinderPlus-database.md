@@ -37,7 +37,7 @@ over-interpretation.
 
 ## Availability
 
-The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial\_resistance/
+The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/
  Files on the FTP site are in the structure:
 
      |- /AMRFinder
