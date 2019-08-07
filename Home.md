@@ -20,7 +20,7 @@ See [[Running AMRFinderPlus]] for information on how to get the additional hit t
 
 See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
 
-- Screening for point mutations in Salmonella, E. coli and Camplyobacter
+- Screening for point mutations in Salmonella, E. coli and Campylobacter
 - New "plus" genes of interest requested by our collaborators
     - virulence factors
     - biocide resistance
