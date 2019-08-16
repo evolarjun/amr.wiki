@@ -36,7 +36,7 @@ mutations use Escherichia as the organism.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
 
-`--core` Only provide results from the core AMRFinderPlus database. This will skip "Plus" gene results from virulence factors, stress-response genes, etc.
+`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc.
     
 ## Less frequently used options:
 
