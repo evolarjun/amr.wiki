@@ -10,12 +10,12 @@ amrfinder -u
 The [[bioconda installation|Install with bioconda]] doesn't yet include the test files, so you can use the following commands to download them:
 
 ```bash
-curl -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa \
-     -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.fa \
-     -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.gff \
-     -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_both.expected \
-     -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.expected \
-     -O https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.expected 
+curl -O https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa \
+     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa \
+     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff \
+     -O https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected \
+     -O https://raw.githubusercontent.com/ncbi/amr/master/test_dna.expected \
+     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.expected 
 ```
 
 
