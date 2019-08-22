@@ -4,7 +4,6 @@ See [[Test your installation]] for some basic examples and expected output.
 
 `amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`
 
-### Typical options
 
 The only required arguments are either `-p <protein_fasta>` for proteins or `-n <nucleotide_fasta>` for nucleotides. We also provide an automatic update
 mechanism to update the code and database by using `-u`. This will update to
