@@ -25,7 +25,15 @@ Or download the source from the [AMRFinderPlus github site](https://github.com/n
 make 
 ```
 
-You may have to adjust flags in the Makefile for libcurl and for different versions of GCC.
+To adjust the default database directory use something like the following (we are working on a more flexible way to define directories, but this solves the problem in the short term):
+
+```bash
+make clean
+make DEFAULT_DB_DIR=/usr/local/share/amrfinder/data
+```
+
+
+You may also have to adjust flags in the Makefile for libcurl and for different versions of GCC.
 
 # Installation
 
