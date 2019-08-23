@@ -32,7 +32,7 @@ resistance causing point mutations and blacklisting of common, non-informative
 genes. Point mutations are currently limited to one of *Campylobacter*, *Escherichia*, or
 *Salmonella*. Note that rRNA mutations will not be screened if only a protein
 file is provided. To screen known Shigella mutations use Escherichia as the
-organism. See [Organism option](#organism-option) below for more details.
+organism. See [Organism option](#--organism-option) below for more details.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
 
