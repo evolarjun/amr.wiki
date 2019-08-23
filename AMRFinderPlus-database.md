@@ -5,7 +5,7 @@ Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and is used
 by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
 browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) as well as the
-command-line version of [AMRFinderPlus|Home]. The 'core' subset version focuses
+command-line version of [[AMRFinderPlus|home]]. The 'core' subset version focuses
 on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa.
 
 The 'plus' subset include a less-selective set of genes of interest including
@@ -156,7 +156,7 @@ Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7 (Comple
 
 To build the AMR HMM collection, NCBI first assembled a comprehensive
 collection of acquired (and intrinsic) anti-microbial resistance proteins.
-Sources, published or collaborative, include
+Sources, published or collaborative, including
 
 *    the Lahey Clinic compilation of beta-lactamase sequences (http://www.lahey.org/studies/ and personal communications from Dr. George Jacoby and Karen Bush)
 *    the Pasteur Institute collection of beta-lactamase sequences
@@ -167,12 +167,14 @@ Sources, published or collaborative, include
 *    Marilyn Roberts personal communications
 *    "Oxford" - Derrick Crook personal communications
 
+Inputs from all of the above resources were then manually curated, and assembled into a hierarchical database with manually created and curated HMMs, blast rules, gene names, and gene symbols.
+
 In addition, NCBI continually mines the literature for new reports of AMR
 proteins.  The ResFams collection of AMR HMMs provided important help
 early in our efforts to develop the AMR protein hierarchy and the AMRFinderPlus
 tool, but all models were rebuilt with new seed alignment sequences, new
 alignments, new cutoff scores, and new biocuration. Development continued until
-all reportable proteins were covered by at least one AMR HMM, and
+all reportable AMR proteins were covered by at least one AMR HMM, and
 classification by HMM was sufficiently specific.
 
 NCBI is also responsible for the assignment of new beta lactamase alleles for
@@ -181,7 +183,7 @@ incorporated into AMRFinderPlus. See this page for more information:
 
 https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 
-Plus proteins were covered
+"Plus" proteins were covered based on requests from our collaborators at public health agencies, and most are identified using curated blast cutoffs. Many of the "plus" proteins come from classes of genes that are less intensely studied, and so you may be less confident of their impact on phenotype.
 
 ### Types of proteins covered
 
