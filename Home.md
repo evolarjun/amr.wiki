@@ -19,7 +19,7 @@ See [[Running AMRFinderPlus]] for information on how to get the additional hit t
 ### New in version 3.1-*beta*  (AMRFinderPlus)
 
 - New blacklisted gene feature to remove hits for common "--plus" genes generally uninformative for a given taxon
-- New database format to enable the blacklisting
+- New database file to enable the blacklisting
 
 ## Installation
 
