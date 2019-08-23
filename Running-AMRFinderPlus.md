@@ -82,7 +82,7 @@ hmmer) if not in the path.
 
 `--debug` Perform some additional integrity checks. May be useful for debugging, but not intended for public use.
 
-## Organism option
+## `--organism` option
 
 The `-O/--organism` option is used to get organism-specific results. For those
 organisms which have been curated using it will get optimized organism-specific
@@ -93,7 +93,11 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 
 We currently curate a limited set of organisms for point mutations and/or screening of some [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] that are not likely to be informative in those species:
 
+<!--
 | Organism option   | Point mutations   | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes |
+-->
+
+| Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes |
 | ----------------- | ----------------- | ------------------------- | ------------- |
 | Campylobacter     | X                 |                           |               | 
 | Escherichia       | X                 | X                         | Use for _Shigella_ and _Escherichia_ |
