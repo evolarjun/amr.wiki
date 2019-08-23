@@ -28,10 +28,11 @@ nucleotide_fasta if provided (everything between the '>' and the first
 whitespace character on the defline).
 
 `-O <organism>` or `--organism <organism>` Taxon used for screening known
-resistance causing point mutations. Currently limited to one of
-*Campylobacter*, *Escherichia*, or *Salmonella*. Note that rRNA mutations will
-not be screened if only a protein file is provided. To screen known Shigella
-mutations use Escherichia as the organism.
+resistance causing point mutations and blacklisting of common, non-informative
+genes. Point mutations are currently limited to one of *Campylobacter*, *Escherichia*, or
+*Salmonella*. Note that rRNA mutations will not be screened if only a protein
+file is provided. To screen known Shigella mutations use Escherichia as the
+organism. See [Organism option](#organism-option) below for more details.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
 
@@ -80,6 +81,27 @@ hmmer) if not in the path.
 `--parm <parameter string>` Pass additional parameters to amr_report. This is mostly used for internal purposes.
 
 `--debug` Perform some additional integrity checks. May be useful for debugging, but not intended for public use.
+
+## Organism option
+
+The `-O/--organism` option is used to get organism-specific results. For those
+organisms which have been curated using it will get optimized organism-specific
+results. AMRFinderPlus uses the `--organism` for two purposes:
+
+1. To screen for point mutations
+2. To filter out genes that are nearly universal in a group and uninformative
+
+We currently curate a limited set of organisms for point mutations and/or screening of some [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] that are not likely to be informative in those species:
+
+| Organism option   | Point mutations   | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes |
+| ----------------- | ----------------- | ------------------------- | ------------- |
+| Campylobacter     | X                 |                           |               | 
+| Escherichia       | X                 | X                         | Use for _Shigella_ and _Escherichia_ |
+| Klebsiella        |                   | X                         |               |
+| Salmonella        | X                 | X                         |               |
+| Staphylococcus    |                   | X                         |               |
+| Vibrio            |                   | X                         |               |
+
 
 ## Examples
 
