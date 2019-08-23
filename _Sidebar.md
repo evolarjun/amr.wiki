@@ -12,6 +12,7 @@
 
 **[[Running AMRFinderPlus|Running AMRFinderPlus]]**  
 * [[Usage (syntax/options)|Running AMRFinderPlus#usage]]
+* [[--organism option|Running AMRFinderPlus#organism-option]]
 * [[Examples|Running AMRFinderPlus#examples]]
 * [[Input file formats|Running AMRFinderPlus#input file formats]]
 * [[Output format|Running AMRFinderPlus#output format]]
@@ -24,7 +25,6 @@
 * [[AMRFinderPlus "Method" column|Interpreting results#the-method-column]]
 * [[Element type and Subtype|Interpreting results#element-type-and-subtype]]
 * [[Class and Subclass|Interpreting results#class-and-subclass]]
-
 
 
 **[[Methods]]**  
