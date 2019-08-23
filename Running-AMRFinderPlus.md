@@ -36,7 +36,7 @@ organism. See [Organism option](#--organism-option) below for more details.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
 
-`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc.
+`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc. See [[The database page|AMRFinderPlus-database#types-of-proteins-covered]] for details.
     
 ## Less frequently used options:
 
@@ -91,11 +91,11 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 1. To screen for point mutations
 2. To filter out genes that are nearly universal in a group and uninformative
 
-We currently curate a limited set of organisms for point mutations and/or screening of some [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] that are not likely to be informative in those species:
-
-<!--
-| Organism option   | Point mutations   | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes |
--->
+We currently curate a limited set of organisms for point mutations and/or
+screening of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that are not likely to be
+informative in those species: <!-- | Organism option   | Point mutations
+| Blacklisted [[plus genes|Interpreting
+results#the-scope-column-and-the-plus-option] | Notes | -->
 
 | Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes |
 | ----------------- | ----------------- | ------------------------- | ------------- |
