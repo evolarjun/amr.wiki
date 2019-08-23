@@ -83,7 +83,8 @@ Within each database directory there are the following files
 * `AMRProt-point_mut.tab` - Tab-delimited file of protein point mutation information
 * `AMR_DNA-*` - Curated resistance causing nucleotide sequences for point mutation assessment
 * `AMR_DNA-*.tab` - Tab-delimited file of nucleotide point-mutation information
-* `changes.txt` - A human-readable log listing the updates/changes with each release of the database.
+* `changes.txt` - A human-readable log listing the updates/changes with each release of the database
+* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and protein id to suppress
 
 
 # File formats

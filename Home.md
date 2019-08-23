@@ -2,33 +2,24 @@
 
 See [[Version 1 documentation|v1 Home]] for the most recent non-development release. We will continue to support version 1 until AMRFinderPlus has been more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.0-*alpha*
+## Overview for AMRFinderPlus 3.1
 
 This software and the accompanying database are designed to find acquired
-antimicrobial resistance genes in bacterial protein or assembled nucleotide sequences as 
-well as known point mutations for several taxa.
-With AMRFinderPlus we have added select members of additional classes of genes such as 
-virulence factors, biocide, heat, acid, and metal resistance genes.
+antimicrobial resistance genes in bacterial protein or assembled nucleotide
+sequences as well as known point mutations for several taxa. With AMRFinderPlus
+we have added select members of additional classes of genes such as virulence
+factors, biocide, heat, acid, and metal resistance genes.
 
-### New in version 3.0-*alpha*  (AMRFinderPlus)
-
-**NOTE** This is *alpha* software still under active development. Once
-AMRFinderPlus is available as a full release, it will supercede the original
+**NOTE** This is *beta* software still under active development. Once
+AMRFinderPlus is available as a full release we will no longer support the original
 version of AMRFinder. By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-See [[AMRFinderPlus 3.0-alpha|AMRFinder-3.0-alpha]] for details
+### New in version 3.1-*beta*  (AMRFinderPlus)
 
-- Screening for point mutations in Salmonella, E. coli and Campylobacter
-- New "plus" genes of interest requested by our collaborators
-    - virulence factors
-    - biocide resistance
-    - metal resistance
-    - heat resistance
-- Combined and integrated results from nucleotide and protein searches
-- New Class and Subclass fields for estimated AMR phenotypes where known
-- Updated algorithm also handles curated blast-similarity-based rules for some genes where HMMs have not been developed
+- New blacklisted gene feature to remove hits for common "--plus" genes generally uninformative for a given taxon
+- New database format to enable the blacklisting
 
 ## Installation
 
