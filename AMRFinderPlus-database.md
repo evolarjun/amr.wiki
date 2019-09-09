@@ -95,8 +95,8 @@ FASTA formatted file containing curated AMR Protein sequences along with the nam
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI
 2. Protein accession
-3. Fusion gene part number, 1 if not a fusion gene
-4. Total number of fusion parts, 1 if not a fusion gene
+3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
+4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. Internal family identifier - see fam.tab
 6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
 7. Resistance mechanism type
