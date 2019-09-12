@@ -92,11 +92,11 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 2. To filter out genes that are nearly universal in a group and uninformative
 
 We currently curate a limited set of organisms for point mutations and/or
-[[blacklisting|Interpreting
-results#the-scope-column-and-the-plus-option]] of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that are not likely to be
-informative in those species: <!-- | Organism option   | Point mutations
-| Blacklisted [[plus genes|Interpreting
-results#the-scope-column-and-the-plus-option] | Notes | -->
+blacklisting of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that
+are not likely to be informative in those species. Use the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) to identify the [point mutations](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/whitelisted_taxa:*) and [blacklisted genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*) that are affected by this option.
+
+
+<!-- | Organism option | Point mutations | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes | -->
 
 | Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes |
 | ----------------- | ----------------- | ------------------------- | ------------- |

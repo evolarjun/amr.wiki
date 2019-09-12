@@ -212,11 +212,13 @@ mutational changes that are not included in the database. We expect to increase 
 
 #### "Plus" proteins
 
-At the request of our collaborators we have added an expanded set of genes
-that are of interest in pathogens. This set includes stress response (biocide, metal, and heat resistance), virulence factors, and porins. These "plus" proteins have been primarily been
-added to the database with curated blast cutoffs, and are generally identified by blast
-searches. Some of these may not be acquired genes or mutations, but may be
-intrinsic in some organisms. The genes in this set have undergone a less stringent selection process and the database is not expected to be comprehensive.
+At the request of our collaborators we have added an expanded set of genes that
+are of interest in pathogens. This set includes stress response (biocide,
+metal, and heat resistance), virulence factors, some antigens, and porins. These
+"plus" proteins have been primarily been added to the database with curated
+blast cutoffs, and are generally identified by blast searches. Some of these
+may not be acquired genes or mutations, but may be intrinsic in some organisms. 
+
 
 ### Protein sequence curation
 

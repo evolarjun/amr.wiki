@@ -1,16 +1,14 @@
 ## Genotype vs. Phenotype
 
 Users of AMRFinderPlus or its supporting data files are cautioned that presence
-of a gene encoding an antimicrobial resistance (AMR) protein does not
-necessarily indicate that the isolate carrying the gene is resistant to the
-corresponding antibiotic. AMR genes must be expressed to confer resistance. An
-enzyme that acts on a class of antibiotic, such as the cephalosporins, may
-confer resistance to some but not others. Many AMR proteins reduce antibiotic
-susceptibility somewhat, but not sufficiently to change the isolate from
-"sensitive" to "intermediate" or "resistant." Meanwhile, an isolate may gain
-resistance to an antibiotic by mutational processes, such as the loss of porin
-required to allow the antibiotic into the cell. For some families of AMR
-proteins, especially those borne by plasmids, correlations of genotype to
+of a gene encoding an antimicrobial resistance (AMR) protein or mutation does
+not necessarily indicate that the isolate carrying the gene is resistant to the
+corresponding antibiotic. AMR genes must be expressed to confer resistance.
+Many AMR proteins reduce antibiotic susceptibility somewhat, but not
+sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain or
+lose resistance to an antibiotic by mutational processes. For example the loss
+of porin required to allow the antibiotic into the cell. For some families of
+AMR proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
 over-interpretation.
 
@@ -30,13 +28,15 @@ function for the gene.
 
 ## The "Scope" column and the `--plus` option
 
-By default AMRFinderPlus presents a list of genes of use to those interested
-primarily in antimicrobial resistance prediction or epidemiology. These genes
-have a "Scope" value of "core", and are the set of genes and mutations that we
-find to have evidence of phenotypic effect in wildtype backgrounds. In a few
-cases the curators may also include genes that have certain functional alleles,
-or are of particuar public health interest.
+AMRFinderPlus splits the database into two subsets. By default it only returns genes in the 'core' subset.
 
+- "Core": this subset includes highly curated, AMR-specific genes and proteins
+from the Bacterial Antimicrobial Resistance Reference Gene Database
+(BioProject PRJNA313047), plus point mutations. The sources of input for
+this curated database include: 1) allele assignments, 2) exchanges with other
+external curated resources, 3) reports of novel antimicrobial resistance
+proteins in the literature.
+- "Plus": this subset includes genes related to biocide and stress resistance, general efflux, virulence, or antigenicity. These genes are only shown if the `--plus` option is used.
 
 ## The "Method" column
 
@@ -47,16 +47,24 @@ Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P'
 that indicates whether it was found using translated genomic sequence or
 protein sequence. 
 
+### X and P suffix
+
+The methods that can apply to either nucleotide or protein sequence have
+a suffix appended to designate which type of search was used for that line in
+the report. The suffix indicates whether the line was identified in a protein
+(*P*) or nucleotide translated (*X*) input file.
+
 ### EXACTX, EXACTP, ALLELEX, and ALLELEP
 
 These mean that we have an amino-acid sequence identical protein in the
 AMRFinderPlus database. The ALLELE method is reserved for genes that have an
 allele numbering scheme, so the "Gene symbol" for an ALLELE hit is really an
 allele symbol specific for that exact sequence. EXACT matches have an identical
-amino-acid sequence in the database, but the "Gene symbol" can describe other
-closely related sequences. Note that if you run a combined search (including
-`-p`, `-n`, and `-g` options) and you get an ALLELEX or EXACTX result
-that means that the annotation did not contain the protein. 
+amino-acid sequence in the database, but the family does not have alleles so
+the same gene symbol may be shared with other closely related sequences. Note
+that if you run a combined search (including `-p`, `-n`, and `-g` options) and
+you get an ALLELEX or EXACTX result that means that the annotation did not
+contain the protein. 
 
 ### BLASTX and BLASTP
 
@@ -69,11 +77,13 @@ usually occurrs for 'plus' genes where no HMM and cutoff have been curated.
 
 Hits < 90% of the length of the database protein are called either "PARTIAL" if
 the hit is internal to a contig or "PARTIAL_CONTIG_END" if the gene could have
-been broken by a contig boundary. Because assemblers sometimes split genes over
-multiple contigs, genes that are PARTIAL_CONTIG_END are often full-length in
-reality. Note that searches using only protein FASTA files (`-p <protein_fasta`) 
-do not know about contig boundaries and so all <90% coverage hits will just
-be called PARTIAL.
+been broken by a contig boundary. "PARTIAL_CONTIG_END" require that the protein
+alignment ends within two nucelotides of the end of the contig with an
+orientation such that the end of the protein would extend off the end of the
+contig. Because assemblers sometimes split genes over multiple contigs, genes
+that are PARTIAL_CONTIG_END are often full-length in reality. Note that
+searches using only protein FASTA files (`-p <protein_fasta`) do not know about
+contig boundaries and so all < 90% coverage hits will just be called PARTIAL.
 
 ### INTERNAL_STOP
 
@@ -143,10 +153,18 @@ typing information as follows:
 
 ## Known Issues
 
+### Fusion genes
+
 Handling of fusion genes is still under active development. Currently they are
 reported as two lines, one for each portion of the fusion. Gene symbol, Protein
 name, Name of closest protein, HMM id, and HMM description are with respect to
 the individual elements of the fusion. This behavior is subject to change.
+
+### Frame shifted proteins
+
+AMRFinderPlus has no explicit detection of frame shifts. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it.
+
+### Input file formats
 
 File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
 
