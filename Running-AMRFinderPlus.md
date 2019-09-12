@@ -105,7 +105,7 @@ are not likely to be informative in those species. Use the [Reference Gene Catal
 | Klebsiella        |                   | X                         |               |
 | Salmonella        | X                 | X                         |               |
 | Staphylococcus    |                   | X                         |               |
-| Vibrio            |                   | X                         | Use for _Vibrio cholerae_ |
+| Vibrio            |                   | X                         | Use for _Vibrio cholerae_ only|
 
 
 ## Examples
