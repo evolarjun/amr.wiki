@@ -122,14 +122,14 @@ are not likely to be informative in those species. Use the [Reference Gene Catal
     # Translated nucleotide AMRFinder (will not use HMMs)
     amrfinder -n test_dna.fa
     
-    # Protein AMRFinder using GFF to get genomic coordinates
-    amrfinder -p test_prot.fa -g test_prot.gff
+    # Protein AMRFinder using GFF to get genomic coordinates and 'plus' genes
+    amrfinder -p test_prot.fa -g test_prot.gff --plus
     
     # Protein AMRFinder with Campylobacter protein point mutations
     amrfinder -p test_prot.fa -O Campylobacter
     
-    # Full AMRFinder+ search combining results
-    amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Campylobacter
+    # Full AMRFinderPlus search combining results
+    amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Campylobacter --plus
 
 
 ## Input file formats
