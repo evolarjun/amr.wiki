@@ -92,19 +92,20 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 2. To filter out genes that are nearly universal in a group and uninformative
 
 We currently curate a limited set of organisms for point mutations and/or
-screening of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that are not likely to be
+[[blacklisting|Interpreting
+results#the-scope-column-and-the-plus-option]] of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that are not likely to be
 informative in those species: <!-- | Organism option   | Point mutations
 | Blacklisted [[plus genes|Interpreting
 results#the-scope-column-and-the-plus-option] | Notes | -->
 
 | Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes |
 | ----------------- | ----------------- | ------------------------- | ------------- |
-| Campylobacter     | X                 |                           |               | 
+| Campylobacter     | X                 |                           | Use for _C. coli_ and _C. jejuni_ | 
 | Escherichia       | X                 | X                         | Use for _Shigella_ and _Escherichia_ |
 | Klebsiella        |                   | X                         |               |
 | Salmonella        | X                 | X                         |               |
 | Staphylococcus    |                   | X                         |               |
-| Vibrio            |                   | X                         |               |
+| Vibrio            |                   | X                         | Use for _Vibrio cholerae_ |
 
 
 ## Examples
