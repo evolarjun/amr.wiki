@@ -63,7 +63,7 @@ Note that this version of AMRFinderPlus is an alpha version. If you have any que
 
 ## Publication
 
-See our our [paper at bioRxiv](https://www.biorxiv.org/content/10.1101/550707v1) for more details.
+See our our [AMRFinder paper](https://www.ncbi.nlm.nih.gov/pubmed/31427293) for more details.
 
 ### Citation
 
