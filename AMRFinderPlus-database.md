@@ -90,12 +90,26 @@ Within each database directory there are the following files
 # File formats
 
 ## `AMRProt`
-FASTA formatted file containing curated AMR Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
+FASTA formatted file containing curated Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI
 2. Protein accession
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
+4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
+5. Internal family identifier - see fam.tab
+6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
+7. Resistance mechanism type
+8. Protein name
+
+## `AMR_CDS`
+FASTA formatted file containing coding sequences for curated Protein sequences along with the name of the gene/allele that they code for. This FASTA file has a custom formatted defline with additional metadata. Note that there is only one coding sequence included per protein in the database, and the coding sequence included here may not be a common one. This file is currently not used by AMRFinderPlus, but is included because it is often requested. Also note that these sequences include the stop codon. 
+
+Fields in the defline are separated by '|' characters and are as follows:
+1. Protein GI that this sequence codes for
+2. Protein accession
+3. DNA accession
+4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. Internal family identifier - see fam.tab
 6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
