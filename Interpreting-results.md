@@ -1,7 +1,7 @@
-## Genotype vs. Phenotype
+## Note regarding Genotype vs. Phenotype
 
 Users of AMRFinderPlus or its supporting data files are cautioned that presence
-of a gene encoding an antimicrobial resistance (AMR) protein or mutation does
+of a gene encoding an antimicrobial resistance (AMR) protein or resistance causing mutation does
 not necessarily indicate that the isolate carrying the gene is resistant to the
 corresponding antibiotic. AMR genes must be expressed to confer resistance.
 Many AMR proteins reduce antibiotic susceptibility somewhat, but not
@@ -10,7 +10,7 @@ lose resistance to an antibiotic by mutational processes. For example the loss
 of porin required to allow the antibiotic into the cell. For some families of
 AMR proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
-over-interpretation.
+over-interpretation. 
 
 ## Summary
 
