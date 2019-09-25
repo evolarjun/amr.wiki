@@ -6,8 +6,8 @@ not necessarily indicate that the isolate carrying the gene is resistant to the
 corresponding antibiotic. AMR genes must be expressed to confer resistance.
 Many AMR proteins reduce antibiotic susceptibility somewhat, but not
 sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain or
-lose resistance to an antibiotic by mutational processes. For example the loss
-of porin required to allow the antibiotic into the cell. For some families of
+lose resistance to an antibiotic by mutational processes, such as the loss
+of a porin required to allow the antibiotic into the cell. For some families of
 AMR proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
 over-interpretation. 
@@ -78,12 +78,12 @@ usually occurrs for 'plus' genes where no HMM and cutoff have been curated.
 Hits < 90% of the length of the database protein are called either "PARTIAL" if
 the hit is internal to a contig or "PARTIAL_CONTIG_END" if the gene could have
 been broken by a contig boundary. "PARTIAL_CONTIG_END" require that the protein
-alignment ends within two nucelotides of the end of the contig with an
+alignment ends within two nucleotides of the end of the contig with an
 orientation such that the end of the protein would extend off the end of the
 contig. Because assemblers sometimes split genes over multiple contigs, genes
 that are PARTIAL_CONTIG_END are often full-length in reality. Note that
-searches using only protein FASTA files (`-p <protein_fasta`) do not know about
-contig boundaries and so all < 90% coverage hits will just be called PARTIAL.
+searches using only protein FASTA files (`-p <protein_fasta`) do use
+contig location and so all < 90% coverage hits will just be called PARTIAL.
 
 ### INTERNAL_STOP
 
@@ -96,13 +96,13 @@ and can only be assessed if the `-n <nucleotide_fasta>` option is used.
 HMM-only hits happen when the criteria for a BLAST hit is not met and an HMM
 match is above the curated cutoff for an HMM that has been created for that
 gene or gene family. These will usually be distant relatives of known gene
-families and may be candidates for a new gene family. Occasionally partial
-proteins that have diverged enough from known known database proteins to not
+families and may be candidates for a new gene family. Occasionally, partial
+proteins that have diverged enough from known database proteins to not
 meet the BLAST cutoffs will show up as HMM-only hits.
 
 ### POINTX and POINTP
 
-Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their funtional relevance. Thus the absence of a POINTP or POINTX result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. 
+Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their functional relevance. Thus the absence of a POINTP or POINTX result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. 
 
 ## Element Type and Subtype
 
@@ -121,8 +121,8 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 
 ## Class and Subclass
 
-These are classifications of the effect of the gene on resistance to specific
-substences. These fields are also used to add typing information in the cases
+These are classifications of the effect of the gene on resistance to various
+stresses. These fields are also used to add typing information in the cases
 of stx and intimins. These fields are blank for many "plus" genes.
 
 [[class-subclass]] is the list of possible value combinations for the class
@@ -157,7 +157,7 @@ typing information as follows:
 
 Handling of fusion genes is still under active development. Currently they are
 reported as two lines, one for each portion of the fusion. Gene symbol, Protein
-name, Name of closest protein, HMM id, and HMM description are with respect to
+name, Name of closest protein, HMM id, and HMM description are reported with respect to
 the individual elements of the fusion. This behavior is subject to change.
 
 ### Frame shifted proteins
