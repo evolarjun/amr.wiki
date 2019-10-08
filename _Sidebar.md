@@ -9,7 +9,6 @@
 * [[Install with binary]]   
 * [[Compile from source]]   
 * [[Test your installation]]  
-* [[Upgrading]]
 
 **[[Running AMRFinderPlus|Running AMRFinderPlus]]**  
 * [[Usage (syntax/options)|Running AMRFinderPlus#usage]]
@@ -19,6 +18,7 @@
 * [[Output format|Running AMRFinderPlus#output format]]
 * [[Common errors|Running AmrfinderPlus#common errors and what they mean]]
 * [[Known issues|Running AMRFinderPlus#known issues]]
+* [[Upgrading]]
 
 **[[Interpreting results]]**  
 * [[Genotypes vs. Phenotypes|Interpreting results#genotype-vs-phenotype]]
