@@ -55,8 +55,8 @@ is running. Error messages will still be printed.
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
-databases, but it is not a trivial exercise. See [[AMRFinderPlus
-database]] for details on the format.
+databases, but it is not a trivial exercise. See [AMRFinderPlus
+database] for more details on the format.
 
 `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
