@@ -14,7 +14,7 @@ To install binaries see [[Installing AMRFinder]].
 You can clone the repository using 
 ```bash
 git clone https://github.com/ncbi/amr.git
-git checkout v3b
+git checkout master
 ```
 
 Or download the source from the [AMRFinderPlus github site](https://github.com/ncbi/amr/tree/v3b).

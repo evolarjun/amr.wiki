@@ -34,9 +34,9 @@ genes. Point mutations are currently limited to one of *Campylobacter*, *Escheri
 file is provided. To screen known Shigella mutations use Escherichia as the
 organism. See [Organism option](#--organism-option) below for more details.
  
-`-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format YYYY-MM-DD.<version> (e.g., `2019-03-06.1`).
+`-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`).
 
-`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc. See [[The database page|AMRFinderPlus-database#types-of-proteins-covered]] for details.
+`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc. See [[AMRFinderPlus database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
     
 ## Less frequently used options:
 
