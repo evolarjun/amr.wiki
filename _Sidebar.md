@@ -9,7 +9,7 @@
 * [[Install with binary]]   
 * [[Compile from source]]   
 * [[Test your installation]]  
-* [[Upgrading AMRFinderPlus|Upgrading]]
+* [[Upgrading]]
 
 **[[Running AMRFinderPlus|Running AMRFinderPlus]]**  
 * [[Usage (syntax/options)|Running AMRFinderPlus#usage]]
