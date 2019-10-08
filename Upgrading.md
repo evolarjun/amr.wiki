@@ -1,0 +1,41 @@
+Updating the AMRFinderPlus database
+-----------------------------------
+
+This is covered in [[Running AMRFinderPlus]], but should be as easy as running:
+    
+    amrfinder --update
+
+Software Upgrades
+=================
+
+Instructions for upgrading AMRFinderPlus depend on how it was installed in the first place.
+
+Bioconda installations
+----------------------
+
+For Bioconda installations upgrading is simple:
+
+If necessary
+
+    source ~/miniconda3/bin/activate
+
+Then
+
+    conda update amrfinderplus
+
+Binary installations
+--------------------
+
+Basically just re-install, though you shouldn't have to install any prerequisites since presumably they're already installed so you just need to follow [[the instructions to download and untar the binary|Install-with-binary#installing-amrfinderplus-itself]]
+
+Source installation
+-------------------
+
+You should update your sources to the latest release version of the software (e.g., `git pull`)
+or download the latest sources from the [latest release](https://github.com/ncbi/amr/releases/latest). Then run:
+
+    make clean
+    make
+
+See [[Compile from source]] for more details.
+
