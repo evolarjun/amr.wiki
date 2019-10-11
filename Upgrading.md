@@ -32,8 +32,9 @@ Source installation
 -------------------
 
 You should update your sources to the latest release version of the software (e.g., `git pull`)
-or download the latest sources from the [latest release](https://github.com/ncbi/amr/releases/latest). Then run:
-
+or download the latest sources from the [latest release](https://github.com/ncbi/amr/releases/latest). For example:
+    
+    git pull
     make clean
     make
 
