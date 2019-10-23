@@ -1,5 +1,5 @@
-Updating the AMRFinderPlus database
------------------------------------
+Database Upgrades
+=================
 
 This is covered in [[Running AMRFinderPlus]], but should be as easy as running:
     
