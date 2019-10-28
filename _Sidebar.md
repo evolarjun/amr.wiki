@@ -30,10 +30,14 @@
 
 **[[Methods]]**  
 * **[[AMRFinderPlus database]]**  
+** [[Availability|AMRFinderPlus database#availability]]
+** [[Database Files|AMRFinderPlus database#files]]
+** [[File Formats|AMRFinderPlus database#file-formats]]
+** [[Database curation methods|database-curation-methods]]
 * [[Protein searches|Methods#Protein-searches--p]]
 * [[Translated nucleotide searches|Methods#translated-dna-searches--n]]
 * [[Point mutations|Methods#point-mutation-identification]]
 * [[Combining translated and protein searches|Methods#combining-translated-nucleotide-and-protein-hits]]
 
 **[[Licenses]]**  
-**[[Citation|https://github.com/evolarjun/amr/wiki#citation]]**  
+**[[Citation|Home#citation]]**  
