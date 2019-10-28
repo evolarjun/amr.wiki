@@ -1,4 +1,3 @@
-
 **[[Home/Overview|Home]]**  
 * [[New in AMRFinderPlus|AMRFinder 3.0 alpha]]  
 * [[Documentation for AMRFinder v1|v1-Home]]   
@@ -30,10 +29,10 @@
 
 **[[Methods]]**  
 * **[[AMRFinderPlus database]]**  
-** [[Availability|AMRFinderPlus database#availability]]
-** [[Database Files|AMRFinderPlus database#files]]
-** [[File Formats|AMRFinderPlus database#file-formats]]
-** [[Database curation methods|database-curation-methods]]
+    * [[Availability|AMRFinderPlus database#availability]]
+    * [[Database Files|AMRFinderPlus database#files]]
+    * [[File Formats|AMRFinderPlus database#file-formats]]
+    * [[Database curation methods|AMRFinderPlus database#database-curation-methods]]
 * [[Protein searches|Methods#Protein-searches--p]]
 * [[Translated nucleotide searches|Methods#translated-dna-searches--n]]
 * [[Point mutations|Methods#point-mutation-identification]]
