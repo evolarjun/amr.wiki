@@ -113,7 +113,18 @@ Within each database directory there are the following files
 
 ## `ReferenceGeneCatalog.txt`
 
-This tab-delimited file is the canonical source of the Pathogen Detection Reference Gene Database. It is not used directly by the AMRFinderPlus software, but should be the place to go if your interested in the data behind AMRFinderPlus.  Each row is a protein or point-mutation, and each column is metadata about that protein or point-mutation.
+This tab-delimited file is the canonical source of the Pathogen Detection
+Reference Gene Database. This data is also visible in the [Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) (described
+[here](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#reference-gene-catalog)).
+While this file is not used directly by the AMRFinderPlus software, it should
+be the place to go if you are interested in the data behind AMRFinderPlus. The
+other files described here were designed for the use of the AMRFinderPlus
+software specifically and may change substantially in the future to enable new
+features of the software. 
+
+In this file each row is a protein or point-mutation, and each
+column is metadata about that protein or point-mutation.
 
 Tab-delimited fields are as follows:
 
