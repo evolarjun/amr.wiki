@@ -2,7 +2,7 @@
 
 See [[Version 1 documentation|v1 Home]] for the most recent non-development release. We will continue to support version 1 until AMRFinderPlus has been more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.1
+## Overview for AMRFinderPlus 3.2
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -16,10 +16,10 @@ version of AMRFinder. By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.1-*beta*  (AMRFinderPlus)
+### New in version 3.2-*beta*  (AMRFinderPlus)
 
-- New blacklisted gene feature to remove hits for common "--plus" genes generally uninformative for a given taxon
-- New database file to enable the blacklisting
+- New database format and FTP data directory. *NOTE*: This release is not backwards compatible with previous versions of AMRFinderPlus. See [[AMRFinderPlus database]]
+- Bug fixed AMRFinderPlus would sometimes miss small proteins. In real data we saw this cause AMRFinderPlus to miss astA in certain circumstances. 
 
 ## Installation
 
