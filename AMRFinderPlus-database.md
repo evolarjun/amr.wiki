@@ -152,7 +152,7 @@ be AMR, STRESS, or VIRULENCE.
 relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or VIRULENCE.
 8. **class** - "Class" provides a broad definition of the phenotype affected by
 the gene or allele, and includes phenotypes such as antimicrobial and stress
-resistance, virulence, and antigenicity. See [class subclass] for an
+resistance, virulence, and antigenicity. See [[class subclass]] for an
 enumeration of all classes and subclasses.
 9. **subclass** - Where it is known, "Subclass" provides a more specific
 definition of the particular antibiotics or classes that are affected by the
@@ -166,7 +166,7 @@ STX2E) and intimin subtypes (e.g., ALPHA) are defined for Shiga toxin
 proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
 respectively. Where the phenotypic information is incomplete,
 contradictory, or unclear, the "Class" value is used for the "Subclass"
-value. See [class subclass] for an enumeration of all classes and
+value. See [[class subclass]] for an enumeration of all classes and
 subclasses.
 10. **refseq_protein_accession** Accession of the RefSeq protein sequence
 record that defines this entry. In the case of point mutations this will be the
