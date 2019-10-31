@@ -96,7 +96,7 @@ The HMMs along with seed alignments are published on [our ftp site](https://ftp.
 
 Within each database directory there are the following files
 
-* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the, and should be the most convenient source of the database [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/).
+* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), and should be the most convenient source of the database.
 * `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the hierarchical structure behind the AMRFinderPlus database.
 * `AMRProt` - Curated AMR protiens in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
