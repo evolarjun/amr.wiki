@@ -427,7 +427,7 @@ above it in the hierarchy.
 Note that some nodes in the hierarchy group together child families that are
 not necessarily related by homology.  Such nodes will always lack an HMM.
 For example, the family bla ("beta-lactamase") contains child families bla-A
-("class A beta-lactamase") and "metallo-beta-lactamase"), which are similar in
+("class A beta-lactamase") and "metallo-beta-lactamase", which are similar in
 function but lack any sequence homology to each other.
 
 
