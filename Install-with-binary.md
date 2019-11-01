@@ -45,13 +45,11 @@ Note that you may need to run `source ~/miniconda3/bin/activate` before running 
 
 ## Installing AMRFinderPlus itself
 
+Download the latest binary release from https://github.com/ncbi/amr/releases/latest and untar it into a directory.
+
+Before you can use it you will need to get the latest AMRFinderPlus database:
+
 ```bash
-# Make an AMRFinderPlus directory
-mkdir amrfinder && cd amrfinder
-
-# Download the binaries
-curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0.12.tar.gz | tar xvz
-
 # Download the latest AMRFinderPlus database
 ./amrfinder -u
 ```
