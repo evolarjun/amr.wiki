@@ -1,7 +1,7 @@
 * [[Install with bioconda]]
 * [[Compile from source]]
 
-AMRFinderPlus requires HMMER, BLAST+, Linux, and perl. We provide Linux binaries, and the source code is available to compile AMRFinderPlus yourself though we haven't extensively tested compiling AMRFinderPlus on other systems and aren't supporting non-Linux systems at this time.
+AMRFinderPlus requires libcurl, HMMER and BLAST+. We only provide binaries for Linux, and the source code is available to compile AMRFinderPlus yourself though we haven't extensively tested compiling AMRFinderPlus on other systems and aren't supporting non-Linux systems at this time.
 
 We have not tested compiling AMRFinder in all circumstances and we recommend [[installing with bioconda|Install with bioconda]] for ease and simplicity. For basic instructions on compiling AMRFinderPlus see [[Compile from source]].
 
@@ -45,14 +45,23 @@ Note that you may need to run `source ~/miniconda3/bin/activate` before running 
 
 ## Installing AMRFinderPlus itself
 
+Download the latest binary release from https://github.com/ncbi/amr/releases/latest and untar it into a directory.
+
 ```bash
-# Make an AMRFinderPlus directory
-mkdir amrfinder && cd amrfinder
+mkdir amrfinder
+cd amrfinder
+# Get the URL of the latest binary tarball (linux only)
+URL=`curl -s https://api.github.com/repos/ncbi/amr/releases/latest \
+    | grep "browser_download_url.*amrfinder_binaries" \
+    | cut -d '"' -f 4`
+# Download the latest binary tarball
+curl -sOL "$URL"
 
-# Download the binaries
-curl -sL https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/AMRFinder_technical/amrfinder_binaries_v3.0.12.tar.gz | tar xvz
+# untar AMRFinderPlus
+filename=`basename $URL`
+tar xvfz $filename
 
-# Download the latest AMRFinderPlus database
+# Don't forget to download the latest database
 ./amrfinder -u
 ```
 
