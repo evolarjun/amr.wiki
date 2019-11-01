@@ -16,10 +16,12 @@ version of AMRFinder. By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.2-*beta*  (AMRFinderPlus)
+### New in version 3.2.1  (AMRFinderPlus)
 
 - New database format and FTP data directory. *NOTE*: This release is not backwards compatible with previous versions of AMRFinderPlus. See [[AMRFinderPlus database]]
 - Bug fixed AMRFinderPlus would sometimes miss small proteins. In real data we saw this cause AMRFinderPlus to miss astA in certain circumstances. 
+
+See [[New in AMRFinderPlus]] for more information.
 
 ## Installation
 
