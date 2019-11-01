@@ -96,7 +96,7 @@ The HMMs along with seed alignments are published on [our ftp site](https://ftp.
 
 Within each database directory there are the following files
 
-* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the, and should be the most convenient source of the database [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/).
+* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), and should be the most convenient source of the database.
 * `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the hierarchical structure behind the AMRFinderPlus database.
 * `AMRProt` - Curated AMR protiens in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
@@ -152,7 +152,7 @@ be AMR, STRESS, or VIRULENCE.
 relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or VIRULENCE.
 8. **class** - "Class" provides a broad definition of the phenotype affected by
 the gene or allele, and includes phenotypes such as antimicrobial and stress
-resistance, virulence, and antigenicity. See [class-subclass.md] for an
+resistance, virulence, and antigenicity. See [[class subclass]] for an
 enumeration of all classes and subclasses.
 9. **subclass** - Where it is known, "Subclass" provides a more specific
 definition of the particular antibiotics or classes that are affected by the
@@ -166,7 +166,7 @@ STX2E) and intimin subtypes (e.g., ALPHA) are defined for Shiga toxin
 proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
 respectively. Where the phenotypic information is incomplete,
 contradictory, or unclear, the "Class" value is used for the "Subclass"
-value. See [class-subclass.md] for an enumeration of all classes and
+value. See [[class subclass]] for an enumeration of all classes and
 subclasses.
 10. **refseq_protein_accession** Accession of the RefSeq protein sequence
 record that defines this entry. In the case of point mutations this will be the
@@ -427,7 +427,7 @@ above it in the hierarchy.
 Note that some nodes in the hierarchy group together child families that are
 not necessarily related by homology.  Such nodes will always lack an HMM.
 For example, the family bla ("beta-lactamase") contains child families bla-A
-("class A beta-lactamase") and "metallo-beta-lactamase"), which are similar in
+("class A beta-lactamase") and "metallo-beta-lactamase", which are similar in
 function but lack any sequence homology to each other.
 
 
