@@ -8,7 +8,7 @@ This version has a new database format and is not compatible with previous datab
 
 The database directory on our site has changed from https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/ to https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/ where we have altered the format to include a database version to better handle any format changes we may need to make in the future.
 
-The current database files are described [[Here|AMRFinderPlus database]].
+The current database files are [[described here|AMRFinderPlus database]].
 
 This version contains some bug fixes, addresses github issues #10 and #14, and has renamed the --O/--organism option from Vibrio to Vibrio_cholerae because the blacklisted genes from Vibrio_cholerae are not common in other Vibrio species and so should be reported there.
 
@@ -49,5 +49,5 @@ See [[Installing AMRFinder]] for help with new installations.
 
 # Help
 
-    Please email us at pd-help@ncbi.nlm.nih.gov if you any questions or concerns.
+Please email us at pd-help@ncbi.nlm.nih.gov if you any questions or concerns.
 

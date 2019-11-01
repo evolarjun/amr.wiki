@@ -16,8 +16,15 @@ NCBI, NLM, and the U.S. Government disclaim all warranties as to performance,
 merchantability or fitness for any particular purpose.
 
 In any work or product derived from this material, proper attribution of the
-authors as the source of the software or data should be made, using:
-https://ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/ as the 
-citation.
+authors as the source of the software or data should be made, using the following
+citation:
+
+Feldgarden, M., Brover, V., Haft, D.H., Prasad, A.B., Slotta, D.J., Tolstoy,
+I., Tyson, G.H., Zhao, S., Hsu, C.-   H., McDermott, P.F., Tadesse, D.A.,
+Morales, C., Simmons, M., Tillman, G., Wasilenko, J., Folster, J.P.,
+Klimke,   W., 2019. Validating the NCBI AMRFinder Tool and Resistance Gene
+Database Using Antimicrobial Resistance Genotype- Phenotype Correlations in
+a Collection of NARMS Isolates. Antimicrob. Agents Chemother. 63 no. 11
+(November 1,     2019): e00483-19 https://doi.org/10.1128/AAC.00483-19.
 
 
