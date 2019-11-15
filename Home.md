@@ -16,10 +16,10 @@ version of AMRFinder. By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.2.1  (AMRFinderPlus)
+### New in version 3.2.3  (AMRFinderPlus)
 
-- New database format and FTP data directory. *NOTE*: This release is not backwards compatible with previous versions of AMRFinderPlus. See [[AMRFinderPlus database]]
-- Bug fixed AMRFinderPlus would sometimes miss small proteins. In real data we saw this cause AMRFinderPlus to miss astA in certain circumstances. 
+- Database format and ftp directory changed from version 3.1.1. *NOTE*: This release is not backwards compatible with the AMRFinderPlus v3.0 - v3.1 databases. See [[AMRFinderPlus database]].
+- Small bug fixes that do not affect the correctness of results, an enhanced error message for database issues, and additional functionality for internal (NCBI) pipeline use.
 
 See [[New in AMRFinderPlus]] for more information.
 
@@ -72,3 +72,4 @@ See our our [AMRFinder paper](https://www.ncbi.nlm.nih.gov/pubmed/31427293) for 
 ### Citation
 
 Feldgarden, M., Brover, V., Haft, D.H., Prasad, A.B., Slotta, D.J., Tolstoy, I., Tyson, G.H., Zhao, S., Hsu, C.-H., McDermott, P.F., Tadesse, D.A., Morales, C., Simmons, M., Tillman, G., Wasilenko, J., Folster, J.P., Klimke, W., 2019. Validating the NCBI AMRFinder Tool and Resistance Gene Database Using Antimicrobial Resistance Genotype-Phenotype Correlations in a Collection of NARMS Isolates. Antimicrob. Agents Chemother. 63 no. 11 (November 1, 2019): e00483-19 https://doi.org/10.1128/AAC.00483-19.
+
