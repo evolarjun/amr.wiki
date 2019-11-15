@@ -1,6 +1,8 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
-See [[Version 1 documentation|v1 Home]] for the most recent non-development release. We will continue to support version 1 until AMRFinderPlus has been more thoroughly tested and is ready for full release.
+See [[Version 1 documentation|v1 Home]] for the most recent non-development
+release. We will continue to support version 1 until AMRFinderPlus has been
+more thoroughly tested and is ready for full release.
 
 ## Overview for AMRFinderPlus 3.2
 
@@ -25,7 +27,8 @@ See [[New in AMRFinderPlus]] for more information.
 
 ## Installation
 
-AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to install the prerequisites.
+AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to
+install the prerequisites.
 
 [[Installation Instructions|Installing-AMRFinder]]
 
@@ -38,7 +41,8 @@ and HMMER to search protein sequences for AMR genes along with a hierarchical
 tree of gene families to classify and name novel sequences. With nucleotide
 sequences it uses BLASTX translated searches and the hierarchical tree of gene
 families. Adding the `--organism` option enables screening for point mutations
-in select organisms.
+in select organisms and suppresses the reporting of some that are extremely
+common in those organisms.
 
 [[Running AMRFinderPlus]]<br>
 [[Methods|Methods]]<br>
@@ -61,7 +65,9 @@ the software or database. This is a low-traffic list.
 
 ## Help
 
-Note that this version of AMRFinderPlus is an alpha version. If you have any questions about or experience problems running AMRFinderPlus, please contact pd-help@ncbi.nlm.nih.gov.
+Note that this version of AMRFinderPlus is an alpha version. If you have any
+questions about or experience problems running AMRFinderPlus, please contact
+pd-help@ncbi.nlm.nih.gov.
 
 [[License / Public Domain Notice|Licenses]]
 
