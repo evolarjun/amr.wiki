@@ -46,12 +46,7 @@ hierarchy exists, it must match at least one HMM up the hierarchy at above cutof
 
 ## Translated DNA searches (-n)
 
-Translated alignments using BLASTX of the assembly against the AMR protein
-database can be used to help identify partial, split, or unannotated AMR
-proteins using the `-word_size 3 -evalue 1e-20 -query_gencode <GENCODE> -seg no -comp_based_stats 0 -max_target_seqs 10000` 
-options. The algorithm for selecting hits is as described above for proteins,
-but note that HMM searches are not performed against the unannotated
-assembly.
+Translated AMRFinder can help to identify partial, split or unannotated AMR proteins. It runs BLASTX of the assembly genomic sequences against the AMR protein database with the parameters: `-word_size 3 -evalue 1e-10 -query_gencode <GENCODE> -seg no -comp_based_stats 0 -max_target_seqs 10000 -show_gis`. The algorithm for selecting hits is as described above for proteins, but HMM searches are not performed.
 
 ## Point mutation identification
 
