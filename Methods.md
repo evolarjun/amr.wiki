@@ -48,8 +48,7 @@ hierarchy exists, it must match at least one HMM up the hierarchy at above cutof
 
 Translated alignments using BLASTX of the assembly against the AMR protein
 database can be used to help identify partial, split, or unannotated AMR
-proteins using the `-task tblastn -word_size 3 -evalue 1e-20 -seg no -comp_based_stats 0 now is:
--word_size 3 -evalue 1e-20 -query_gencode GENCODE -seg no -comp_based_stats 0 -max_target_seqs 10000` 
+proteins using the `-word_size 3 -evalue 1e-20 -query_gencode <GENCODE> -seg no -comp_based_stats 0 -max_target_seqs 10000` 
 options. The algorithm for selecting hits is as described above for proteins,
 but note that HMM searches are not performed against the unannotated
 assembly.
