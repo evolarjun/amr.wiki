@@ -24,7 +24,9 @@ the GFF must match the identifier in the protein FASTA file (everything between
 the '>' and the first whitespace character on the defline). The first
 column of the GFF must be the nucleotide sequence identifier in the
 nucleotide_fasta if provided (everything between the '>' and the first
-whitespace character on the defline).
+whitespace character on the defline). To interpret the output of
+[external PGAP](https://github.com/ncbi/pgap) annotations use the `--pgap`
+option.
 
 `-O <organism>` or `--organism <organism>` Taxon used for screening known
 resistance causing point mutations and blacklisting of common, non-informative
@@ -49,6 +51,10 @@ only protein is used as the input.
 
 `-q` suppress the printing of status messages to standard error while AMRFinderPlus
 is running. Error messages will still be printed.
+
+`--pgap` Alters the GFF and FASTA file handling to correctly interpret the
+output of the pgap pipeline. Note that you should use the `annot.fna` file in
+the pgap output directory as the argument to the `-n/--nucleotide` option.
 
 `-d <database_dir>` or `--database <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
@@ -76,7 +82,7 @@ a description of the available tables.
 `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
 
-`--parm <parameter string>` Pass additional parameters to amr_report. This is mostly used for internal purposes.
+`--parm <parameter string>` Pass additional parameters to amr_report. This is mostly used for development and debugging.
 
 `--debug` Perform some additional integrity checks. May be useful for debugging, but not intended for public use.
 
