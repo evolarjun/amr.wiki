@@ -4,7 +4,6 @@ See [[Test your installation]] for some basic examples and expected output.
 
 `amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`
 
-
 The only required arguments are either `-p <protein_fasta>` for proteins or `-n <nucleotide_fasta>` for nucleotides. We also provide an automatic update
 mechanism to update the code and database by using `-u`. This will update to
 the latest AMR database, as well as any code changes in AMRFinderPlus. Use '`--help`'
@@ -124,11 +123,11 @@ are not likely to be informative in those species. Use the [Reference Gene Catal
     # Protein AMRFinder using GFF to get genomic coordinates and 'plus' genes
     amrfinder -p test_prot.fa -g test_prot.gff --plus
     
-    # Protein AMRFinder with Campylobacter protein point mutations
-    amrfinder -p test_prot.fa -O Campylobacter
+    # Protein AMRFinder with Escherichia protein point mutations
+    amrfinder -p test_prot.fa -O Escherichia
     
     # Full AMRFinderPlus search combining results
-    amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Campylobacter --plus
+    amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Escherichia --plus
 
 
 ## Input file formats

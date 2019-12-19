@@ -4,7 +4,7 @@ See [[Version 1 documentation|v1 Home]] for the most recent non-development
 release. We will continue to support version 1 until AMRFinderPlus has been
 more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.2
+## Overview for AMRFinderPlus 3.4.7
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -12,16 +12,21 @@ sequences as well as known point mutations for several taxa. With AMRFinderPlus
 we have added select members of additional classes of genes such as virulence
 factors, biocide, heat, acid, and metal resistance genes.
 
-**NOTE** This is *beta* software still under active development. Once
-AMRFinderPlus is available as a full release we will no longer support the original
-version of AMRFinder. By default the results returned by AMRFinderPlus will be
+By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.2.3  (AMRFinderPlus)
+### New in version 3.4.7  (AMRFinderPlus)
 
-- Database format and ftp directory changed from version 3.1.1. *NOTE*: This release is not backwards compatible with the AMRFinderPlus v3.0 - v3.1 databases. See [[AMRFinderPlus database]].
-- Small bug fixes that do not affect the correctness of results, an enhanced error message for database issues, and additional functionality for internal (NCBI) pipeline use.
+- Database format and ftp directory changed from version 3.2.3 to allow the
+detection of small indels and to add headers to some database files. *NOTE*:
+This release is not backwards compatible with the AMRFinderPlus v1.0 - v3.2
+databases. See [[AMRFinderPlus database]]. 
+- This version contains some minor bug fixes, some improvements in error
+reporting, and we have replaced the --gpipe option with a --pgap option
+that will properly interpret the output of the PGAP pipeline
+(https://github.com/ncbi/pgap). A --gpipe_org option has been added for use in
+the NCBI Pathogen Detection pipeline.
 
 See [[New in AMRFinderPlus]] for more information.
 
