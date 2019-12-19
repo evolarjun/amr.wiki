@@ -1,9 +1,11 @@
 Database Upgrades
 =================
 
-This is covered in [[Running AMRFinderPlus]], but should be as easy as running:
+This should be as easy as running:
     
     amrfinder --update
+
+Some users have reported errors with the automatic updating. Running `amrfinder_update -d <database directory>` allows you to update to a different directory and may resolve some issues.
 
 Software Upgrades
 =================
