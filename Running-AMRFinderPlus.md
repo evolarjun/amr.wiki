@@ -30,12 +30,14 @@ option.
 
 `-O <organism>` or `--organism <organism>` Taxon used for screening known
 resistance causing point mutations and blacklisting of common, non-informative
-genes. Point mutations are currently limited to one of *Campylobacter*, *Escherichia*, or
-*Salmonella*. Note that rRNA mutations will not be screened if only a protein
-file is provided. To screen known Shigella mutations use Escherichia as the
-organism. See [Organism option](#--organism-option) below for more details.
+genes. `amrfinder -l` will list the possible values for this option. Note that
+rRNA mutations will not be screened if only a protein file is provided. To
+screen known Shigella mutations use Escherichia as the organism. See [Organism
+option](#--organism-option) below for more details.
  
 `-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`).
+
+`-l` or `--list_organisms` Print the list of all possible taxonomy groups used with the `-O/--organism` option.
 
 `--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc. See [[AMRFinderPlus database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
     
@@ -89,7 +91,7 @@ hmmer) if not in the path.
 ## `--organism` option
 
 The `-O/--organism` option is used to get organism-specific results. For those
-organisms which have been curated using it will get optimized organism-specific
+organisms which have been curated, using `--organism` will get optimized organism-specific
 results. AMRFinderPlus uses the `--organism` for two purposes:
 
 1. To screen for point mutations
@@ -97,7 +99,15 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 
 We currently curate a limited set of organisms for point mutations and/or
 blacklisting of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that
-are not likely to be informative in those species. Use the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) to identify the [point mutations](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/whitelisted_taxa:*) and [blacklisted genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*) that are affected by this option.
+are not likely to be informative in those species. Use `amrfinder -l` to list
+the organism options that can be used in the current database. Use the
+[Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) to identify
+the [point
+mutations](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/whitelisted_taxa:*)
+and [blacklisted
+genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*)
+that are affected by this option.
 
 
 <!-- | Organism option | Point mutations | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes | -->
