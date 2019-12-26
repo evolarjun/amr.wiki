@@ -112,14 +112,16 @@ that are affected by this option.
 
 <!-- | Organism option | Point mutations | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes | -->
 
-| Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes |
-| ----------------- | ----------------- | ------------------------- | ------------- |
-| Campylobacter     | X                 |                           | Use for _C. coli_ and _C. jejuni_ | 
-| Escherichia       | X                 | X                         | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella        |                   | X                         |               |
-| Salmonella        | X                 | X                         |               |
-| Staphylococcus    |                   | X                         |               |
-| Vibrio            |                   | X                         | Use for _Vibrio cholerae_ only|
+| Organism option   | Point mutations   | Blacklisted `--plus` genes | Notes         |
+| ----------------- | ----------------- | -------------------------- | ------------- |
+| Campylobacter     | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
+| Enterococcus_faecalis | X             |                            |               |
+| Enterococcus_faecium | X              |                            |               |
+| Escherichia       | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
+| Klebsiella        |                   | X                          |               |
+| Salmonella        | X                 | X                          |               |
+| Staphylococcus    |                   | X                          |               |
+| Vibrio_cholerae   |                   | X                          |               |
 
 
 ## Examples
