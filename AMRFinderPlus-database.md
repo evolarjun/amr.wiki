@@ -108,6 +108,7 @@ Within each database directory there are the following files
 * `changes.txt` - A human-readable log listing the updates/changes with each release of the database
 * `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and protein id to suppress
 * `min_software_version.txt` - To enable software to detect compatible database this is the database format version
+* `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
 
 # File formats
