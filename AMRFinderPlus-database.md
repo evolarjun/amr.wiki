@@ -78,6 +78,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                         |- version.txt
                         |- changes.txt
                         |- ReferenceGeneCatalog.txt
+                        |- taxgroup.tab
                    |- YYYY-MM-DD.#
                    ...
 
