@@ -4,7 +4,7 @@ See [[Version 1 documentation|v1 Home]] for the most recent non-development
 release. We will continue to support version 1 until AMRFinderPlus has been
 more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.6.4
+## Overview for AMRFinderPlus 3.6.7
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -16,7 +16,7 @@ By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.6.4  (AMRFinderPlus)
+### New in version 3.6.7  (AMRFinderPlus)
 
 - Database format and ftp directory changed from version 3.2.3 to allow the
 detection of small indels and to add headers to some database files. *NOTE*:
