@@ -7,7 +7,7 @@ This should be as easy as running:
 
 Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using:
 
-    amrfinder_update -d <database directory>
+    amrfinder_update -d <database_directory>
 
 To use that directory use the `-d` option: 
 
