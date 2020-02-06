@@ -5,7 +5,13 @@ This should be as easy as running:
     
     amrfinder --update
 
-Some users have reported errors with the automatic updating. Running `amrfinder_update -d <database directory>` allows you to update to a different directory and may resolve some issues.
+Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using:
+
+    amrfinder_update -d <database directory>
+
+To use that directory use the `-d` option: 
+
+    amrfinder -d <database_directory>/latest  ...
 
 Software Upgrades
 =================
