@@ -4,7 +4,7 @@ See [[Version 1 documentation|v1 Home]] for the most recent non-development
 release. We will continue to support version 1 until AMRFinderPlus has been
 more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.6.7
+## Overview for AMRFinderPlus 3.6.10
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -16,17 +16,12 @@ By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.6.7  (AMRFinderPlus)
+### New in version 3.6.10  (AMRFinderPlus)
 
-- Database format and ftp directory changed from version 3.2.3 to allow the
-detection of small indels and to add headers to some database files. *NOTE*:
-This release is not backwards compatible with the AMRFinderPlus v1.0 - v3.2
-databases. See [[AMRFinderPlus database]]. 
-- This version contains some minor bug fixes, some improvements in error
-reporting, and we have replaced the --gpipe option with a --pgap option
-that will properly interpret the output of the PGAP pipeline
-(https://github.com/ncbi/pgap). A --gpipe_org option has been added for use in
-the NCBI Pathogen Detection pipeline.
+- Fix to github issue #21 - crash when `--mutation_all` and `-O Escherichia` options are used together
+- amrfinder will now dereference a soft link to find its run directory
+- Additional tests were added for point mutations
+- Refactored sequence identifier handling with --pgap option
 
 See [[New in AMRFinderPlus]] for more information.
 
