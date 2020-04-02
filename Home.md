@@ -4,7 +4,7 @@ See [[Version 1 documentation|v1 Home]] for the most recent non-development
 release. We will continue to support version 1 until AMRFinderPlus has been
 more thoroughly tested and is ready for full release.
 
-## Overview for AMRFinderPlus 3.6.10
+## Overview for AMRFinderPlus 3.6.15
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -16,12 +16,14 @@ By default the results returned by AMRFinderPlus will be
 similar to those returned by AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.6.10  (AMRFinderPlus)
+### New in version 3.6.15  (AMRFinderPlus)
 
-- Fix to github issue #21 - crash when `--mutation_all` and `-O Escherichia` options are used together
-- amrfinder will now dereference a soft link to find its run directory
-- Additional tests were added for point mutations
-- Refactored sequence identifier handling with --pgap option
+The primary update in this release is the way HMM accessions are handled for hits
+that are both based on BLAST and HMM hits. It also includes a minor bug fix.
+
+- HMM id and HMM description columns no longer use data from matching node in the hierarchy
+- Fix for space in database path issue https://github.com/ncbi/amr/issues/23
+- Fixed bug where missing DNA sites were not output using --mutation_all
 
 See [[New in AMRFinderPlus]] for more information.
 
