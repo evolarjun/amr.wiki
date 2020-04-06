@@ -77,8 +77,9 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                         |- min_software_version.txt
                         |- version.txt
                         |- changes.txt
-                        |- ReferenceGeneCatalog.txt
                         |- taxgroup.tab
+                        |- ReferenceGeneCatalog.txt
+                        |- amr_targets.fa
                    |- YYYY-MM-DD.#
                    ...
 
@@ -110,6 +111,7 @@ Within each database directory there are the following files
 * `min_software_version.txt` - To enable software to detect compatible database this is the database format version
 * `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
+* `amr_targets.fa` - The set of targets with reduced sequence redundancy used for the Pathogen Detection guided assembler prcess (SAUTE). These are derived from 'core' genes plus stx only. 
 
 # File formats
 
