@@ -1,4 +1,4 @@
-See [[Test your installation]] for some basic examples and expected output.
+See [[Test your installation]] for some basic examples of expected input and expected output.
 
 # Usage:
 
