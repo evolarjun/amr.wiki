@@ -125,7 +125,7 @@ that are affected by this option.
 | Vibrio_cholerae                 |                   | X                          |               |
 
 
-## Examples
+# Examples
 
     # print a list of command-line options
     amrfinder --help
@@ -149,7 +149,7 @@ that are affected by this option.
     amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Escherichia --plus
 
 
-## Input file formats
+# Input file formats
 
 #### `-g <gff_file>` 
 
@@ -169,7 +169,7 @@ the first non-whitespace characters on the defline. Sequence identifiers are wha
 and
 [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
 
-## Output format
+# Output format
 
 AMRFinder output is in tab-delimited format (.tsv). The output format depends
 on the options `-p`, `-n`, and `-g`. Protein searches with gff files (`-p <file.fa> -g <file.gff>` and translated dna searches (`-n <file.fa>`) will  
@@ -200,7 +200,8 @@ aph3pp-Ib_partial_5p_neg contig9       1  675      - aph(3'')-Ib   aminoglycosid
 sul2_partial_3p_neg      contig9     715 1377      - sul2          sulfonamide-resistant dihydropteroate synthase Sul2 core  AMR          AMR             SULFONAMIDE         SULFONAMIDE         PARTIAL_CONTIG_ENDP           221                       271                            81.55                           100.00              221 WP_001043265.1                sulfonamide-resistant dihydropteroate synthase Sul2                 NF000295.1 sulfonamide-resistant dihydropteroate synthase Sul2
 nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family nitroimidazole resistance protein      core  AMR          AMR             NITROIMIDAZOLE      NITROIMIDAZOLE      HMM                           166                        NA                               NA                               NA               NA NA                            NA                                                                  NF000262.1 NimIJ family nitroimidazole resistance protein
 ```
-Fields:
+
+### Fields:
 
 - Protein Identifier - This is from the FASTA defline for the protein or DNA sequence.
 - Contig id - (optional) Contig name.
@@ -249,5 +250,7 @@ the individual elements of the fusion. This behavior is subject to change.
 
 File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
 
+Bioconda installation on Mac is currently failing because the database path is not correctly set. Workaround is to use amrfinder-update manually and explicitly set the database option (either via `-d` commandline option or through environment variable AMRFINDER_DB).
+
 If you find bugs or have other questions/comments please email
-us at pd-help@ncbi.nlm.nih.gov.
+us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).
