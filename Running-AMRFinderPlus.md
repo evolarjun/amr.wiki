@@ -207,7 +207,7 @@ Fields:
 - Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
 - Stop - (optional) 1-based corrdinate of last nucleotide coding for protein in DNA sequence on contig.
 - Gene symbol - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
-- Sequence name - Full-text name for the protein or RNA.
+- Sequence name - Full-text name for the protein, RNA, or point mutation.
 - Scope - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
 - Element type - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
 - Element subtype - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
