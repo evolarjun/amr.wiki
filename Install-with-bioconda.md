@@ -38,7 +38,7 @@ conda config --add channels conda-forge
 
 Make sure the conda environment you just created is activated
 ```bash
-source miniconda3/bin/activate
+source ~/miniconda3/bin/activate
 ```
 
 Install AMRFinder and all of the prerequisites. 
