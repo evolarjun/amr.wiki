@@ -243,14 +243,23 @@ To automatically combine overlapping results from protein and nucleotide searche
 
 ## Known Issues
 
-Handling of fusion genes is still under active development. Currently they are
+#### File format checking is rudimentary 
+Software behavior with incorrect input is not always handled gracefully, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
+
+#### Prokka GFF files incompatible
+Using GFF files included with [Prokka](https://github.com/tseemann/prokka) does not work because the format is different from what AMRFinderPlus expects. Running the following perl one liner will convert the Prokka output into a GFF file that Perl can understand (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
+
+```
+perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
+```
+#### Fusion genes
+Handling of fusion genes is still under development. Currently they are
 reported as two lines, one for each portion of the fusion. Gene symbol, Protein
 name, Name of closest protein, HMM id, and HMM description are with respect to
 the individual elements of the fusion. This behavior is subject to change.
 
-File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
-
-Bioconda installation on Mac is currently failing because the database path is not correctly set. Workaround is to use amrfinder-update manually and explicitly set the database option (either via `-d` commandline option or through environment variable AMRFINDER_DB).
+#### Bioconda Mac installation
+Bioconda installation on Mac is currently failing because the database path is not correctly set. Workaround is to use amrfinder-update manually and explicitly set the database option (either via `-d` commandline option or through environment variable AMRFINDER_DB). 
 
 If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).
