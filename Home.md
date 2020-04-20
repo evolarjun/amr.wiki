@@ -8,12 +8,12 @@ more thoroughly tested and is ready for full release.
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
-sequences as well as known point mutations for several taxa. With AMRFinderPlus
+sequences as well as known resistance-associated point mutations for several taxa. With AMRFinderPlus
 we have added select members of additional classes of genes such as virulence
 factors, biocide, heat, acid, and metal resistance genes.
 
 By default the results returned by AMRFinderPlus will be
-similar to those returned by AMRFinder with some additional data on function.
+similar to those returned by the original AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
 ### New in version 3.6.15  (AMRFinderPlus)
