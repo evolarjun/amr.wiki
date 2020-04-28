@@ -160,9 +160,9 @@ the '>' and the first whitespace character on the defline). The first
 column of the GFF must be the nucleotide sequence identifier in the
 nucleotide_fasta if provided (everything between the '>' and the first
 whitespace character on the defline). See
-[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.gff) for a simple example. See [[Test your installation]] for how to run the examples. 
+[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) for a simple example. See [[Test your installation]] for how to run the examples. 
 
-Many annotation pipelines will not produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. See the [Known Issues section](#known-issues) below for some conversion commands. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov with examples of the FASTA and GFF files you are trying to use and we should be able to help.  
+Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. See the [Known Issues section](#known-issues) below for some conversion commands. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov with examples of the FASTA and GFF files you are trying to use and we should be able to help.  
 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
@@ -245,8 +245,8 @@ To automatically combine overlapping results from protein and nucleotide searche
 
 ## Known Issues
 
-#### File format checking is rudimentary 
-Software behavior with incorrect input is not always handled gracefully, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
+#### GFF file formats are non-standard
+GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](https://github.com/ncbi/amr/wiki/Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
 
 #### Prokka GFF files incompatible
 Using GFF files included with [Prokka](https://github.com/tseemann/prokka) does not work because the format is different from what AMRFinderPlus expects. Running the following perl one liner will convert the Prokka output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
