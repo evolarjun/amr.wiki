@@ -167,9 +167,9 @@ Many annotation pipelines will produce annotation files that AMRFinderPlus will 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
 the first non-whitespace characters on the defline. Sequence identifiers are what is reported AMRFinder output Example FASTA files:
-[`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_prot.fa)
+[`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa)
 and
-[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
+[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
 
 # Output format
 
@@ -182,7 +182,7 @@ include the `Contig id`, `start`, and `stop` columns.
 `amrfinder -p ` [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa) ` -g ` [`test_prot.gff`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) ` -n ` [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)` -O Campylobacter`
 
 Should
-result in the sample output shown below and in [`test_both.expected`](https://raw.githubusercontent.com/ncbi/amr/v3b/test_both.expected).
+result in the sample output shown below and in [`test_both.expected`](https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected).
 
 ```
 Protein identifier       Contig id Start Stop Strand Gene symbol   Sequence name                                       Scope Element type Element subtype Class               Subclass            Method              Target length Reference sequence length % Coverage of reference sequence % Identity to reference sequence Alignment length Accession of closest sequence Name of closest sequence                                            HMM id     HMM description

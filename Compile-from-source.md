@@ -17,7 +17,7 @@ git clone https://github.com/ncbi/amr.git
 git checkout master
 ```
 
-Or download the source from the [AMRFinderPlus github site](https://github.com/ncbi/amr/tree/v3b).
+Or download the source from the [AMRFinderPlus github site](https://github.com/ncbi/amr).
 
 # Compiling
 
