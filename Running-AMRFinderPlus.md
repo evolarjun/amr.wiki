@@ -127,6 +127,8 @@ that are affected by this option.
 
 # Examples
 
+These examples use the test files [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff), [test_prot.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa), and [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa) if you want to try them for yourself.
+
     # print a list of command-line options
     amrfinder --help
     
