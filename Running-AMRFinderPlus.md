@@ -160,7 +160,7 @@ the '>' and the first whitespace character on the defline). The first
 column of the GFF must be the nucleotide sequence identifier in the
 nucleotide_fasta if provided (everything between the '>' and the first
 whitespace character on the defline). See
-[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) for a simple example. See [[Test your installation]] for how to run the examples. 
+[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff), [test_prot.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa), and [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa) for a simple example. See [[Test your installation]] for how to run the examples. 
 
 Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. See the [Known Issues section](#known-issues) below for some conversion commands. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov with examples of the FASTA and GFF files you are trying to use and we should be able to help.  
 
