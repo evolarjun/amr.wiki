@@ -154,8 +154,8 @@ that are affected by this option.
 #### `-g <gff_file>` 
 
 GFF files are used to get sequence coordinates for AMRFinder
-hits from protein sequence. The value of the 'Name=' variable in the 9th field in
-the GFF must match the identifier in the protein FASTA file (everything between
+hits from protein sequence. **The value of the 'Name=' variable in the 9th field in**
+**the GFF must match the identifier in the protein FASTA file** (everything between
 the '>' and the first whitespace character on the defline). The first
 column of the GFF must be the nucleotide sequence identifier in the
 nucleotide_fasta if provided (everything between the '>' and the first
