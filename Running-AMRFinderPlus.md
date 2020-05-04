@@ -54,10 +54,6 @@ only protein is used as the input.
 `-q` suppress the printing of status messages to standard error while AMRFinderPlus
 is running. Error messages will still be printed.
 
-`--pgap` Alters the GFF and FASTA file handling to correctly interpret the
-output of the pgap pipeline. Note that you should use the `annot.fna` file in
-the pgap output directory as the argument to the `-n/--nucleotide` option.
-
 `-d <database_dir>` or `--database <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
@@ -71,10 +67,17 @@ curated similarity cutoffs.
 
 `-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
 
-`--point_mut_all <point_mut_report>` Report genotypes at all locations screened
+`--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
 mutations that were the sensitive variant and the point mutations that could
-not be called because the sequence was not found.
+not be called because the sequence was not found. Note "Gene symbols" for
+mutations not in the database (identifiable by [UNKNOWN] in the Sequence name
+field have offsets that are relative to the start of the sequence
+indicated in the field "Accession of closest sequence" while "Gene
+symbols" from known point-mutation sites have gene symbols that match
+the
+[https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/](Reference
+Gene Catalog) standardized nomenclature for point mutations.
 
 `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
@@ -83,6 +86,12 @@ a description of the available tables.
 
 `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
+
+`--pgap` Alters the GFF and FASTA file handling to correctly interpret the
+output of the pgap pipeline. Note that you should use the `annot.fna` file in
+the pgap output directory as the argument to the `-n/--nucleotide` option.
+
+`--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
 
 `--parm <parameter string>` Pass additional parameters to amr_report. This is mostly used for development and debugging.
 
