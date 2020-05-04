@@ -1,6 +1,6 @@
-# AMRFinderPlus 3.4.7
+# AMRFinderPlus 3.8
 
-**WARNING:** This version has a different database format from versions 1.0-3.2, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2019-10-30.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
+**WARNING:** This version has a different database format from versions 1.0-3.7, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-03-20.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 
 ## New features
 
@@ -18,7 +18,7 @@ See [[Installing AMRFinder]] for help with new installations.
 
 ## Known issues
 
-* The association between GFF lines and FASTA entries is fragile. AMRFinderPlus works with NCBI produced GFF and protein files, but possibly not others. See the --pgap option for more information
+* The association between GFF lines and FASTA entries is fragile. AMRFinderPlus works with NCBI produced GFF and protein files, but possibly not others. See the --pgap option to use AMRFinderPlus with annotation files created with [PGAP](https://github.com/ncbi/pgap/wiki)
 * Customers installing from the binary distribution have sometimes had linking problems because of glibc versions and libcurl. Please let us know if you have problems. Bioconda installations should avoid these issues.
 
 # Usage: 
