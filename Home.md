@@ -2,7 +2,7 @@
 
 See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
 
-## Overview for AMRFinderPlus 3.6.15
+## Overview for AMRFinderPlus 3.8
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -14,14 +14,13 @@ By default the results returned by AMRFinderPlus will be
 similar to those returned by the original AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### New in version 3.6.15  (AMRFinderPlus)
+### New in version 3.8  (AMRFinderPlus)
 
-The primary update in this release is the way HMM accessions are handled for hits
-that are both based on BLAST and HMM hits. It also includes a minor bug fix.
+This release is incompatible with previous versions of the database. Run amrfinder -u to get the most
+recent release version of the database before using.
 
-- HMM id and HMM description columns no longer use data from matching node in the hierarchy
-- Fix for space in database path issue https://github.com/ncbi/amr/issues/23
-- Fixed bug where missing DNA sites were not output using --mutation_all
+- Fix for Bioconda MacOS installation bug that made the default database location not work
+- Update to `--mutation_all` output format to more clearly report all differences from reference sequence
 
 See [[New in AMRFinderPlus]] for more information.
 
