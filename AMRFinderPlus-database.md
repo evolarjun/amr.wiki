@@ -293,6 +293,7 @@ Fields are separated by tab characters and columns are as follows:
 
 1. **taxgroup**: The "--organism" option that is associated with this mutation
 2. **accession_version**: The accession of the reference protein
+4. **mutation_position**: The offset position in the reference protein sequence for this mutation. This may differ from the position listed in the mutation symbol where the reference sequence doesn't match the traditional numbering system.
 3. **mutation_symbol**: The "gene symbol" that will be printed when this mutation is found
 4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
 5. **subclass**: The functional "subclass" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
@@ -304,15 +305,15 @@ This file contains DNA point-mutation information similar to `AMRProt-mutation.t
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
-1. **accession_version@gene_name:start-stop**: This is a compound '`:`' separated field that indicates the reference sequence location where
+1. **accession_version@gene_name:start-stop**: This is a compound '`:`' separated field that indicates the reference sequence location within the reference accession
 1.* **accession_version**: Accession number of the reference sequence
 1.* **gene_name**: The gene name of the reference sequence ('\_' is replaced by ' ')
-1.* **star-stop**: The start and stop coordinates of the reference sequence on the accession provided
-2. **mutation_position**: The position of the mutation in the reference sequence
+1.* **start-stop**: The start and stop coordinates of the reference sequence on the accession provided
+2. **mutation_position**: The position of the mutation in the reference sequence. This may differ from the position listed in the mutation symbol where the reference sequence doesn't match the traditional numbering system.
 3. **mutation_symbol**: The "gene symbol" that will be printed when this mutation is found
 4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
 5. **subclass**: The functional "subclass" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. **mutated_protein_name**: The contents of the "Sequence name" column when this mutation is found
+6. **mutated_gene_name**: The contents of the "Sequence name" column when this mutation is found
 
 ## `taxgroup.tab`
 
