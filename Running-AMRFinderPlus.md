@@ -70,14 +70,15 @@ curated similarity cutoffs.
 `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
 mutations that were the sensitive variant and the point mutations that could
-not be called because the sequence was not found. Note "Gene symbols" for
-mutations not in the database (identifiable by [UNKNOWN] in the Sequence name
-field have offsets that are relative to the start of the sequence
-indicated in the field "Accession of closest sequence" while "Gene
-symbols" from known point-mutation sites have gene symbols that match
-the
-[https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/](Reference
-Gene Catalog) standardized nomenclature for point mutations.
+not be called because the sequence was not found. This file will contain all
+detected variants from the reference sequence, so it could be used as an
+initial screen for novel variants. Note "Gene symbols" for mutations not in the
+database (identifiable by [UNKNOWN] in the Sequence name field) have offsets
+that are relative to the start of the sequence indicated in the field
+"Accession of closest sequence" while "Gene symbols" from known point-mutation
+sites have gene symbols that match the
+[https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/](Reference Gene
+Catalog) standardized nomenclature for point mutations.
 
 `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
