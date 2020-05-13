@@ -21,6 +21,7 @@ recent release version of the database before using.
 
 - Fix for Bioconda MacOS installation bug that made the default database location not work
 - Update to `--mutation_all` output format to more clearly report all differences from reference sequence
+- Changed to using accessions as the primary sequence identifier
 
 See [[New in AMRFinderPlus]] for more information.
 
