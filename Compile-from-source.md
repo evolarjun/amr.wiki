@@ -32,6 +32,7 @@ make clean
 make DEFAULT_DB_DIR=/usr/local/share/amrfinder/data
 ```
 
+**NOTE**: Right now when using a `DEFAULT_DB_DIR` AMRFinderPlus will print a WARNING message about $CONDA_PREFIX. Please ignore this warning, it will go away in the next release.
 
 You may also have to adjust flags in the Makefile for libcurl and for different versions of GCC.
 
