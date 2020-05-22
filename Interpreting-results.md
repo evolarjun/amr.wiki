@@ -122,7 +122,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 ## Class and Subclass
 
 These are classifications of the effect of the gene on resistance to various
-stresses. These fields are also used to add typing information in the cases
+stresses. Be aware that genotype and phenotype may not correspond (see also [note regarding genotype and phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)). The class and subclass fields are also used to add typing information in the cases
 of stx and intimins. These fields are blank for many "plus" genes.
 
 [[class-subclass]] is the list of possible value combinations for the class
