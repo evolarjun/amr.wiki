@@ -290,8 +290,5 @@ reported as two lines, one for each portion of the fusion. Gene symbol, Protein
 name, Name of closest protein, HMM id, and HMM description are with respect to
 the individual elements of the fusion. This behavior is subject to change.
 
-#### Bioconda Mac installation
-Bioconda installation on Mac is currently failing because the database path is not correctly set. Workaround is to use amrfinder-update manually and explicitly set the database option (either via `-d` commandline option or through environment variable AMRFINDER_DB). 
-
 If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).
