@@ -174,6 +174,26 @@ nucleotide_fasta if provided (everything between the '>' and the first
 whitespace character on the defline). See
 [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff), [test_prot.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa), and [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa) for a simple example. See [[Test your installation]] for how to run the examples. 
 
+Simple example below (These were taken from [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff). See those files to see how the identifiers line up):
+
+```
+contig09	.	gene	1	675	.	-	.	Name=aph3pp-Ib_partial_5p_neg
+contig09	.	gene	715	1377	.	-	.	Name=sul2_partial_3p_neg
+contig11	.	gene	113	547	.	+	.	Name=blaTEM-internal_stop
+```
+Matching deflines from assembly:
+```
+>contig09 >case4_case6_sul2_aph3pp-Ib Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527 (reverse comp'd)
+>contig11 blaTEM divergent, with internal stop codon
+```
+Matching protien deflines:
+```
+>aph3pp-Ib_partial_5p_neg  NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527  704-137
+>sul2_partial_3p_neg   NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1377  2-667
+>blaTEM-internal_stop
+```
+
+
 Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. See the [Known Issues section](#known-issues) below for some conversion commands. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov with examples of the FASTA and GFF files you are trying to use and we should be able to help.  
 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
