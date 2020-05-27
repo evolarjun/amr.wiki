@@ -77,8 +77,8 @@ database (identifiable by [UNKNOWN] in the Sequence name field) have offsets
 that are relative to the start of the sequence indicated in the field
 "Accession of closest sequence" while "Gene symbols" from known point-mutation
 sites have gene symbols that match the
-[https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/](Reference Gene
-Catalog) standardized nomenclature for point mutations.
+[Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) 
+standardized nomenclature for point mutations.
 
 `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
