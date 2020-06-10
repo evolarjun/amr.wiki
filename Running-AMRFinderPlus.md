@@ -275,6 +275,9 @@ To automatically combine overlapping results from protein and nucleotide searche
 
 ## Known Issues
 
+#### Circular contigs
+AMRFinderPlus does not have the concept of circular contigs, so genes that cross the break in circular contigs may be detected only as fragments. By default AMRFinderPlus has a length cutoff of 50% of the full gene length, so one side or the other should be detected at least as a partial_contig_end or blast hit.
+
 #### GFF file formats are non-standard
 GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](https://github.com/ncbi/amr/wiki/Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
 
