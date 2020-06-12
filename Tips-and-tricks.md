@@ -3,7 +3,7 @@ Several users have asked questions about running AMRFinderPlus and/or modifying 
 
 ### Combine mutliple AMRFinderPlus output files prepending each line with the filename
 
-When running AMRFinderPlus on many assemblies it is often useful to combine the output from many runs into one file with an additional column for an assembly identifier. There are a few ways to do this outlined in the [github issue](https://github.com/ncbi/amr/issues/25). 
+When running AMRFinderPlus on many assemblies it is often useful to combine the output from many runs into one file with an additional column for an assembly identifier. There are a few ways to do this outlined in [issue 25](https://github.com/ncbi/amr/issues/25). 
 
 The following assumes the files you want to combine are named `*.amrfinder`. It will create a file named combined.tsv that contains all of the AMRFinderPlus files combined.
 
