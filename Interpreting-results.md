@@ -114,6 +114,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
+| STRESS        | ACID              | Acid resistance gene |
 | STRESS        | BIOCIDE           | Biocide resistance gene |
 | STRESS        | HEAT              | Heat resistance gene |
 | STRESS        | METAL             | Metal resistance gene | 
