@@ -15,4 +15,22 @@ grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
 
 ### Use a bash loop to run on a number of files serially
 
-This assumes that you're 
+This assumes that you're using a consistent filename format with .assembly.fa as the extension on your assembly nucleotide FASTA files, and that you want to run AMRFinderPlus serially (one job after the other). See [issue 32](https://github.com/ncbi/amr/issues/32) for another example.
+
+```
+for assembly in *.assembly.fa
+do
+    base=$(basename $assembly .assembly.fa)
+    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
+done
+```
+
+### Combine results of AMRFinderPlus on many assemblies into one file for easier analysis
+Sometimes you want to collate the above output into a single file, prefixing each line by the filename. Here's one way to do that. (Inspired by [Issue 25](https://github.com/ncbi/amr/issues/25))
+
+```
+header=$( head -1 $( ls *.amrfinder | head -1 ) )
+echo $'filename\t' "$header" > together.amrfinder
+grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' | sed 's/:/\t/' >> together.amrfinder
+````
+
