@@ -1,6 +1,5 @@
 Several users have asked questions about running AMRFinderPlus and/or modifying the output in various ways. AMRFinderPlus hews to UNIX traditions for command-line programs so there are many ways to modify the way it is run. Most of these assume standard UNIX utilities and the bash shell.
 
-
 ### Combine mutliple AMRFinderPlus output files prepending each line with the filename
 
 When running AMRFinderPlus on many assemblies it is often useful to combine the output from many runs into one file with an additional column for an assembly identifier. There are a few ways to do this outlined in [issue 25](https://github.com/ncbi/amr/issues/25). 
@@ -35,3 +34,12 @@ grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' \
     | sed 's/:/\t/' >> together.amrfinder.tab
 ````
 
+### Considerations for HPC and maximizing throughput
+
+Groups wanting to do very large numbers of AMRFinderPlus analyses may want to run it on a cluster or to run many jobs in parallel.
+
+In our experience CPU is the bottleneck when trying to run many runs of AMRFinderPlus, so to maximize efficiency when running many jobs in parallel we suggest using `--threads 1` on each of the jobs. 
+
+This assumes you have sufficient RAM to run all of the jobs in parallel. RAM requirements depend on the sequence input because BLAST and HMMER RAM requirements will depend on how many hits they have to keep track of while they're running. In our experience RAM is usually not an issue, but tests on your data may be required to get a good idea of maximum RAM use if your environment is memory limited.
+
+AMRFinderPlus reads and writes some fairly large temporary files in /tmp, so it is possible disk throughput may be a limiting factor in some cases.
