@@ -30,7 +30,7 @@ Sometimes you want to collate the above output into a single file, prefixing eac
 
 ```
 header=$( head -1 $( ls *.amrfinder | head -1 ) )
-echo $'filename\t' "$header" > together.amrfinder
-grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' | sed 's/:/\t/' >> together.amrfinder
+echo $'filename\t' "$header" > together.amrfinder.tab
+grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' | sed 's/:/\t/' >> together.amrfinder.tab
 ````
 
