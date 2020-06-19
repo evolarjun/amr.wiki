@@ -16,7 +16,7 @@ To use that directory use the `-d` option:
 Software Upgrades
 =================
 
-Instructions for upgrading AMRFinderPlus depend on how it was installed in the first place.
+Instructions for upgrading AMRFinderPlus depend on how it was installed in the first place. A summary and new features for each release can be seen in the [list of releases](https://github.com/ncbi/amr/releases).
 
 Bioconda installations
 ----------------------
