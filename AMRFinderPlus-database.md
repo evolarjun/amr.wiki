@@ -220,8 +220,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 2. Protein accession
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. Internal family identifier - see fam.tab
-6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
+5. Symbol for this sequence
+6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise (see fam.tab)
 7. Resistance mechanism type
 8. Protein name
 
@@ -234,8 +234,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 3. DNA accession
 4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. Internal family identifier - see fam.tab
-6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
+5. Symbol for this sequence
+6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise (see fam.tab)
 7. Resistance mechanism type
 8. Protein name
 
