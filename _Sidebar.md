@@ -17,6 +17,7 @@
 * [[Output format|Running AMRFinderPlus#output format]]
 * [[Common errors|Running AmrfinderPlus#common errors and what they mean]]
 * [[Known issues|Running AMRFinderPlus#known issues]]
+* [[Tips and tricks]]
 * [[Upgrading]]
 
 **[[Interpreting results]]**  
