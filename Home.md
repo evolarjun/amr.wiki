@@ -52,9 +52,8 @@ common in those organisms.
 ## Related Resources
 
 - [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) - 
-The Pathogen Detection team at NCBI has curated other [AMR
-Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/)
-we encourage you to check out.
+The Pathogen Detection team at NCBI has a page describing the [AMR
+Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide.
 - [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
 Proteins used by AMRFinder in table form with query, filtering, and additional metadata are available in the [Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/). The above information is also included in 
