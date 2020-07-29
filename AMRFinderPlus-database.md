@@ -12,7 +12,7 @@ The 'plus' subset include a less-selective set of genes of interest including
 genes involved in virulence, biocide, heat, metal, and acid
 resistance. 
 
-Note that this database is compiled as part of the National Database of
+The most recent database release can be found in <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest>. Note that this database is compiled as part of the National Database of
 Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the
 data is available at
 https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of
@@ -220,8 +220,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 2. Protein accession
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. Internal family identifier - see fam.tab
-6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
+5. Symbol for this sequence
+6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise (see fam.tab)
 7. Resistance mechanism type
 8. Protein name
 
@@ -234,8 +234,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 3. DNA accession
 4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. Internal family identifier - see fam.tab
-6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise
+5. Symbol for this sequence
+6. Internal family class, which is the parent internal family identifier if the protein is an allele, or the internal family identifier otherwise (see fam.tab)
 7. Resistance mechanism type
 8. Protein name
 

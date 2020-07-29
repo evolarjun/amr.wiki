@@ -47,12 +47,12 @@ Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P'
 that indicates whether it was found using translated genomic sequence or
 protein sequence. 
 
-### X and P suffix
+### X, P, or N suffix
 
 The methods that can apply to either nucleotide or protein sequence have
 a suffix appended to designate which type of search was used for that line in
 the report. The suffix indicates whether the line was identified in a protein
-(*P*) or nucleotide translated (*X*) input file.
+(*P*) or nucleotide translated (*X*) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.
 
 ### EXACTX, EXACTP, ALLELEX, and ALLELEP
 
@@ -100,9 +100,9 @@ families and may be candidates for a new gene family. Occasionally, partial
 proteins that have diverged enough from known database proteins to not
 meet the BLAST cutoffs will show up as HMM-only hits.
 
-### POINTX and POINTP
+### POINTX, POINTP, and POINTN
 
-Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their functional relevance. Thus the absence of a POINTP or POINTX result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. 
+Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
 
 ## Element Type and Subtype
 
@@ -114,6 +114,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
+| STRESS        | ACID              | Acid resistance gene |
 | STRESS        | BIOCIDE           | Biocide resistance gene |
 | STRESS        | HEAT              | Heat resistance gene |
 | STRESS        | METAL             | Metal resistance gene | 
