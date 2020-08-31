@@ -53,10 +53,10 @@ common in those organisms.
 
 The Pathogen Detection team at NCBI has curated other [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/)
-we encourage you to check out. Most notably the data used by AMRFinder in
+we encourage you to check out. The data used by AMRFinder in
 a table form with additional metadata is available in the [Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and as
-a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
+a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest). Results from AMRFinderPlus analyses of genome sequences in the NCBI Pathogen Detection system are available in the [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) and the [Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/).
 
 ## amrfinder-announce mailing list
 
