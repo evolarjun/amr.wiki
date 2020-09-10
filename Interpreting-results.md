@@ -83,7 +83,10 @@ orientation such that the end of the protein would extend off the end of the
 contig. Because assemblers sometimes split genes over multiple contigs, genes
 that are PARTIAL_CONTIG_END are often full-length in reality. Note that
 searches using only protein FASTA files (`-p <protein_fasta`) do use
-contig location and so all < 90% coverage hits will just be called PARTIAL.
+contig location and so all < 90% coverage hits will just be called PARTIAL. 
+Note that by default AMRFinderPlus does not identify gene fragments that cover 
+< 50% of the reference, so alignments from genes marked PARTIAL cover between 50% 
+and 90% of the reference. 
 
 ### INTERNAL_STOP
 

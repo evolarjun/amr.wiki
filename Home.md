@@ -61,7 +61,6 @@ a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.go
 - [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 600,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
 - [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/) - Detailed AMRFinderPlus results for individual elements, links to sequence, and additional metadata are included in the [Pathogen Detection Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/)
 
-
 ## amrfinder-announce mailing list
 
 [Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-announce) to get updates when we release new versions of
