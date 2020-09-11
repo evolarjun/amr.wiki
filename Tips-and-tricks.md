@@ -1,4 +1,8 @@
-Several users have asked questions about running AMRFinderPlus and/or modifying the output in various ways. AMRFinderPlus hews to UNIX traditions for command-line programs so there are many ways to modify the way it is run. Most of these assume standard UNIX utilities and the bash shell.
+         * [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
+         * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
+         * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
+         * [Combine results of AMRFinderPlus on many assemblies into one file for easier analysis](#combine-results-of-amrfinderplus-on-many-assemblies-into-one-file-for-easier-analysis)
+         * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
 
 ### Combine mutliple AMRFinderPlus output files prepending each line with the filename
 
@@ -11,6 +15,21 @@ h=$(head -1 $(ls *.amrfinder | head -1))
 echo $'filename\t' "$h" > combined.tsv
 grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
 ```
+
+### Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
+
+There are, of course, many ways to do this. Ex:
+
+```
+awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
+```
+
+To use the technique described here you need to know what field number you want to filter on. For example let's say you want only core hits. You will need to know what column you want to filter on, for a combined (protein + nucleotide) of AMRFinderPlus the Scope is column 8.
+
+```
+awk 
+```
+
 
 ### Use a bash loop to run on a number of files serially
 
