@@ -44,16 +44,6 @@ do
 done
 ```
 
-### Combine results of AMRFinderPlus on many assemblies into one file for easier analysis
-Sometimes you want to collate the above output into a single file, prefixing each line by the filename. Here's one way to do that. This assumes that you want to combine all the AMRFinderPlus output files named with a `.amrfinder` extension (Inspired by [Issue 25](https://github.com/ncbi/amr/issues/25))
-
-```
-header=$( head -1 $( ls *.amrfinder | head -1 ) )
-echo $'filename\t' "$header" > together.amrfinder.tab
-grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' \
-    | sed 's/:/\t/' >> together.amrfinder.tab
-````
-
 ### Considerations for HPC and maximizing throughput
 
 Groups wanting to do very large numbers of AMRFinderPlus analyses may want to run it on a cluster or to run many jobs in parallel.
