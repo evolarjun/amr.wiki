@@ -25,7 +25,6 @@ There are, of course, many ways to do this. Ex:
 awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 ```
 
-<<<<<<< HEAD
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
 genes: For a combined (protein + nucleotide) of AMRFinderPlus the "Class"
@@ -39,12 +38,6 @@ curl -O https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected
 
 # filter for beta-lactam resistance elements
 awk -F'\t' 'NR == 1 || $11 == "BETA-LACTAM" { print }' test_both.expected
-=======
-To use the technique described here you need to know what field number you want to filter on. For example let's say you want only core hits. You will need to know what column you want to filter on, for a combined (protein + nucleotide) of AMRFinderPlus the Scope is column 8.
-
-```
-awk 
->>>>>>> 50948b36a70964b3ca28bf278af61556200b467a
 ```
 
 
