@@ -1,8 +1,9 @@
-         * [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
-         * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
-         * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
-         * [Combine results of AMRFinderPlus on many assemblies into one file for easier analysis](#combine-results-of-amrfinderplus-on-many-assemblies-into-one-file-for-easier-analysis)
-         * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
+### Contents
+* [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
+* [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
+* [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
+* [Combine results of AMRFinderPlus on many assemblies into one file for easier analysis](#combine-results-of-amrfinderplus-on-many-assemblies-into-one-file-for-easier-analysis)
+* [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
 
 ### Combine mutliple AMRFinderPlus output files prepending each line with the filename
 
@@ -24,6 +25,7 @@ There are, of course, many ways to do this. Ex:
 awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 ```
 
+<<<<<<< HEAD
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
 genes: For a combined (protein + nucleotide) of AMRFinderPlus the "Class"
@@ -37,6 +39,12 @@ curl -O https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected
 
 # filter for beta-lactam resistance elements
 awk -F'\t' 'NR == 1 || $11 == "BETA-LACTAM" { print }' test_both.expected
+=======
+To use the technique described here you need to know what field number you want to filter on. For example let's say you want only core hits. You will need to know what column you want to filter on, for a combined (protein + nucleotide) of AMRFinderPlus the Scope is column 8.
+
+```
+awk 
+>>>>>>> 50948b36a70964b3ca28bf278af61556200b467a
 ```
 
 
@@ -51,16 +59,6 @@ do
     amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
 done
 ```
-
-### Combine results of AMRFinderPlus on many assemblies into one file for easier analysis
-Sometimes you want to collate the above output into a single file, prefixing each line by the filename. Here's one way to do that. This assumes that you want to combine all the AMRFinderPlus output files named with a `.amrfinder` extension (Inspired by [Issue 25](https://github.com/ncbi/amr/issues/25))
-
-```
-header=$( head -1 $( ls *.amrfinder | head -1 ) )
-echo $'filename\t' "$header" > together.amrfinder.tab
-grep '' *.amrfinder | grep -v 'Protein identifier\tContig id' \
-    | sed 's/:/\t/' >> together.amrfinder.tab
-````
 
 ### Considerations for HPC and maximizing throughput
 
