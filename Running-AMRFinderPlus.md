@@ -128,7 +128,7 @@ that are affected by this option.
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            |               |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella                      |                   | X                          |               |
+| Klebsiella                      | X                 | X                          |               |
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius |                   | X                          |               |
