@@ -194,7 +194,7 @@ Matching protien deflines:
 ```
 
 
-Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. See the [Known Issues section](#known-issues) below for some conversion commands. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov with examples of the FASTA and GFF files you are trying to use and we should be able to help.  
+Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. For Prokka generated GFFs see [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus).
 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
@@ -271,14 +271,14 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 
 ### Protein id "\<protein id\>" is not in the .gff-file
 
-To automatically combine overlapping results from protein and nucleotide searches the coordinates of the protein in the assembly contigs must be indicated by the GFF file. This requires a GFF file where the value of the 'Name=' variable of the 9th field in the GFF must match the identifier in the protein FASTA file (everything between the '>' and the first whitespace character on the defline). See the [section on GFF file format](https://github.com/ncbi/amr/wiki/Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries.
+To automatically combine overlapping results from protein and nucleotide searches the coordinates of the protein in the assembly contigs must be indicated by the GFF file. This requires a GFF file where the value of the 'Name=' variable of the 9th field in the GFF must match the identifier in the protein FASTA file (everything between the '>' and the first whitespace character on the defline). See the [section on GFF file format](Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries.
 
 ## Known Issues
 
 #### Circular contigs
 AMRFinderPlus does not have the concept of circular contigs, so genes that cross the break in circular contigs may be detected only as fragments. By default AMRFinderPlus has a length cutoff of 50% of the full gene length, so one side or the other should be detected at least as a partial_contig_end or blast hit. Depending on the annotation system proteins may be annotated crossing the contig boundary in circular contigs (NCBI's PGAP does this). These full-length proteins will be analyzed by AMRFinderPlus. Note that the stop coordinate in this case will extend past the contig boundary as described by the [GFF specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md).
 
-#### GFF file formats are non-standard
+#### GFF file formats are not all standard
 GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
 
 #### Prokka GFF files incompatible
