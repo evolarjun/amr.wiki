@@ -240,7 +240,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 - Protein Identifier - This is from the FASTA defline for the protein or DNA sequence.
 - Contig id - (optional) Contig name.
 - Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
-- Stop - (optional) 1-based corrdinate of last nucleotide coding for protein in DNA sequence on contig.
+- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md for details)
 - Gene symbol - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
 - Sequence name - Full-text name for the protein, RNA, or point mutation.
 - Scope - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
@@ -276,7 +276,7 @@ To automatically combine overlapping results from protein and nucleotide searche
 ## Known Issues
 
 #### Circular contigs
-AMRFinderPlus does not have the concept of circular contigs, so genes that cross the break in circular contigs may be detected only as fragments. By default AMRFinderPlus has a length cutoff of 50% of the full gene length, so one side or the other should be detected at least as a partial_contig_end or blast hit.
+AMRFinderPlus does not have the concept of circular contigs, so genes that cross the break in circular contigs may be detected only as fragments. By default AMRFinderPlus has a length cutoff of 50% of the full gene length, so one side or the other should be detected at least as a partial_contig_end or blast hit. Depending on the annotation system proteins may be annotated crossing the contig boundary in circular contigs (NCBI's PGAP does this). These full-length proteins will be analyzed by AMRFinderPlus. Note that the stop coordinate in this case will extend past the contig boundary as described by the [GFF specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md).
 
 #### GFF file formats are non-standard
 GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](https://github.com/ncbi/amr/wiki/Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
@@ -287,6 +287,7 @@ Using GFF files included with [Prokka](https://github.com/tseemann/prokka) does 
 ```
 perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
 ```
+
 #### Fusion genes
 Handling of fusion genes is still under development. Currently they are
 reported as two lines, one for each portion of the fusion. Gene symbol, Protein
