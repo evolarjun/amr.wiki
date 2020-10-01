@@ -53,6 +53,14 @@ do
 done
 ```
 
+### Using Prokka GFF files with AMRFinderPlus
+
+Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default because the format is different from what AMRFinderPlus expects. Running the following perl one liner will convert the Prokka output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for  the AMRFinderPlus-compatible GFF file):
+
+```
+perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
+```
+
 ### Considerations for HPC and maximizing throughput
 
 Groups wanting to do very large numbers of AMRFinderPlus analyses may want to run it on a cluster or to run many jobs in parallel.
