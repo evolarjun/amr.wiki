@@ -282,7 +282,7 @@ AMRFinderPlus does not have the concept of circular contigs, so genes that cross
 GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](https://github.com/ncbi/amr/wiki/Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
 
 #### Prokka GFF files incompatible
-Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default. See 
+Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default. See [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus) for a Perl one-liner to convert Prokka GFFs to GFFs compatible with AMRFinderPlus.
 
 #### Fusion genes
 Handling of fusion genes is still under development. Currently they are
