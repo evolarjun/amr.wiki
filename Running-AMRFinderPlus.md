@@ -240,7 +240,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 - Protein Identifier - This is from the FASTA defline for the protein or DNA sequence.
 - Contig id - (optional) Contig name.
 - Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
-- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md for details)
+- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
 - Gene symbol - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
 - Sequence name - Full-text name for the protein, RNA, or point mutation.
 - Scope - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
