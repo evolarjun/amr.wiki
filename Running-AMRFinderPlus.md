@@ -63,7 +63,7 @@ identified from nucleotide sequence.
 
 `--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
 of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
-will include the entire region that align to the references for point
+will include the entire region that aligns to the references for point
 mutations. 
 
 `-q` suppress the printing of status messages to standard error while AMRFinderPlus
@@ -301,11 +301,11 @@ GFF files are used to identify coordinates for protein sequences, but the associ
 #### Prokka GFF files incompatible
 Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default. See [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus) for a Perl one-liner to convert Prokka GFFs to GFFs compatible with AMRFinderPlus.
 
-#### Fusion genes
-Handling of fusion genes is still under development. Currently they are
-reported as two lines, one for each portion of the fusion. Gene symbol, Protein
-name, Name of closest protein, HMM id, and HMM description are with respect to
-the individual elements of the fusion. This behavior is subject to change.
+#### Fusion genes Currently they are reported as two lines, one for each
+portion of the fusion. Gene symbols separated by a '/' are printed on both
+lines (e.g., aac(6')-Ie/aph(2'')-If2). Protein name, Name of closest protein,
+HMM id, and HMM description are with respect to the individual elements
+of the fusion. This behavior is subject to change.
 
 If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).
