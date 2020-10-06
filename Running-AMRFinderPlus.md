@@ -35,7 +35,7 @@ rRNA mutations will not be screened if only a protein file is provided. To
 screen known Shigella mutations use Escherichia as the organism. See [Organism
 option](#--organism-option) below for more details.
  
-`-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`).
+`-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update` to overwrite the existing directory with a new download.
 
 `-l` or `--list_organisms` Print the list of all possible taxonomy groups used with the `-O/--organism` option.
 
@@ -49,7 +49,22 @@ cores on the running host may cause `blastp` to fail. Using more than 4 threads
 may speed up searches with nucleotide sequences, but will have little effect if
 only protein is used as the input.
 
+`-U` or `--force_update` Download the latest version of the AMRFinderPlus
+database to the default location. Creates a directory under `data` in the
+format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`), and overwrites an
+existing directory.
+
 `-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
+
+`--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
+AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
+proteins provided on input, AMRFinderPlus will not do a translation of hits
+identified from nucleotide sequence. 
+
+`--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
+of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
+will include the entire region that align to the references for point
+mutations. 
 
 `-q` suppress the printing of status messages to standard error while AMRFinderPlus
 is running. Error messages will still be printed.
@@ -58,14 +73,16 @@ is running. Error messages will still be printed.
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
-databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for details on the format.
+databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
+details on the format.
 
 `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
 0.9 otherwise. Setting this value to something other than -1 will override any
 curated similarity cutoffs.
 
-`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
+`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
+covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
 
 `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
