@@ -56,6 +56,10 @@ existing directory.
 
 `-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
 
+`--name <identifier>` Prepend a column containing an identifier for this run of 
+AMRFinderPlus. For example this can be used to add a sample name column to the 
+AMRFinderPlus results.
+
 `--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
 AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
 proteins provided on input, AMRFinderPlus will not do a translation of hits
