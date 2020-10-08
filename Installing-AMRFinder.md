@@ -14,13 +14,10 @@ We provide instructions for three methods of installation. The simplest, and rec
 
 You will need to have the prerequisites [BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [libcurl](https://curl.haxx.se/libcurl/) installed. See [[Bioconda prerequisite installation]] for instructions to install them with bioconda.
 
-### AMRFinderPlus
-
-If you have the prerequisites installed we have the following installation instructions. See above to install the prerequisites with [bioconda](https://bioconda.github.io/).:  
-- [[Install everything with bioconda|install with bioconda]]
-- [[Install with binary distribution|Install with binary]]  
-- [[Compile from source]]  
-
+### Install from binaries
+- [[How to install with binary distribution|Install with binary]] 
+### Compile from source
+- [[How to install by compiling from source|Compile from source]]  
 ### Test your installation
  [[Test your installation]]  
 
