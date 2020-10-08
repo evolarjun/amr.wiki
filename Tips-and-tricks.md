@@ -1,10 +1,22 @@
 ### Contents
-* [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
-* [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
 * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
+* [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
+* [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
+* [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
 * [Using Prokka GFF files with AMRFinderPlus](#using-prokka-gff-files-with-amrfinderplus)
 * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
 
+### Use a loop to run on a number of files serially
+
+This assumes that you're using a consistent filename format with .assembly.fa as the extension on your assembly nucleotide FASTA files, and that you want to run AMRFinderPlus serially (one job after the other). See [issue 32](https://github.com/ncbi/amr/issues/32) for another example.
+
+```
+for assembly in *.assembly.fa
+do
+    base=$(basename $assembly .assembly.fa)
+    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
+done
+```
 
 ### Combine mutliple AMRFinderPlus output files prepending each line with the filename
 
@@ -13,6 +25,22 @@ When running AMRFinderPlus on many assemblies it is often useful to combine the 
 The following assumes the files you want to combine are named `*.amrfinder`. It will create a file named combined.tsv that contains all of the AMRFinderPlus files combined.
 
 ```
+h=$(head -1 $(ls *.amrfinder | head -1))
+echo $'filename\t' "$h" > combined.tsv
+grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
+```
+
+### Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results
+
+See also Github issue https://github.com/ncbi/amr/issues/40
+
+```
+for assembly in *.assembly.fa
+do
+    base=$(basename $assembly .assembly.fa)
+    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
+done
+
 h=$(head -1 $(ls *.amrfinder | head -1))
 echo $'filename\t' "$h" > combined.tsv
 grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
@@ -42,17 +70,6 @@ awk -F'\t' 'NR == 1 || $11 == "BETA-LACTAM" { print }' test_both.expected
 ```
 
 
-### Use a bash loop to run on a number of files serially
-
-This assumes that you're using a consistent filename format with .assembly.fa as the extension on your assembly nucleotide FASTA files, and that you want to run AMRFinderPlus serially (one job after the other). See [issue 32](https://github.com/ncbi/amr/issues/32) for another example.
-
-```
-for assembly in *.assembly.fa
-do
-    base=$(basename $assembly .assembly.fa)
-    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
-done
-```
 
 ### Using Prokka GFF files with AMRFinderPlus
 
