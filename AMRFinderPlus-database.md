@@ -220,8 +220,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 2. Protein accession
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. Symbol for this sequence for alleles or FAM.id (see `fam.tab`) for non-allelic sequences
-6. The parent internal FAM.id if the protein is an allele, or otherwise the FAM.id which matches field 5 (see fam.tab)
+5. Symbol for this sequence for named alleles or FAM.id (see [fam.tab](#famtab)) for sequences without specific allele designations
+6. The parent internal FAM.id if the protein is a named allele, or otherwise the same FAM.id in field 5
 7. Resistance mechanism type
 8. Protein name
 
@@ -249,7 +249,7 @@ Some notes on how we use the descriptive fields in the AMR.LIB file:
 
 * `DESC`	The name applied to sequences hit by this HMM if no more specific HMM
 	or BLAST hit applies.  See the section on fam.tab for details about
-	the heirarchical structure behind some of our HMMs.
+	the hierarchical structure behind some of our HMMs.
 
 * `NAME`	Contains an internal node identifier that matches a FAM.id in the
 	fam.tab file below.
@@ -261,14 +261,14 @@ by manual examination of results for some HMMs, but otherwise `NC`=`TC`.
 
 ## `fam.tab`
 
-Tab-delimited file used internally by AMRFinderPlus to define the heirarchical
+Tab-delimited file used internally by AMRFinderPlus to define the hierarchical
 gene/protein family structure behind the AMRFinderPlus database.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **FAM.id**: the ID of the family described by this line
-2. **parent FAM.id**: Except for the root all contents of this field should have
-another line describing the parent FAM.id. The root has an empty value
+1. **FAM.id**: The ID of the family described by this line. This is an internal ID used by AMRFinderPlus
+2. **parent FAM.id**: Except for the root for all rows this field should have
+another line for the parent FAM.id. The root has an empty value
 3. **Gene symbol**: The symbol to be reported for hits at this level
 4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM (if
 any) that is used at this level in the heirarchy
