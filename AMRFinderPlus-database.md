@@ -100,7 +100,7 @@ Within each database directory there are the following files
 
 * `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), and should be the most convenient source of the database.
 * `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the hierarchical structure behind the AMRFinderPlus database.
-* `AMRProt` - Curated AMR protiens in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
+* `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
 * `AMR_CDS` - Coding sequences for each protein in `AMRProt`. This file is not directly used by AMRFinderPlus, but is included because it is helpful in other analyses.
 * `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation information
@@ -145,7 +145,7 @@ sequences.
 3. **whitelisted_taxa**: This field is only used for point mutations, and
 describes the taxon for which this point mutation is relevant. This corresponds
 to the `--organism` option to AMRFinderPlus.
-4. **product_name**: This is the name of the protein produed by the gene.
+4. **product_name**: This is the name of the protein produced by the gene.
 5. **scope**: The data subset to which this row belongs. It will either be
 'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
 (genes related to biocide and stress resistance, general efflux, virulence, or
@@ -165,7 +165,7 @@ subclass designations are self-explanatory, a few others have particular
 meanings. Specifically, "CEPHALOSPORIN" is equivalent to the Lahey 2be
 definition; "CARBAPENEM" means the protein has carbapenemase activity, but it
 might or might not confer resistance to other beta-lactams; "QUARTERNARY
-AMMONIUM" are quarternary ammonium compounds. In addition, stx subtypes (e.g.,
+AMMONIUM" are quaternary ammonium compounds. In addition, stx subtypes (e.g.,
 STX2E) and intimin subtypes (e.g., ALPHA) are defined for Shiga toxin
 proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
 respectively. Where the phenotypic information is incomplete,
@@ -223,7 +223,7 @@ Fields in the defline are separated by '|' characters and are as follows:
 5. FAM.id (see [fam.tab](#famtab)) or allele symbol for named alleles
 6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as in field 5
 7. Resistance mechanism type
-8. Reportability level (0 - non-reportable, 1 - plus, 2 - core)
+8. Reportability level (0 - do not report, 1 - plus, 2 - core)
 9. Subclass
 10. Class
 11. Protein name
@@ -274,7 +274,7 @@ Fields are separated by tab characters and columns are as follows:
 another line for the parent FAM.id. The root has an empty value
 3. **Gene symbol**: The symbol to be reported for hits at this level
 4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM (if
-any) that is used at this level in the heirarchy
+any) that is used at this level in the hierarchy
 5. **HMM trusted cutoff 1**: Trusted cutoff for full_score
 6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score
 7. **Blast rule cutoff: Complete target identity**: This is overridden by the `--ident_min` option. "0.00" means default behavior (90%, though there will usually be a curated HMM in those cases). Note that this cutoff is used when >= 90% of the reference protein is covered by the hit
@@ -283,7 +283,7 @@ any) that is used at this level in the heirarchy
 10. **Blast rule cutoff: Partial identity** This is overridden by the `--ident_min` option. "0.00" means default behavior (90%). Note that this rule is used when <90% of the reference protein is covered by the hit
 11. **Blast rule cutoff: Partial target coverage**
 12. **Blast rule cutoff:  Partial reference coverage**
-13. **Reportable 0/1/2**: Whether a hit at this level will be reported as an AMRFinderPlus hit (0 = non-reportable, 1 = reportable 'plus' gene/family, 2 = AMRFinder core gene/family
+13. **Reportable 0/1/2**: Whether a hit at this level will be reported as an AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder 'core' gene/family
 14. **Family name**: The gene name to be reported for hits at this level
 
 Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7 (Complete target identity) and 10 (Partial identity).
