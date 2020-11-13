@@ -4,6 +4,8 @@
 
 ## New features
 
+### 3.9.3
+
 The format of the database has changed to allow allele-based setting of class, subclass, core and plus.
 
 The current database files are [[described here|AMRFinderPlus database]].
