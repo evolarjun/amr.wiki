@@ -6,7 +6,8 @@
 
 ### 3.9.3
 
-The format of the database has changed to allow allele-based setting of class, subclass, core and plus.
+- The format of the database has changed to allow allele-based setting of class, subclass, core and plus.
+- Fusion genes are now reported on one line with the two gene symbols and product names separated by a '/'
 
 The current database files are [[described here|AMRFinderPlus database]].
 
