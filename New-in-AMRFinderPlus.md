@@ -1,14 +1,15 @@
-# AMRFinderPlus 3.8
+# AMRFinderPlus 3.9
 
-**WARNING:** This version has a different database format from versions 1.0-3.7, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-03-20.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
+**WARNING:** This version has a different database format from versions 1.0-3.8, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-09-30.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 
 ## New features
 
-The format of the database has changed to add headers to some files and enable the detection of small indel mutations. 
+### 3.9.3
+
+- The format of the database has changed to allow allele-based setting of class, subclass, core and plus.
+- Fusion genes are now reported on one line with the two gene symbols and product names separated by a '/'
 
 The current database files are [[described here|AMRFinderPlus database]].
-
-This version contains some minor bug fixes, some improvements in error reporting, and we have replaced the --gpipe option with a --pgap option that will properly interpret the output of the PGAP pipeline (https://github.com/ncbi/pgap). A --gpipe_org option has been added for internal use. 
 
 ### 3.8.28
 
