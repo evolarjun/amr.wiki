@@ -144,7 +144,7 @@ that are affected by this option.
 <!-- | Organism option | Point mutations | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes | -->
 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
-| ------------------------------- | ----------------- | -------------------------- | ------------- |
+| Acinetobacter_baumannii         | X                 |                            |               |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            |               |
@@ -153,6 +153,9 @@ that are affected by this option.
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius |                   | X                          |               |
+| Streptococcus_agalactiae        | X                 |                            |               |
+| Streptococcus_pneumoniae        | X                 |                            |               |
+| Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 |                   | X                          |               |
 
 
