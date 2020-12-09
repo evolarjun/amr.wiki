@@ -40,16 +40,6 @@ over-interpretation.
 The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/
  Files on the FTP site are in the structure:
 
-     |- /AMRFinder
-         |- data
-              |- latest
-              |- YYYY-MM-DD.#
-                   |- fam.tab
-                   |- AMRProt
-                   |- AMR.LIB
-                   |- changes.txt
-              |- YYYY-MM-DD.#
-                ...
     |- /AMRFinderPlus
          |- data
               |- latest
@@ -84,8 +74,6 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                    ...
 
 Where [AMRFinderPlus/database/latest](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/) is a link to the most recent version of the AMRFinderPlus database.
-
-We have changed the database format for AMRFinderPlus to better handle incompatible changes. That has necessitated a change using the `AMRFinderPlus/database/<database format version>/<database version>`.
 
 For easier analysis with other tools we provide the reference genes used by
 AMRFinderPlus along with with additional metadata in the [Reference Gene
