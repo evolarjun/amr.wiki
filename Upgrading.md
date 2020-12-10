@@ -29,7 +29,7 @@ If necessary
 
 Then
 
-    conda update amrfinderplus
+    conda update ncbi-amrfinderplus
 
 Binary installations
 --------------------
