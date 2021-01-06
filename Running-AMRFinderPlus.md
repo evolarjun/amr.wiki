@@ -155,6 +155,9 @@ that are affected by this option.
 | Staphylococcus_pseudintermedius |                   | X                          |               |
 | Vibrio_cholerae                 |                   | X                          |               |
 
+# Temporary files
+
+AMRFinderPlus creates a fair number of temporary files in `/tmp` by default. If the environment variable `TMPDIR` is set AMRFinderPlus will instead put the temporary files in the directory pointed to by `$TMPDIR`.
 
 # Examples
 
@@ -304,12 +307,6 @@ GFF files are used to identify coordinates for protein sequences, but the associ
 
 #### Prokka GFF files incompatible
 Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default. See [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus) for a Perl one-liner to convert Prokka GFFs to GFFs compatible with AMRFinderPlus.
-
-#### Fusion genes Currently they are reported as two lines, one for each
-portion of the fusion. Gene symbols separated by a '/' are printed on both
-lines (e.g., aac(6')-Ie/aph(2'')-If2). Protein name, Name of closest protein,
-HMM id, and HMM description are with respect to the individual elements
-of the fusion. This behavior is subject to change.
 
 If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).
