@@ -78,6 +78,7 @@ Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will no
 ```
 perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
 ```
+See also the discussion for issue [#24](https://github.com/ncbi/amr/issues/24#issuecomment-615538273).
 
 ### Considerations for HPC and maximizing throughput
 
