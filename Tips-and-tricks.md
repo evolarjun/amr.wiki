@@ -83,8 +83,8 @@ perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=
 
 Groups wanting to do very large numbers of AMRFinderPlus analyses may want to run it on a cluster or to run many jobs in parallel.
 
-In our experience CPU is the bottleneck when trying to run many runs of AMRFinderPlus, so to maximize efficiency when running many jobs in parallel we suggest using `--threads 1` on each of the jobs. 
+In our experience CPU is the primary bottleneck when trying to run many runs of AMRFinderPlus, so to maximize efficiency when running many jobs in parallel we suggest using `--threads 1` on each of the jobs. 
 
 This assumes you have sufficient RAM to run all of the jobs in parallel. RAM requirements depend on the sequence input because BLAST and HMMER RAM requirements will depend on how many hits they have to keep track of while they're running. In our experience RAM is usually not an issue, but tests on your data may be required to get a good idea of maximum RAM use if your environment is memory limited.
 
-AMRFinderPlus reads and writes some fairly large temporary files in /tmp, so it is possible disk throughput may be a limiting factor in some cases.
+AMRFinderPlus reads and writes some fairly large temporary files in `/tmp`, so it is possible disk access to `/tmp` may have a significant effect on performance. You can change the location for the temporary files by setting the `TMPDIR` environment variable.
