@@ -23,7 +23,17 @@ See [[New in AMRFinderPlus]] for more information.
 
 ## A note about ABRicate
 
-Many people are using [ABRicate](https://github.com/tseemann/abricate) with the default "ncbi" database, and it has come to our attention that at least some users are confused that they are getting the same or similar results to what they would get from AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database to do AMR gene detection, and while we love Torsten and ABRicate, the results are not the same as those you would get by running AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using AMRFinderPlus to get the full value out of the NCBI compiled database, including correct allele symbols for families we curate, named allele vs. novel allele determination, protein-based search/naming, curated cutoffs, HMM searches, etc.
+Many people are using [ABRicate](https://github.com/tseemann/abricate) with the
+default "ncbi" database, and it has come to our attention that at least some
+users are confused that they are getting the same results they would get from
+AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database and
+different methods to do AMR gene detection, and while we love Torsten and
+ABRicate, the results are not the same as those you would get by running
+AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using
+AMRFinderPlus to get the full value out of the NCBI compiled database,
+including correct gene symbols, named allele vs. novel allele
+determination, protein-based search/naming, curated cutoffs, HMM
+searches, etc.
 
 # Installation
 
