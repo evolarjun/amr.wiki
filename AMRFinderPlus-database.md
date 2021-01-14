@@ -257,6 +257,8 @@ Some notes on how we use the descriptive fields in the AMR.LIB file:
 * `NAME`	Contains an internal node identifier that matches a FAM.id in the
 	fam.tab file below.
 
+* `TC` The cutoff used by AMRFinderPlus to determine what constitutes a "match" for this HMM.
+
 Cutoffs included in the file (`TC`, `GA`, `NC`): The `TC` field is the only one
 of the cutoffs used by and universally curated in our system. HMMs were not
 used to generate libraries, so we set `GC`=`TC` for convenience. `NC` was set
