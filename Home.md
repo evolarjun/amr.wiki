@@ -14,12 +14,24 @@ By default the results returned by AMRFinderPlus will be
 similar to those returned by the original AMRFinder with some additional data on function.
 See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
 
-### Version 3.9  (AMRFinderPlus)
-
 This release is incompatible with previous versions of the database. Run amrfinder -u to get the most
 recent release version of the database before using.
 
 See [[New in AMRFinderPlus]] for more information.
+
+### Why use AMRFinderPlus?
+
+- blaKPC-2 is not the same as blaKPC-52. AMRFinderPlus answers the question "What is this gene?", not what it looks like it might be. Heirarchical database and parameters are designed to deliver accurate names and symbols. 
+- Our database is lovingly curated by senior microbiologists with over 50 years of collective annotation experience. 
+- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
+- Results and names are based on _protein_ sequence, not _nucleotide_ sequence because function is dependent on protein sequence.
+
+### Why not use AMRFinderPlus?
+- It only supports contigs, not reads.
+- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
+- It is usually slower than tools that just run one of blastn, blastp, or HMMER.
+
+Other options: [ABRicate](https://github.com/tseemann/abricate), [Ariba](https://github.com/sanger-pathogens/ariba), [Resfinder](https://cge.cbs.dtu.dk/services/ResFinder/), [RGI](https://card.mcmaster.ca/analyze/rgi), [SRST2](https://github.com/katholt/srst2), etc.
 
 ## Installation
 

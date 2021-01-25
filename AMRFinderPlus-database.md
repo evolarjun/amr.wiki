@@ -263,8 +263,8 @@ another line for the parent FAM.id. The root has an empty value
 3. **Gene symbol**: The symbol to be reported for hits at this level
 4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM (if
 any) that is used at this level in the hierarchy
-5. **HMM trusted cutoff 1**: Trusted cutoff for full_score
-6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score
+5. **HMM trusted cutoff 1**: Trusted cutoff for full_score (minmum match for whole HMM, both cutoffs must be met for a hit)
+6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score (minimum match for a region, both cutoffs must be met for a hit)
 7. **Blast rule cutoff: Complete target identity**: This is overridden by the `--ident_min` option. "0.00" means default behavior (90%, though there will usually be a curated HMM in those cases). Note that this cutoff is used when >= 90% of the reference protein is covered by the hit
 8. **Blast rule cutoff: Complete target coverage**
 9. **Blast rule cutoff: Complete reference coverage**
