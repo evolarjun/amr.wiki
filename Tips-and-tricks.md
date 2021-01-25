@@ -3,7 +3,7 @@
 * [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
 * [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
 * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
-* [Using Prokka GFF files with AMRFinderPlus](#using-prokka-gff-files-with-amrfinderplus)
+* [Using Prokka or RAST GFF files with AMRFinderPlus](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
 * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
 
 ### Use a loop to run on a number of files serially
@@ -71,9 +71,9 @@ awk -F'\t' 'NR == 1 || $11 == "BETA-LACTAM" { print }' test_both.expected
 
 
 
-### Using Prokka GFF files with AMRFinderPlus
+### Using Prokka or RAST GFF files with AMRFinderPlus
 
-Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default because the format is different from what AMRFinderPlus expects. Running the following perl one liner will convert the Prokka output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for  the AMRFinderPlus-compatible GFF file):
+Using GFF files output from [Prokka](https://github.com/tseemann/prokka) or [RAST](https://rast.nmpdr.org/) will not work by default because their formats are different from what AMRFinderPlus expects. Running the following perl one-liner will convert the Prokka/RAST output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
 
 ```
 perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>

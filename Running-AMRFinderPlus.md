@@ -221,7 +221,7 @@ Matching protien deflines:
 ```
 
 
-Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. For Prokka generated GFFs see [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus).
+Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. For Prokka or RAST generated GFFs see [Using Prokka or RAST GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-or-rastgff-files-with-amrfinderplus) on our [[Tips and Tricks]] page.
 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
