@@ -57,6 +57,12 @@ install the prerequisites.
 
 [[Installation Instructions|Installing-AMRFinder]]
 
+# Running AMRFinderPlus
+
+[[Examples|Running AMRFinderPlus#examples]]<br>
+[[Usage (syntax/options)|Running AMRFinderPlus#usage]]<br>
+[[Tips and tricks]]
+
 # Methods
 
 AMRFinder can be run in multiple modes with protein sequence as input and/or
