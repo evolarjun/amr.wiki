@@ -21,14 +21,28 @@ recent release version of the database before using.
 
 See [[New in AMRFinderPlus]] for more information.
 
-## Installation
+## A note about ABRicate
+
+Many people are using [ABRicate](https://github.com/tseemann/abricate) with the
+default "ncbi" database, and it has come to our attention that at least some
+users are confused that they are getting the same results they would get from
+AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database and
+different methods to do AMR gene detection, and while we love Torsten and
+ABRicate, the results are not the same as those you would get by running
+AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using
+AMRFinderPlus to get the full value out of the NCBI compiled database,
+including correct gene symbols, named allele vs. novel allele
+determination, protein-based search/naming, curated cutoffs, HMM
+searches, etc.
+
+# Installation
 
 AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to
 install the prerequisites.
 
 [[Installation Instructions|Installing-AMRFinder]]
 
-## Methods
+# Methods
 
 AMRFinder can be run in multiple modes with protein sequence as input and/or
 with DNA sequence as input. To get maximum information it should be run with
@@ -45,7 +59,7 @@ common in those organisms.
 [[AMRFinderPlus database]]<br>
 [[Interpreting results]]
 
-## Related Resources
+# Related Resources
 
 - [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) - 
 The Pathogen Detection team at NCBI has a page describing the [AMR
@@ -57,20 +71,20 @@ a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.go
 - [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 600,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
 - [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/) - Detailed AMRFinderPlus results for individual elements, links to sequence, and additional metadata are included in the [Pathogen Detection Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/)
 
-## amrfinder-announce mailing list
+# amrfinder-announce mailing list
 
 [Subscribe to the amrfinder-announce mailing list](http://www.ncbi.nlm.nih.gov/mailman/listinfo/amrfinder-announce) to get updates when we release new versions of
 the software or database. This is a low-traffic list.
 
-## Help
+# Help
 
-Note that this version of AMRFinderPlus is an alpha version. If you have any
+If you have any
 questions about or experience problems running AMRFinderPlus, please contact
 pd-help@ncbi.nlm.nih.gov.
 
 [[License / Public Domain Notice|Licenses]]
 
-## Publication
+# Publication
 
 See our our [AMRFinder paper](https://www.ncbi.nlm.nih.gov/pubmed/31427293) for more details.
 
