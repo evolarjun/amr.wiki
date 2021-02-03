@@ -141,9 +141,9 @@ genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa
 that are affected by this option.
 
 
-<!-- | Organism option | Point mutations | Blacklisted [[plus genes|Interpreting results#the-scope-column-and-the-plus-option] | Notes | -->
 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
+| :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            |               |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Enterococcus_faecalis           | X                 |                            |               |
