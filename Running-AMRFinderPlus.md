@@ -289,7 +289,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 - % Coverage of reference sequence - % of reference covered by blast hit (NA if HMM-only hit).
 - % Identity to reference sequence - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference. (NA if HMM-only hit).
 - Alignment length - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference (NA if HMM-only hit).
-- Accession of closest protein - RefSeq accession for reference hit by BLAST. Note that only one reference will be chosen if the blast hit is equidistant from multiple references (NA if HMM-only hit).
+- Accession of closest protein - RefSeq accession for reference hit by BLAST. Note that only one reference will be chosen if the blast hit is equidistant from multiple references (NA if HMM-only hit). For point mutations the reference is the sensitive wild-type allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
 - Name of closest protein - Full name assigned to the closest reference hit (NA if HMM-only hit).
 - HMM id - Accession for the HMM, NA if none.
 - HMM description - The family name associated with the HMM, NA if none.

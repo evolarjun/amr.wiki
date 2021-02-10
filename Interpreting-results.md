@@ -14,6 +14,9 @@ over-interpretation.
 
 ## Summary
 
+See the [[Running AMRFinderPlus page|Running-AMRFinderPlus#output-format]] for
+details on what the output fields are.
+
 There are several columns that can help inform your understanding of function.
 See [[An example report|Running-AMRFinderPlus#sample-amrfinder-report]] for an
 example of the possible values for the different columns described below. To
