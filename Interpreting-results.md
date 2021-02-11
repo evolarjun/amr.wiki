@@ -135,8 +135,8 @@ These are classifications of the effect of the gene on resistance to various
 stresses. Be aware that genotype and phenotype may not correspond (see also [note regarding genotype and phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)). The class and subclass fields are also used to add typing information in the cases
 of stx and intimins. These fields are blank for many "plus" genes.
 
-[[class-subclass]] is the list of possible value combinations for the class
-and subclass fields. For AMR genes "Class" can be thought of as drug class, and
+For a list of all possible combinations of class and subclass see
+[[class-subclass]].  For AMR genes "Class" can be thought of as drug class, and
 'Subclass' contains a more specific drug designations where known. For some
 antigen and virulence genes that are often referred to by type, specific type
 information is included here as follows:
