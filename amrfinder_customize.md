@@ -4,7 +4,7 @@
 
 You can only add protein genes, either to existing "families" or to new families. They will not be treated as "alleles" in our database which have a special handling where a family symbol is returned if the sequence match is not identical. 
 
-Right now we only have protein point mutations that can be added, either to existing genes for an existing "`--organism`" or 
+Right now we only have protein point mutations that can be added, either to existing genes for an existing "`--organism`" or for new genes and/or organisms. 
 
 # Testing your installation
 ```
@@ -43,7 +43,8 @@ MNYPVNPDLMPALMAVFQHVRTRIQSELDCQRLDLTPPDVHVLKLIDEQRGLNLQDLGRQMCRDKALITRKIRELEGRNL
 
 ### Gene metadata file
 
-This is a tab-delimited file describing each of the genes you want to add to the AMRFinderPlus database with the following fields. Each gene symbol must have an entry in this file to be identified:
+This is a tab-delimited file describing each of the genes you want to add to the AMRFinderPlus database with the following fields. Each gene symbol must have an entry in this file to be identified. Note that if you are just adding new gene sequences to an existing AMRFinderPlus gene/family you do not have to put a line in this file, though you should make sure the "gene symbol" in the FASTA file matches a `fam_id` from the `fam.tab` file.
+
 1. `gene_symbol` - The symbol that will be printed in the Gene symbol field of the AMRFinderPlus results
 2. `reportable`  - This determines the "Scope" of the added gene. `1` for "Plus" genes and `2` for "Core"
 3. `type` - text that will go in the `type` field of the AMRFinderPlus report for this gene
@@ -73,6 +74,8 @@ This is a tab-delimited file describing each of the point mutations you want to 
 7. `class` - text that will go in the `class` field of the AMRFinderPlus report for when this point mutation is found
 8. `subclass` - text that will go in the `subclass` field of the AMRFinderPlus report when this point mutation is found
 9. `mutated_protein_name` - text that will go in the `Sequence name` field of the AMRFinderPlus report when this point mutation is found
+
+Note that the header is required, see the examples in the src directory.
 
 Example:
 ```
