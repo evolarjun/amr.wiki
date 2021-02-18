@@ -23,7 +23,7 @@ amrfinder_customize --database_in data/latest --database_out data/customdb --pro
 ```
 This requires a FASTA file with the wildtype sequence and a tab-delimited metadata file for the point mutations. See below for formats.
 
-## File file formats
+## File formats
 
 ### FASTA file
 
