@@ -2,7 +2,7 @@
 
 See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
 
-## Overview for AMRFinderPlus 3.9
+## Overview for AMRFinderPlus 3.10
 
 This software and the accompanying database are designed to find acquired
 antimicrobial resistance genes in bacterial protein or assembled nucleotide
@@ -36,20 +36,6 @@ See [[New in AMRFinderPlus]] for more information.
 Other options: [ABRicate](https://github.com/tseemann/abricate), [Ariba](https://github.com/sanger-pathogens/ariba), [Resfinder](https://cge.cbs.dtu.dk/services/ResFinder/), [RGI](https://card.mcmaster.ca/analyze/rgi), [SRST2](https://github.com/katholt/srst2), etc.
 -->
 
-## A note about ABRicate
-
-Many people are using [ABRicate](https://github.com/tseemann/abricate) with the
-default "ncbi" database, and it has come to our attention that at least some
-users are confused that they are getting the same results they would get from
-AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database and
-different methods to do AMR gene detection, and while we love Torsten and
-ABRicate, the results are not the same as those you would get by running
-AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using
-AMRFinderPlus to get the full value out of the NCBI compiled database,
-including correct gene symbols, named allele vs. novel allele
-determination, protein-based search/naming, curated cutoffs, HMM
-searches, etc.
-
 # Installation
 
 AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to
@@ -79,6 +65,20 @@ common in those organisms.
 [[Methods|Methods]]<br>
 [[AMRFinderPlus database]]<br>
 [[Interpreting results]]
+
+## A note about ABRicate
+
+Many people are using [ABRicate](https://github.com/tseemann/abricate) with the
+default "ncbi" database, and it has come to our attention that at least some
+users are confused that they are getting the same results they would get from
+AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database and
+different methods to do AMR gene detection, and while we love Torsten and
+ABRicate, the results are not the same as those you would get by running
+AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using
+AMRFinderPlus to get the full value out of the NCBI compiled database,
+including correct gene symbols, named allele vs. novel allele
+determination, protein-based search/naming, curated cutoffs, HMM
+searches, etc.
 
 # Related Resources
 

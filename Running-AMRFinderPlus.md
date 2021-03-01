@@ -152,7 +152,7 @@ that are affected by this option.
 | Klebsiella                      | X                 | X                          |               |
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
-| Staphylococcus_pseudintermedius |                   | X                          |               |
+| Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
 | Streptococcus_pneumoniae        | X                 |                            |               |
 | Streptococcus_pyogenes          | X                 |                            |               |

@@ -59,6 +59,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                         |- AMRProt
                         |- AMRProt-mutation.tab
                         |- AMRProt-suppress
+                        |- AMRProt-susceptible.tab
                         |- AMR.LIB
                         |- AMR_CDS
                         |- AMR_DNA-<organism>
@@ -91,15 +92,16 @@ Within each database directory there are the following files
 * `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
 * `AMR_CDS` - Coding sequences for each protein in `AMRProt`. This file is not directly used by AMRFinderPlus, but is included because it is helpful in other analyses.
-* `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation information
 * `AMR_DNA-*` - Curated resistance causing nucleotide sequences for point mutation assessment
 * `AMR_DNA-*.tab` - Tab-delimited file of nucleotide point-mutation information
 * `changes.txt` - A human-readable log listing the updates/changes with each release of the database
-* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and protein id to suppress
 * `min_software_version.txt` - To enable software to detect compatible database this is the database format version
 * `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
 * `amr_targets.fa` - The set of targets with reduced sequence redundancy used for the Pathogen Detection guided assembler prcess (SAUTE). These are derived from 'core' genes plus stx only. 
+* `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation information
+* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and protein id to suppress
+* `AMRProt-susceptible.tab` - Tab-delimited file of proteins that are only reported when forms are more divergent
 
 # File formats
 
@@ -304,9 +306,29 @@ Fields other than the first are separated by tab characters and columns are as f
 1.* **start-stop**: The start and stop coordinates of the reference sequence on the accession provided
 2. **mutation_position**: The position of the mutation in the reference sequence. This may differ from the position listed in the mutation symbol where the reference sequence doesn't match the traditional numbering system.
 3. **mutation_symbol**: The "gene symbol" that will be printed when this mutation is found
-4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
+4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
 5. **subclass**: The functional "subclass" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
 6. **mutated_gene_name**: The contents of the "Sequence name" column when this mutation is found
+
+## `AMRProt-susceptible.tab`
+
+This file lists proteins that are reported only when a protein in the query sequence aligns, but is more divergent than a cutoff. These proteins are only reported for a single `--organism`. Used for Streptococcus pneumoniae pbp variants
+
+1. **taxgroup**: `--organism` to report these genes
+2. **gene_symbol**: Gene symbol to report
+3. **accession_version**: Accession of the reference protein
+4. **resistance_cutoff**: Only report genes more divergent then this cutoff
+5. **class**: The functional "class" for this gene when reported (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
+6. **subclass**: The functional "subclass" for this gene when reported (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
+7. **resistance_protein_name**: Element name for this protein when reported
+
+## `AMRProt-suppress`
+
+This file lists organisms and genes to not report because for a given `--organism` because they do not provide additional information for that organism (e.g., they are nearly universal or don't confer a phenotype in that organism)
+
+1. **taxgroup**: `--organism` to report these genes
+2. **protein_accession**: Accession of the reference protein
+3. **protein_gi**: gi of the reference protein
 
 ## `taxgroup.tab`
 
