@@ -9,7 +9,7 @@ There are two steps.
 
 If you don't already have bioconda installed, otherwise [[skip ahead|Install with bioconda#Install AMRFinder with bioconda]].
 
-### [See Install miniconda instructions](https://docs.conda.io/en/latest/miniconda.html) for Linux
+### [See the official install miniconda instructions](https://docs.conda.io/en/latest/miniconda.html) for Linux
 OR 
 ```bash
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
