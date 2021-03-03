@@ -127,6 +127,7 @@ results. AMRFinderPlus uses the `--organism` for two purposes:
 
 1. To screen for point mutations
 2. To filter out genes that are nearly universal in a group and uninformative
+3. To identify divergent Salmonella pbp proteins that are usually Penicillin resistant
 
 We currently curate a limited set of organisms for point mutations and/or
 blacklisting of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that
