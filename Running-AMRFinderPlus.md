@@ -159,7 +159,9 @@ that are affected by this option.
 | Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 |                   | X                          |               |
 
-Note that variant detection for Streptococcus_pneumoniae uses a new mechanism identifying divergent alleles. See [[Interpreting Results]] for more information.
+Note that variant detection for Streptococcus\_pneumoniae uses a new mechanism
+identifying divergent alleles. See [[Interpreting Results|Interpreting results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae]] for more
+information.
 
 # Temporary files
 
