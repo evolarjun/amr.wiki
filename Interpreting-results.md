@@ -129,7 +129,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | STRESS        | HEAT              | Heat resistance gene |
 | STRESS        | METAL             | Metal resistance gene | 
 
-### A note about subtype *AMR-SUSCEPTIBLE* and _Streptococcus pneumoniae_
+#### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_
 
 Subtype AMR-SUSCEPTIBLE does not appear in AMRFinderPlus output, only in the
 [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/).
