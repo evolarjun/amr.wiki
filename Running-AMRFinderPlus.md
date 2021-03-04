@@ -159,6 +159,8 @@ that are affected by this option.
 | Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 |                   | X                          |               |
 
+Note that variant detection for Streptococcus_pneumoniae uses a new mechanism identifying divergent alleles. See [[Interpreting Results]] for more information.
+
 # Temporary files
 
 AMRFinderPlus creates a fair number of temporary files in `/tmp` by default. If the environment variable `TMPDIR` is set AMRFinderPlus will instead put the temporary files in the directory pointed to by `$TMPDIR`.

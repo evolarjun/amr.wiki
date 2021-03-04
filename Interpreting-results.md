@@ -120,6 +120,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | Element type  | Element subtype   | Description | 
 | ------------  | ---------------   | ----------- |
 | AMR           | AMR               | Antimicrobial resistance gene |
+| AMR           | AMR-SUSCEPTIBLE   | Not reported by AMRFinderPlus, but in the Reference Gene Catalog |
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
@@ -128,6 +129,19 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | STRESS        | HEAT              | Heat resistance gene |
 | STRESS        | METAL             | Metal resistance gene | 
 
+### A note about subtype *AMR-SUSCEPTIBLE* and _Streptococcus pneumoniae_
+
+Subtype AMR-SUSCEPTIBLE does not appear in AMRFinderPlus output, only in the
+[Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/).
+Pencillin-resistant Streptococcus pneumoniae pbp alleles are defined as those
+alleles which are below a protein identity threshold to a set of pbp1a, pbp2b,
+or pbp2x reference alleles: the thresholds are 99%, 99%, and 98% for pbp1a,
+pbp2b, and pbp2x respectively. The susceptible reference alleles can be found
+in NCBI's Reference Gene Catalog where they have subtype AMR-SUSCEPTIBLE to
+indicate that the reference is the susceptible version. These alleles may also
+confer resistance to other beta-lactam antibiotics. If you are using
+AMRFinderPlus with Streptococcus pneumoniae pbp genes you may need to analyze
+further as necessary.
 
 ## Class and Subclass
 
