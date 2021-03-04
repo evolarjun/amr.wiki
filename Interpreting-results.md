@@ -131,17 +131,18 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 
 #### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_
 
-Subtype AMR-SUSCEPTIBLE does not appear in AMRFinderPlus output, only in the
-[Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/).
-Pencillin-resistant Streptococcus pneumoniae pbp alleles are defined as those
-alleles which are below a protein identity threshold to a set of pbp1a, pbp2b,
-or pbp2x reference alleles: the thresholds are 99%, 99%, and 98% for pbp1a,
-pbp2b, and pbp2x respectively. The susceptible reference alleles can be found
-in NCBI's Reference Gene Catalog where they have subtype AMR-SUSCEPTIBLE to
-indicate that the reference is the susceptible version. These alleles may also
-confer resistance to other beta-lactam antibiotics. If you are using
-AMRFinderPlus with Streptococcus pneumoniae pbp genes you may need to analyze
-further as necessary.
+This is used for Pencillin-resistant Streptococcus pneumoniae pbp alleles,
+which are defined as those alleles which are below a protein identity threshold
+to a set of pbp1a, pbp2b, or pbp2x reference alleles: the thresholds are 99%,
+99%, and 98% for pbp1a, pbp2b, and pbp2x respectively. The susceptible
+reference alleles can be found in NCBI's [Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) where they have
+subtype AMR-SUSCEPTIBLE to indicate that the reference is the susceptible
+version. These alleles may also confer resistance to other beta-lactam
+antibiotics. If you are using AMRFinderPlus with Streptococcus pneumoniae pbp
+genes you may need to analyze further as necessary. Subtype AMR-SUSCEPTIBLE
+will not appear in AMRFinderPlus output becuase only putatively resistant forms
+will be identified.
 
 ## Class and Subclass
 
