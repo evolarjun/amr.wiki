@@ -1,8 +1,15 @@
-# AMRFinderPlus 3.9
+# AMRFinderPlus 3.10
 
-**WARNING:** This version has a different database format from versions 1.0-3.8, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-09-30.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
-
+**WARNING:** This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 ## New features
+
+### 3.10.1
+
+- Allows reversed cutoffs to identify sequences more divergent than others. 
+
+### 3.9.8
+
+- Will now use the environment variable TMPDIR to determine where temporary files go
 
 ### 3.9.3
 
