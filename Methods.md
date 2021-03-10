@@ -60,7 +60,7 @@ from the start codon in the reference rather than in the query sequence.
 
 ## AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ PBP genes
 
-Genes in the database that are of [subtype](Interpreting-results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae) AMR-SUSCEPTIBLE ([listed here](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#subtype:(%22AMR-SUSCEPTIBLE%22)) are detected by using a cutoff to identify genes more divergent than expected for the known susceptible variants of the gene. Detection of these genes is currently only activated when the `--organism Streptococcus_pneumoniae` option is used. 
+Genes in the database that are of [subtype](Interpreting-results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae) AMR-SUSCEPTIBLE ([listed here](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#subtype:(%22AMR-SUSCEPTIBLE%22))) are detected by using a cutoff to identify genes more divergent than expected for the known susceptible variants of the gene. Detection of these genes is currently only activated when the `--organism Streptococcus_pneumoniae` option is used. 
 
 ## Combining translated nucleotide and protein hits
 
