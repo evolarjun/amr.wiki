@@ -1,7 +1,12 @@
 # AMRFinderPlus 3.10
 
-**WARNING:** This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
+__WARNING:__ This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 ## New features
+
+### 3.10.5
+
+- New option to output nucleotide FASTA file with sequence of element plus a 5' flank
+- New option to report all equal scoring reference proteins on separate rows.
 
 ### 3.10.1
 
