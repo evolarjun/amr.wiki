@@ -116,10 +116,9 @@ is running. Error messages will still be printed.
 
 `--report_all_equal` Report all equally scoring BLAST and HMM matches. This
 will report multiple lines for a single element if there are multiple reference
-proteins that are the same distance from the query sequence. On those lines the 
-fields _Accession of closest sequence_ and _Name of closest sequence_ will be
-different showing each of the database proteins that are equally close
-to the query sequence.
+proteins that have the same score. On those lines the fields _Accession of
+closest sequence_ and _Name of closest sequence_ will be different showing each
+of the database proteins that are equally close to the query sequence.
 
 `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
