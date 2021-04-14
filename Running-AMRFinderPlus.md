@@ -4,10 +4,11 @@ See [[Test your installation]] for some basic examples of expected input and exp
 
 `amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`
 
-The only required arguments are either `-p <protein_fasta>` for proteins or `-n <nucleotide_fasta>` for nucleotides. We also provide an automatic update
+The only required arguments are either `-p <protein_fasta>` for proteins or `-n
+<nucleotide_fasta>` for nucleotides. We also provide an automatic update
 mechanism to update the code and database by using `-u`. This will update to
-the latest AMR database, as well as any code changes in AMRFinderPlus. Use '`--help`'
-to see the complete set of options and flags.
+the latest AMR database, as well as any code changes in AMRFinderPlus. Use
+'`--help`' to see the complete set of options and flags.
 
 ## Options:
 
@@ -35,43 +36,28 @@ rRNA mutations will not be screened if only a protein file is provided. To
 screen known Shigella mutations use Escherichia as the organism. See [Organism
 option](#--organism-option) below for more details.
  
-`-u` or `--update` Download the latest version of the AMRFinderPlus database to the default location (location of the AMRFinderPlus binaries/data). Creates a directory under `data` in the format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update` to overwrite the existing directory with a new download.
-
-`-l` or `--list_organisms` Print the list of all possible taxonomy groups used with the `-O/--organism` option.
-
-`--plus` Provide results from "Plus" genes such as virulence factors, stress-response genes, etc. See [[AMRFinderPlus database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
-    
-## Less frequently used options:
-
-`--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
-to 4 on hosts with >= 4 cores. Setting this number higher than the number of
-cores on the running host may cause `blastp` to fail. Using more than 4 threads
-may speed up searches with nucleotide sequences, but will have little effect if
-only protein is used as the input.
+`-u` or `--update` Download the latest version of the AMRFinderPlus database to
+the default location (location of the AMRFinderPlus binaries/data). Creates a
+directory under `data` in the format `YYYY-MM-DD.<version>` (e.g.,
+`2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update`
+to overwrite the existing directory with a new download.
 
 `-U` or `--force_update` Download the latest version of the AMRFinderPlus
 database to the default location. Creates a directory under `data` in the
 format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`), and overwrites an
 existing directory.
 
-`-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
+`-l` or `--list_organisms` Print the list of all possible taxonomy groups used
+with the `-O/--organism` option.
 
-`--name <identifier>` Prepend a column containing an identifier for this run of 
-AMRFinderPlus. For example this can be used to add a sample name column to the 
-AMRFinderPlus results.
+`--plus` Provide results from "Plus" genes such as virulence factors,
+stress-response genes, etc. See [[AMRFinderPlus
+database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
 
-`--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
-AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
-proteins provided on input, AMRFinderPlus will not do a translation of hits
-identified from nucleotide sequence. 
+## Less frequently used options:
 
-`--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
-of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
-will include the entire region that aligns to the references for point
-mutations. 
-
-`-q` suppress the printing of status messages to standard error while AMRFinderPlus
-is running. Error messages will still be printed.
+`--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
+hmmer) if not in the path.
 
 `-d <database_dir>` or `--database <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
@@ -80,13 +66,11 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-`-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
-(Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
-0.9 otherwise. Setting this value to something other than -1 will override any
-curated similarity cutoffs.
-
-`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
-covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
+`--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
+to 4 on hosts with >= 4 cores. Setting this number higher than the number of
+cores on the running host may cause `blastp` to fail. Using more than 4 threads
+may speed up searches with nucleotide sequences, but will have little effect if
+only protein is used as the input.
 
 `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
@@ -101,13 +85,54 @@ sites have gene symbols that match the
 [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) 
 standardized nomenclature for point mutations.
 
+`--name <identifier>` Prepend a column containing an identifier for this run of 
+AMRFinderPlus. For example this can be used to add a sample name column to the 
+AMRFinderPlus results.
+
+`--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
+of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
+will include the entire region that aligns to the references for point
+mutations. 
+
+`--nucleotide_flank5_output <nucleotide.fasta>` FASTA file of the regions of
+the `--nucleotide <input.fa>` that were identified by AMRFinderPlus plus
+`--nucleotide_flank5_size` additional nucleotides in the 5' direction, this
+will include the entire region that aligns to the references for point
+mutations plus the additional flank. 
+
+`--nucleotide_flank5_size <num_bases>` The number of additional bases in the 5'
+direction to add to the element sequence in the `--nucleotide_flank5_output`
+direction.
+
+`-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
+
+`--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
+AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
+proteins provided on input, AMRFinderPlus will not do a translation of hits
+identified from nucleotide sequence. 
+
+`-q` suppress the printing of status messages to standard error while AMRFinderPlus
+is running. Error messages will still be printed.
+
+`--report_all_equal` Report all equally scoring BLAST and HMM matches. This
+will report multiple lines for a single element if there are multiple reference
+proteins that are the same distance from the query sequence. On those lines the
+fields _Accession of closest sequence_ and _Name of closest sequence_ will be
+different on each line showing each of the database proteins that are equally
+distant to the query sequence.
+
+`-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
+(Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
+0.9 otherwise. Setting this value to something other than -1 will override any
+curated similarity cutoffs.
+
+`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
+covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
+
 `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
 description](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi) for
 a description of the available tables.
-
-`--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
-hmmer) if not in the path.
 
 `--pgap` Alters the GFF and FASTA file handling to correctly interpret the
 output of the pgap pipeline. Note that you should use the `annot.fna` file in
@@ -115,15 +140,18 @@ the pgap output directory as the argument to the `-n/--nucleotide` option.
 
 `--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
 
-`--parm <parameter string>` Pass additional parameters to amr_report. This is mostly used for development and debugging.
+`--parm <parameter string>` Pass additional parameters to amr_report. This is
+mostly used for development and debugging.
 
-`--debug` Perform some additional integrity checks. May be useful for debugging, but not intended for public use.
+`--debug` Perform some additional integrity checks. May be useful for
+debugging, but not intended for public use.
 
 ## `--organism` option
 
 The `-O/--organism` option is used to get organism-specific results. For those
-organisms which have been curated, using `--organism` will get optimized organism-specific
-results. AMRFinderPlus uses the `--organism` for two purposes:
+organisms which have been curated, using `--organism` will get optimized
+organism-specific results. AMRFinderPlus uses the `--organism` for two
+purposes:
 
 1. To screen for point mutations
 2. To filter out genes that are nearly universal in a group and uninformative
@@ -197,14 +225,19 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
 
 #### `-g <gff_file>` 
 
-GFF files are used to get sequence coordinates for AMRFinder
-hits from protein sequence. **The value of the 'Name=' variable in the 9th field in**
-**the GFF must match the identifier in the protein FASTA file** (everything between
-the '>' and the first whitespace character on the defline). The first
-column of the GFF must be the nucleotide sequence identifier in the
-nucleotide_fasta if provided (everything between the '>' and the first
-whitespace character on the defline). See
-[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff), [test_prot.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa), and [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa) for a simple example. See [[Test your installation]] for how to run the examples. 
+GFF files are used to get sequence coordinates for AMRFinder hits from protein
+sequence. __The value of the 'Name=' variable in the 9th field in the GFF must
+match the identifier in the protein FASTA file__ (everything between the '>'
+and the first whitespace character on the defline). The first column of the GFF
+must be the nucleotide sequence identifier in the nucleotide_fasta if provided
+(everything between the '>' and the first whitespace character on the defline).
+See
+[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff),
+[test_prot.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa),
+and
+[test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)
+for a simple example. See [[Test your installation]] for how to run the
+examples. See [Using PROKKA or RAST GFF files with AMRFinderPlus](https://github.com/ncbi/amr/wiki/Tips-and-tricks#using-prokka-or-RAST-gff-files-with-amrfinderplus) on the [[Tips and Tricks]] page to see commands to convert those GFF files for AMRFinderPlus use.
 
 Simple example below (These were taken from [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff). See those files to see how the identifiers line up):
 
