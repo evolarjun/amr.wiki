@@ -1,6 +1,6 @@
 ### Contents
 * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
-* [Combine mutliple AMRFinderPlus output files prepending each line with the filename](#combine-mutliple-amrfinderplus-output-files-prepending-each-line-with-the-filename)
+* [Combine mutliple AMRFinderPlus output files](#combine-mutliple-amrfinderplus-output-files)
 * [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
 * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
 * [Using Prokka or RAST GFF files with AMRFinderPlus](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
@@ -14,20 +14,19 @@ This assumes that you're using a consistent filename format with .assembly.fa as
 for assembly in *.assembly.fa
 do
     base=$(basename $assembly .assembly.fa)
-    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
+    amrfinder --name $base -n $assembly --threads 8 --plus > $base.amrfinder
 done
 ```
 
-### Combine mutliple AMRFinderPlus output files prepending each line with the filename
+### Combine mutliple AMRFinderPlus output files
 
 When running AMRFinderPlus on many assemblies it is often useful to combine the output from many runs into one file with an additional column for an assembly identifier. There are a few ways to do this outlined in [issue 25](https://github.com/ncbi/amr/issues/25). 
 
 The following assumes the files you want to combine are named `*.amrfinder`. It will create a file named combined.tsv that contains all of the AMRFinderPlus files combined.
 
 ```
-h=$(head -1 $(ls *.amrfinder | head -1))
-echo $'filename\t' "$h" > combined.tsv
-grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
+head -1 $(ls *.amrfinder | head -1) > combined.tsv
+grep -v '^Protein identifier' *.amrfinder >> combined.tsv
 ```
 
 ### Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results
@@ -38,12 +37,11 @@ See also Github issue https://github.com/ncbi/amr/issues/40
 for assembly in *.assembly.fa
 do
     base=$(basename $assembly .assembly.fa)
-    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
+    amrfinder -n $assembly --threads 8 --plus --name=$base > $base.amrfinder
 done
 
-h=$(head -1 $(ls *.amrfinder | head -1))
-echo $'filename\t' "$h" > combined.tsv
-grep -v '^Protein identifier' *.amrfinder | sed 's/:/\t/'  >> combined.tsv
+head -1 $(ls *.amrfinder | head -1) > combined.tsv
+grep -v '^Protein identifier' *.amrfinder >> combined.tsv
 ```
 
 ### Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
