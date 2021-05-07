@@ -11,10 +11,13 @@
 This assumes that you're using a consistent filename format with .assembly.fa as the extension on your assembly nucleotide FASTA files, and that you want to run AMRFinderPlus serially (one job after the other). See [issue 32](https://github.com/ncbi/amr/issues/32) for another example.
 
 ```
+# for each of the files ending in .assembly.fa
 for assembly in *.assembly.fa
 do
+    # get the base of the filename
     base=$(basename $assembly .assembly.fa)
-    amrfinder --name $base -n $assembly --threads 8 --plus > $base.amrfinder
+    # run AMFinderPlus with output going to the base.amrfinder
+    amrfinder -n $assembly --threads 8 --plus > $base.amrfinder
 done
 ```
 
@@ -25,7 +28,9 @@ When running AMRFinderPlus on many assemblies it is often useful to combine the 
 The following assumes the files you want to combine are named `*.amrfinder`. It will create a file named combined.tsv that contains all of the AMRFinderPlus files combined.
 
 ```
+# get one copy of the header
 head -1 $(ls *.amrfinder | head -1) > combined.tsv
+# skip headers and concatinate all files ending in .amrfinder
 grep -v '^Protein identifier' *.amrfinder >> combined.tsv
 ```
 
@@ -37,6 +42,8 @@ See also Github issue https://github.com/ncbi/amr/issues/40
 for assembly in *.assembly.fa
 do
     base=$(basename $assembly .assembly.fa)
+    # note that we use the --name option to add the "base" as the first
+    # column of the output
     amrfinder -n $assembly --threads 8 --plus --name=$base > $base.amrfinder
 done
 
@@ -51,6 +58,11 @@ There are, of course, many ways to do this. Ex:
 ```
 awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 ```
+
+For example to filter for 'core' genes only:
+
+```
+awk 'NR == 1 || $
 
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
