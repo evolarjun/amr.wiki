@@ -31,7 +31,7 @@ The following assumes the files you want to combine are named `*.amrfinder`. It 
 # get one copy of the header
 head -1 $(ls *.amrfinder | head -1) > combined.tsv
 # skip headers and concatinate all files ending in .amrfinder
-grep -v '^Protein identifier' *.amrfinder >> combined.tsv
+grep -h -v 'Protein identifier' *.amrfinder >> combined.tsv
 ```
 
 ### Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results
@@ -48,7 +48,7 @@ do
 done
 
 head -1 $(ls *.amrfinder | head -1) > combined.tsv
-grep -v '^Protein identifier' *.amrfinder >> combined.tsv
+grep -h -v 'Protein identifier' *.amrfinder >> combined.tsv
 ```
 
 ### Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
