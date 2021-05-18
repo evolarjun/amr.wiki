@@ -141,7 +141,7 @@ subtype AMR-SUSCEPTIBLE to indicate that the reference is the susceptible
 version. These alleles may also confer resistance to other beta-lactam
 antibiotics. If you are using AMRFinderPlus with Streptococcus pneumoniae pbp
 genes you may need to analyze further as necessary. Subtype AMR-SUSCEPTIBLE
-will not appear in AMRFinderPlus output becuase only putatively resistant forms
+will not appear in AMRFinderPlus output because only putatively resistant forms
 will be identified.
 
 ## Class and Subclass
