@@ -199,7 +199,8 @@ the GenBank nucleotide record used to create the RefSeq record.
 does not contribute to acquired phenotype. When AMRFinderPlus is run with an
 `--organism` option the presence of this protein will not be reported if the
 option value matches one of these groups.
-20. **db_version**: The database version of this entry. 
+20. **synonyms**: Other symbols used to refer to this element/gene.
+21. **db_version**: The database version of this entry. 
 
 
 ## `AMRProt`
