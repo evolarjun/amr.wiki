@@ -63,6 +63,7 @@ For example to filter for 'core' genes only:
 
 ```
 awk 'NR == 1 || $
+```
 
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
@@ -88,6 +89,7 @@ Using GFF files output from [Prokka](https://github.com/tseemann/prokka) or [RAS
 ```
 perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
 ```
+
 See also the discussion for issue [#24](https://github.com/ncbi/amr/issues/24#issuecomment-615538273).
 
 ### Considerations for HPC and maximizing throughput
