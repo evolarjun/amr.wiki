@@ -62,7 +62,7 @@ awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 For example to filter for 'core' genes only:
 
 ```
-awk 'NR == 1 || $
+awk 'NR == 1 || $i == 'core' { print }' <amrfinder_output>
 ```
 
 To use the technique described here you need to know what column number you
