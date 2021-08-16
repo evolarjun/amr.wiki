@@ -1,7 +1,5 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
-See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
-
 ## Overview for AMRFinderPlus 3.10
 
 This software and the accompanying database identify acquired
@@ -99,6 +97,8 @@ the software or database. This is a low-traffic list.
 If you have any
 questions about or experience problems running AMRFinderPlus, please contact
 pd-help@ncbi.nlm.nih.gov.
+
+See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
 
 [[License / Public Domain Notice|Licenses]]
 
