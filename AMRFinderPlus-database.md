@@ -216,7 +216,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. FAM.id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as in field 5
+6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as
+   in field 5
 7. Resistance mechanism type
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
 9. Subclass
@@ -233,7 +234,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. FAM.id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as in field 5
+6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as
+   in field 5
 7. Resistance mechanism type
 8. Protein name
 
@@ -266,24 +268,35 @@ gene/protein family structure behind the AMRFinderPlus database.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **FAM.id**: The ID of the family described by this line. This is an internal ID used by AMRFinderPlus
+1. **FAM.id**: The ID of the family described by this line. This is an internal
+   ID used by AMRFinderPlus
 2. **parent FAM.id**: Except for the root for all rows this field should have
-another line for the parent FAM.id. The root has an empty value
+   another line for the parent FAM.id. The root has an empty value
 3. **Gene symbol**: The symbol to be reported for hits at this level
-4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM (if
-any) that is used at this level in the hierarchy
-5. **HMM trusted cutoff 1**: Trusted cutoff for full_score (minmum match for whole HMM, both cutoffs must be met for a hit)
-6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score (minimum match for a region, both cutoffs must be met for a hit)
-7. **Blast rule cutoff: Complete target identity**: This is overridden by the `--ident_min` option. "0.00" means default behavior (90%, though there will usually be a curated HMM in those cases). Note that this cutoff is used when >= 90% of the reference protein is covered by the hit
+4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM
+   (if any) that is used at this level in the hierarchy
+5. **HMM trusted cutoff 1**: Trusted cutoff for full_score (minmum match for
+   whole HMM, both cutoffs must be met for a hit)
+6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score (minimum match for
+   a region, both cutoffs must be met for a hit)
+7. **Blast rule cutoff: Complete target identity**: This is overridden by the
+   `--ident_min` option. "0.00" means default behavior (90%, though there will
+   usually be a curated HMM in those cases). Note that this cutoff is used when
+   >= 90% of the reference protein is covered by the hit
 8. **Blast rule cutoff: Complete target coverage**
 9. **Blast rule cutoff: Complete reference coverage**
-10. **Blast rule cutoff: Partial identity** This is overridden by the `--ident_min` option. "0.00" means default behavior (90%). Note that this rule is used when <90% of the reference protein is covered by the hit
+10. **Blast rule cutoff: Partial identity** This is overridden by the
+    `--ident_min` option. "0.00" means default behavior (90%). Note that this
+    rule is used when <90% of the reference protein is covered by the hit
 11. **Blast rule cutoff: Partial target coverage**
 12. **Blast rule cutoff:  Partial reference coverage**
-13. **Reportable 0/1/2**: Whether a hit at this level will be reported as an AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder 'core' gene/family
+13. **Reportable 0/1/2**: Whether a hit at this level will be reported as an
+    AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder
+    'core' gene/family
 14. **Family name**: The gene name to be reported for hits at this level
 
-Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7 (Complete target identity) and 10 (Partial identity).
+Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7
+(Complete target identity) and 10 (Partial identity).
 
 ## `AMRProt-mutation.tab`
 
@@ -293,11 +306,18 @@ Fields are separated by tab characters and columns are as follows:
 
 1. **taxgroup**: The "--organism" option that is associated with this mutation
 2. **accession_version**: The accession of the reference protein
-4. **mutation_position**: The offset position in the reference protein sequence for this mutation. This may differ from the position listed in the mutation symbol where the reference sequence doesn't match the traditional numbering system.
-3. **mutation_symbol**: The "gene symbol" that will be printed when this mutation is found
-4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
-5. **subclass**: The functional "subclass" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. **mutated_protein_name**: The contents of the "Sequence name" column when this mutation is found
+4. **mutation_position**: The offset position in the reference protein sequence
+   for this mutation. This may differ from the position listed in the mutation
+   symbol where the reference sequence doesn't match the traditional numbering
+   system.
+3. **mutation_symbol**: The "gene symbol" that will be printed when this
+   mutation is found
+4. **class**: The functional "class" for this mutation (see [[Class and
+   subclass|Interpreting-results#class-and-subclass]]) for an explanation
+5. **subclass**: The functional "subclass" for this mutation (see [[Class and
+   subclass|Interpreting-results#class-and-subclass]]) for an explanation
+6. **mutated_protein_name**: The contents of the "Sequence name" column when
+   this mutation is found
 
 ## `AMR_DNA-<organism>.tab`
 
@@ -305,31 +325,48 @@ This file contains DNA point-mutation information similar to `AMRProt-mutation.t
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
-1. **accession_version@gene_name:start-stop**: This is a compound '`:`' separated field that indicates the reference sequence location within the reference accession
-1.* **accession_version**: Accession number of the reference sequence
-1.* **gene_name**: The gene name of the reference sequence ('\_' is replaced by ' ')
-1.* **start-stop**: The start and stop coordinates of the reference sequence on the accession provided
-2. **mutation_position**: The position of the mutation in the reference sequence. This may differ from the position listed in the mutation symbol where the reference sequence doesn't match the traditional numbering system.
-3. **mutation_symbol**: The "gene symbol" that will be printed when this mutation is found
-4. **class**: The functional "class" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
-5. **subclass**: The functional "subclass" for this mutation (see [[Class and subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. **mutated_gene_name**: The contents of the "Sequence name" column when this mutation is found
+1. **accession_version@gene_name:start-stop**: This is a compound '`:`'
+   separated field that indicates the reference sequence location within the
+   reference accession 1.* **accession_version**: Accession number of the
+   reference sequence 1.* **gene_name**: The gene name of the reference
+   sequence ('\_' is replaced by ' ') 1.* **start-stop**: The start and stop
+   coordinates of the reference sequence on the accession provided
+2. **mutation_position**: The position of the mutation in the reference
+   sequence. This may differ from the position listed in the mutation symbol
+   where the reference sequence doesn't match the traditional numbering system.
+3. **mutation_symbol**: The "gene symbol" that will be printed when this
+   mutation is found
+4. **class**: The functional "class" for this mutation (see [[Class and
+   subclass|Interpreting-results#class-and-subclass]] for an explanation)
+5. **subclass**: The functional "subclass" for this mutation (see [[Class and
+   subclass|Interpreting-results#class-and-subclass]]) for an explanation
+6. **mutated_gene_name**: The contents of the "Sequence name" column when this
+   mutation is found
 
 ## `AMRProt-susceptible.tab`
 
-This file lists proteins that are reported only when a protein in the query sequence aligns, but is more divergent than a cutoff. These proteins are only reported for a single `--organism`. Used for Streptococcus pneumoniae pbp variants
+This file lists proteins that are reported only when a protein in the query
+sequence aligns, but is more divergent than a cutoff. These proteins are only
+reported for a single `--organism`. Used for Streptococcus pneumoniae pbp
+variants
 
 1. **taxgroup**: `--organism` to report these genes
 2. **gene_symbol**: Gene symbol to report
 3. **accession_version**: Accession of the reference protein
 4. **resistance_cutoff**: Only report genes more divergent then this cutoff
-5. **class**: The functional "class" for this gene when reported (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
-6. **subclass**: The functional "subclass" for this gene when reported (see [[Class and subclass|Interpreting-results#class-and-subclass]] for an explanation)
+5. **class**: The functional "class" for this gene when reported (see [[Class
+   and subclass|Interpreting-results#class-and-subclass]] for an explanation)
+6. **subclass**: The functional "subclass" for this gene when reported (see
+   [[Class and subclass|Interpreting-results#class-and-subclass]] for an
+   explanation)
 7. **resistance_protein_name**: Element name for this protein when reported
 
 ## `AMRProt-suppress`
 
-This file lists organisms and genes to not report because for a given `--organism` because they do not provide additional information for that organism (e.g., they are nearly universal or don't confer a phenotype in that organism)
+This file lists organisms and genes to not report because for a given
+`--organism` because they do not provide additional information for that
+organism (e.g., they are nearly universal or don't confer a phenotype in that
+organism)
 
 1. **taxgroup**: `--organism` to report these genes
 2. **protein_accession**: Accession of the reference protein
@@ -337,8 +374,10 @@ This file lists organisms and genes to not report because for a given `--organis
 
 ## `taxgroup.tab`
 
-This file contains a mapping of "taxgroups" used by NCBI Pathogen Detection (see https://www.ncbi.nlm.nih.gov/pathogens) to `--organism` option values, and is used when the
-`--gpipe_org` option is included on the commandline. This is primarily intended for internal use.
+This file contains a mapping of "taxgroups" used by NCBI Pathogen Detection
+(see https://www.ncbi.nlm.nih.gov/pathogens) to `--organism` option values, and
+is used when the `--gpipe_org` option is included on the commandline. This is
+primarily intended for internal use.
 
 Fields are separated by tab characters and columns are as follows:
 
@@ -356,7 +395,9 @@ To build the AMR HMM collection, NCBI first assembled a comprehensive
 collection of acquired (and intrinsic) anti-microbial resistance proteins.
 Sources, published or collaborative, including
 
-*    the Lahey Clinic compilation of beta-lactamase sequences (http://www.lahey.org/studies/ and personal communications from Dr. George Jacoby and Karen Bush)
+*    the Lahey Clinic compilation of beta-lactamase sequences
+     (http://www.lahey.org/studies/ and personal communications from Dr. George
+     Jacoby and Karen Bush)
 *    the Pasteur Institute collection of beta-lactamase sequences
 *    ResFinder
 *    Comprehensive Antibiotic Resistance Database (CARD)
@@ -365,7 +406,9 @@ Sources, published or collaborative, including
 *    Marilyn Roberts personal communications
 *    "Oxford" - Derrick Crook personal communications
 
-Inputs from all of the above resources were then manually curated, and assembled into a hierarchical database with manually created and curated HMMs, blast rules, gene names, and gene symbols.
+Inputs from all of the above resources were then manually curated, and
+assembled into a hierarchical database with manually created and curated HMMs,
+blast rules, gene names, and gene symbols.
 
 In addition, NCBI continually mines the literature for new reports of AMR
 proteins.  The ResFams collection of AMR HMMs provided important help
@@ -381,7 +424,10 @@ incorporated into AMRFinderPlus. See this page for more information:
 
 https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 
-"Plus" proteins were covered based on requests from our collaborators at public health agencies, and most are identified using curated blast cutoffs. Many of the "plus" proteins come from classes of genes that are less intensely studied, and so you may be less confident of their impact on phenotype.
+"Plus" proteins were covered based on requests from our collaborators at public
+health agencies, and most are identified using curated blast cutoffs. Many of
+the "plus" proteins come from classes of genes that are less intensely studied,
+and so you may be less confident of their impact on phenotype.
 
 ### Types of proteins covered
 
@@ -401,12 +447,15 @@ mutational events increase their expression. We avoided including most such prot
 in the release, since flagging such proteins makes the reports on AMR
 proteins identified far more difficult to read and understand.
 
-At present, AMRFinderPlus primarily provides analysis of adaptive resistance, in which mutational
-processes rather than gene acquisition or intrinsic function are responsible for
-the resistance that may be observed. We have expanded to assess point-mutation based resistant variants for only a few groups. Thus, the files provided will not help
-much in finding sources of resistance in _Mycobacterium tuberculosis_, where
-nearly all the recent increase in antimicrobial resistance is attributable to
-mutational changes that are not included in the database. We expect to increase coverage of point-mutations in the future.
+At present, AMRFinderPlus primarily provides analysis of adaptive resistance,
+in which mutational processes rather than gene acquisition or intrinsic
+function are responsible for the resistance that may be observed. We have
+expanded to assess point-mutation based resistant variants for only a few
+groups. Thus, the files provided will not help much in finding sources of
+resistance in _Mycobacterium tuberculosis_, where nearly all the recent
+increase in antimicrobial resistance is attributable to mutational changes that
+are not included in the database. We expect to increase coverage of
+point-mutations in the future.
 
 #### "Plus" proteins
 
@@ -440,9 +489,10 @@ is a special subset from a larger collection of protein profile HMMs being
 constructed at NCBI, and referred to on the whole as
 [NCBIfams](https://www.ncbi.nlm.nih.gov/Structure/cdd/cdd_help.shtml#CDSource_NCBIfams).
 NCBIfams is a collection of protein family hidden Markov models (HMMs) for
-improving bacterial genome annotation. A paper by [Haft et
-al. 2018](https://www.ncbi.nlm.nih.gov/pubmed/29112715) provides additional
-information about NCBIfams, which is part of NCBI's Reference Sequence ([RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)) project.
+improving bacterial genome annotation. A paper by [Haft et al.
+2018](https://www.ncbi.nlm.nih.gov/pubmed/29112715) provides additional
+information about NCBIfams, which is part of NCBI's Reference Sequence
+([RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)) project.
 
 The AMRFinderPlus library
 consists of a subset of models designed for detecting and classifying candidate
