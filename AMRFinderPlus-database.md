@@ -200,6 +200,7 @@ does not contribute to acquired phenotype. When AMRFinderPlus is run with an
 `--organism` option the presence of this protein will not be reported if the
 option value matches one of these groups.
 20. **synonyms**: Other symbols used to refer to this element/gene.
+21. **hierarchy_node**: For protein sequences, this is the node in the AMR hierarchy to which this protein belongs. The hierarchy itself is contained in [fam.tab](#fam.tab)
 21. **db_version**: The database version of this entry. 
 
 
