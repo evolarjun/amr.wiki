@@ -123,84 +123,87 @@ column is metadata about that protein or point-mutation.
 Tab-delimited fields are as follows:
 
 1. **allele**: If the protein has named alleles (e.g., blaTEM-1) then this
-field will have the allele symbol for this sequence. If this row is a point
-mutation then this will contain a point-mutation symbol (e.g., 23S_C2627A)
-representing a specific point mutation. The associated accessions in the
-other columns will be for the reference gene that does not contain this
-mutation.
+   field will have the allele symbol for this sequence. If this row is a point
+   mutation then this will contain a point-mutation symbol (e.g., 23S_C2627A)
+   representing a specific point mutation. The associated accessions in the
+   other columns will be for the reference gene that does not contain this
+   mutation.
 2. **gene_family**: The gene symbol for this gene family. This is a short
-abbreviation that is used to refer to this gene. Multiple sequences may share
-the same symbol, and this symbol will represent multiple very similar gene
-sequences.
+   abbreviation that is used to refer to this gene. Multiple sequences may
+   share the same symbol, and this symbol will represent multiple very similar
+   gene sequences.
 3. **whitelisted_taxa**: This field is only used for point mutations, and
-describes the taxon for which this point mutation is relevant. This corresponds
-to the `--organism` option to AMRFinderPlus.
+   describes the taxon for which this point mutation is relevant. This
+   corresponds to the `--organism` option to AMRFinderPlus.
 4. **product_name**: This is the name of the protein produced by the gene.
 5. **scope**: The data subset to which this row belongs. It will either be
-'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
-(genes related to biocide and stress resistance, general efflux, virulence, or
- antigenicity).
-6. **type**: Classification of the type of protein/point mutation. This will
-be AMR, STRESS, or VIRULENCE.
+   'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
+   (genes related to biocide and stress resistance, general efflux, virulence,
+   or antigenicity).
+6. **type**: Classification of the type of protein/point mutation. This will be
+   AMR, STRESS, or VIRULENCE.
 7. **subtype**: A finer classification for the protein/point mutation if
-relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or VIRULENCE.
+   relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or
+   VIRULENCE.
 8. **class**: "Class" provides a broad definition of the phenotype affected by
-the gene or allele, and includes phenotypes such as antimicrobial and stress
-resistance, virulence, and antigenicity. See [[class subclass]] for an
-enumeration of all classes and subclasses.
+   the gene or allele, and includes phenotypes such as antimicrobial and stress
+   resistance, virulence, and antigenicity. See [[class subclass]] for an
+   enumeration of all classes and subclasses.
 9. **subclass**: Where it is known, "Subclass" provides a more specific
-definition of the particular antibiotics or classes that are affected by the
-gene or point mutation (e.g., that are resisted by the gene/allele). While most
-subclass designations are self-explanatory, a few others have particular
-meanings. Specifically, "CEPHALOSPORIN" is equivalent to the Lahey 2be
-definition; "CARBAPENEM" means the protein has carbapenemase activity, but it
-might or might not confer resistance to other beta-lactams; "QUARTERNARY
-AMMONIUM" are quaternary ammonium compounds. In addition, stx subtypes (e.g.,
-STX2E) and intimin subtypes (e.g., ALPHA) are defined for Shiga toxin
-proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
-respectively. Where the phenotypic information is incomplete,
-contradictory, or unclear, the "Class" value is used for the "Subclass"
-value. See [[class subclass]] for an enumeration of all classes and
-subclasses.
+   definition of the particular antibiotics or classes that are affected by the
+   gene or point mutation (e.g., that are resisted by the gene/allele). While
+   most subclass designations are self-explanatory, a few others have
+   particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the
+   Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase
+   activity, but it might or might not confer resistance to other beta-lactams;
+   "QUARTERNARY AMMONIUM" are quaternary ammonium compounds. In addition, stx
+   subtypes (e.g., STX2E) and intimin subtypes (e.g., ALPHA) are defined for
+   Shiga toxin proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
+   respectively. Where the phenotypic information is incomplete, contradictory,
+   or unclear, the "Class" value is used for the "Subclass" value. See [[class
+   subclass]] for an enumeration of all classes and subclasses.
 10. **refseq_protein_accession**: Accession of the RefSeq protein sequence
-record that defines this entry. In the case of point mutations this will be the
-accession of the reference sequence which is used to identify the mutation, but
-is usually a sensitive wild-type allele. In the case of rows identifying
-proteins, this accession points to the curated canonical sequence for the entry
-in our database. 
-11. **refseq_nucleotide_accession**: Accession of the RefSeq nucleotide sequence
-that contains the gene coding for the RefSeq protein accession (column 10).
-Where possible this record contains a small amount of flanking sequence in
-addition to the coding sequence. Note that this accession may not point to the
-most common coding sequence for this protein.
+    record that defines this entry. In the case of point mutations this will be
+    the accession of the reference sequence which is used to identify the
+    mutation, but is usually a sensitive wild-type allele. In the case of rows
+    identifying proteins, this accession points to the curated canonical
+    sequence for the entry in our database. 
+11. **refseq_nucleotide_accession**: Accession of the RefSeq nucleotide
+    sequence that contains the gene coding for the RefSeq protein accession
+    (column 10).  Where possible this record contains a small amount of
+    flanking sequence in addition to the coding sequence. Note that this
+    accession may not point to the most common coding sequence for this
+    protein.
 12. **curated_refseq_start**: During curation all sequences and annotations are
-checked by NCBI curators. On occasion the start site indicated on the GenBank
-record is missing or deemed incorrect and is set by NCBI curators. In that case
-this field will be "Yes" and the RefSeq accessions will point to an annotation
-that is different from that on the GenBank record. In other words the GenBank
-accession points to a translated protein sequence that is not identical to that
-included in the database.
+    checked by NCBI curators. On occasion the start site indicated on the
+    GenBank record is missing or deemed incorrect and is set by NCBI curators.
+    In that case this field will be "Yes" and the RefSeq accessions will point
+    to an annotation that is different from that on the GenBank record. In
+    other words the GenBank accession points to a translated protein sequence
+    that is not identical to that included in the database.
 13. **genbank_protein_accession**: The GenBank accession of the protein used to
-create the RefSeq record. Note that where curated_refseq_start == "Yes" this
-will not be identical to the curated RefSeq protein sequence. 
+    create the RefSeq record. Note that where curated_refseq_start == "Yes"
+    this will not be identical to the curated RefSeq protein sequence. 
 14. **genbank_nucleotide_accession**: The GenBank accession of the nucleotide
-sequence that codes for this protein. This may extend far beyond the coding
-sequence and include other genes.
+    sequence that codes for this protein. This may extend far beyond the coding
+    sequence and include other genes.
 15. **genbank_strand_orientation**: The orientation of the annotation used to
-create the RefSeq sequence (+/-). If this is "-" then the
-refseq_nucleotide_accession will point to a sequence that is the reverse
-complement of the genbank_nucleotide_accession.
-16. **genbank_cds_start**: The coordinate of the start of the coding sequence on
-the GenBank nucleotide record used to create the RefSeq record.
+    create the RefSeq sequence (+/-). If this is "-" then the
+    refseq_nucleotide_accession will point to a sequence that is the reverse
+    complement of the genbank_nucleotide_accession.
+16. **genbank_cds_start**: The coordinate of the start of the coding sequence
+    on the GenBank nucleotide record used to create the RefSeq record.
 17. **genbank_cds_stop**: The coordinate of the end of the coding sequence on
-the GenBank nucleotide record used to create the RefSeq record.
+    the GenBank nucleotide record used to create the RefSeq record.
 18. **pubmed_reference**: PubMed reference associated with this entry.
 19. **blacklisted_taxa**: This protein is common in these taxonomic groups, and
-does not contribute to acquired phenotype. When AMRFinderPlus is run with an
-`--organism` option the presence of this protein will not be reported if the
-option value matches one of these groups.
+    does not contribute to acquired phenotype. When AMRFinderPlus is run with
+    an `--organism` option the presence of this protein will not be reported if
+    the option value matches one of these groups.
 20. **synonyms**: Other symbols used to refer to this element/gene.
-21. **hierarchy_node**: For protein sequences, this is the node in the AMR hierarchy to which this protein belongs. The hierarchy itself is contained in [fam.tab](#famtab)
+21. **hierarchy_node**: For protein sequences, this is the node in the AMR
+    hierarchy to which this protein belongs. The hierarchy itself is contained
+    in [fam.tab](#famtab).
 21. **db_version**: The database version of this entry. 
 
 
