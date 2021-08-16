@@ -50,6 +50,7 @@ existing directory.
 `-l` or `--list_organisms` Print the list of all possible taxonomy groups used
 with the `-O/--organism` option.
 
+<a name="option--plus">
 `--plus` Provide results from "Plus" genes such as virulence factors,
 stress-response genes, etc. See [[AMRFinderPlus
 database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
