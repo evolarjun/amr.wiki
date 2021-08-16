@@ -10,14 +10,10 @@ sequences as well as known resistance-associated point mutations for several tax
 we added select members of additional classes of genes such as virulence
 factors, biocide, heat, acid, and metal resistance genes.
 
-By default the results returned by AMRFinderPlus will be
-similar to those returned by the original AMRFinder with some additional data on function.
-See [[Running AMRFinderPlus]] for information on how to get the additional hit types.
+By default the results returned by AMRFinderPlus will be similar to those returned by the original AMRFinder and include antimicrobial resistance genes of known function.  Use the [--plus option](Running-AMRFinderPlus#option--plus) to include results that include additional classes of genes like virulence factors, biocide, heat, acid, and metal resistance genes.
 
 This release is incompatible with previous versions of the database. Run amrfinder -u to get the most
-recent release version of the database before using.
-
-See [[New in AMRFinderPlus]] for more information.
+recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.
 
 <!--
 
@@ -62,17 +58,18 @@ in select organisms and suppresses the reporting of some that are extremely
 common in those organisms.
 
 [[Running AMRFinderPlus]]<br>
+[[Interpreting results]]<br>
 [[Methods|Methods]]<br>
-[[AMRFinderPlus database]]<br>
-[[Interpreting results]]
+[[AMRFinderPlus database]]
+
 
 ## A note about ABRicate
 
-Many people are using [ABRicate](https://github.com/tseemann/abricate) with the
-default "ncbi" database, and it has come to our attention that at least some
-users are confused that they are getting the same results they would get from
-AMRFinderPlus. ABRicate uses a subset of the AMRFinderPlus database and
-different methods to do AMR gene detection, and while we love Torsten and
+Many people use [ABRicate](https://github.com/tseemann/abricate) with the
+default "ncbi" database. It has come to our attention that at least some of those
+users think they are getting the same results they would get from
+AMRFinderPlus and that NCBI recommends. ABRicate uses a subset of the AMRFinderPlus database and
+different methods to do AMR gene detection. While we love Torsten and
 ABRicate, the results are not the same as those you would get by running
 AMRFinderPlus. To identify AMR genes from assembled sequence we recommend using
 AMRFinderPlus to get the full value out of the NCBI compiled database,
@@ -86,9 +83,9 @@ searches, etc.
 The Pathogen Detection team at NCBI has a page describing the [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide.
 - [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
-Proteins used by AMRFinder in table form with query, filtering, and additional metadata are available in the [Reference Gene
-Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/). The above information is also included in 
+Proteins used by AMRFinderPlus in table form with query, filtering, and additional metadata. This information is also included in 
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
+- [Pathogen Detection Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/hmm/) - HMMs used by AMRFinderPlus in table form with query, filtering, and additional metadata
 - [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 600,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
 - [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/) - Detailed AMRFinderPlus results for individual elements, links to sequence, and additional metadata are included in the [Pathogen Detection Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/)
 
