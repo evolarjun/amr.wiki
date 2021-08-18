@@ -74,6 +74,8 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                    |- YYYY-MM-DD.#
                    ...
 
+Note the `AMRFinderPlus/data` directory contains archived database versions prior to 2019-10-30.1 that are not compatible with more recent releases of the software.
+
 Where [AMRFinderPlus/database/latest](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/) is a link to the most recent version of the AMRFinderPlus database.
 
 For easier analysis with other tools we provide the reference genes used by
