@@ -46,7 +46,7 @@ proteins in the literature.
 Important information about how likely the hit is to be functional and/or how
 novel a hit is can be found in the "method" column. A description of possible
 values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. 
-Note that for most BLAST-based "Methods" there is a suffix of either 'X' or 'P'
+Note that for BLAST-based "Methods" there is a suffix of either 'X' or 'P'
 that indicates whether it was found using translated genomic sequence or
 protein sequence. 
 
@@ -55,7 +55,9 @@ protein sequence.
 The methods that can apply to either nucleotide or protein sequence have
 a suffix appended to designate which type of search was used for that line in
 the report. The suffix indicates whether the line was identified in a protein
-(*P*) or nucleotide translated (*X*) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.
+(*P*) or nucleotide translated (*X*) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.  
+
+Note as of version 3.10.11 BLASTX / POINTX / EXACTX results may actually come from `tblastn`. Tblastn is used instead of blastx to increase speed in some cases.
 
 ### EXACTX, EXACTP, ALLELEX, and ALLELEP
 
