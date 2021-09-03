@@ -154,7 +154,9 @@ of stx and intimins. These fields are blank for many "plus" genes.
 
 For a list of all possible combinations of class and subclass see
 [[class-subclass]].  For AMR genes "Class" can be thought of as drug class, and
-'Subclass' contains a more specific drug designations where known. For some
+'Subclass' contains a more specific drug designations where known. While most subclass designations are self-explanatory, a few others have particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase activity, but it might or might not confer resistance to other beta-lactams; "QUARTERNARY AMMONIUM" are quarternary ammonium compounds. Where the phenotypic information is incomplete, contradictory, or unclear, the "Class" value is used for the "Subclass" value.
+
+For some
 antigen and virulence genes that are often referred to by type, specific type
 information is included here as follows:
 
