@@ -217,8 +217,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 2. Protein accession-version
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. FAM.id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as
+5. fam_id (see [fam.tab](#famtab)) or allele symbol for named alleles
+6. The parent_fam_id if the protein is an allele, otherwise the same fam_id as
    in field 5
 7. Resistance mechanism type
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
@@ -270,9 +270,9 @@ gene/protein family structure behind the AMRFinderPlus database.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **FAM.id**: The ID of the family described by this line. This is an internal
+1. **fam_id**: The ID of the family described by this line. This is an internal
    ID used by AMRFinderPlus
-2. **parent FAM.id**: Except for the root for all rows this field should have
+2. **parent_fam_id**: Except for the root for all rows this field should have
    another line for the parent FAM.id. The root has an empty value
 3. **Gene symbol**: The symbol to be reported for hits at this level
 4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM
