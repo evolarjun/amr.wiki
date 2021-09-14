@@ -180,6 +180,7 @@ that are affected by this option.
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
 | Klebsiella                      | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ and not _K. oxytoca_              |
 | Neisseria                       | X                 |                            | Point mutations have been vetted only for _N. gonorrhea_ and _N. meningitidis_ |
+| Pseudomonas_aeruginosa          | X                 |                            |               |
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
