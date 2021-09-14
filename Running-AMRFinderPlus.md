@@ -24,7 +24,7 @@ protein and nucleotide. The value of the 'Name=' variable in the 9th field in
 the GFF must match the identifier in the protein FASTA file (everything between
 the '>' and the first whitespace character on the defline). The first
 column of the GFF must be the nucleotide sequence identifier in the
-nucleotide_fasta if provided (everything between the '>' and the first
+nucleotide\_fasta if provided (everything between the '>' and the first
 whitespace character on the defline). To interpret the output of
 [external PGAP](https://github.com/ncbi/pgap) annotations use the `--pgap`
 option.
@@ -173,17 +173,18 @@ that are affected by this option.
 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
-| Acinetobacter_baumannii         | X                 |                            |               |
+| Acinetobacter_baumannii         | X                 |                            | Use for the _A. baumannii-calcoaceticus_ species complex              |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Enterococcus_faecalis           | X                 |                            |               |
-| Enterococcus_faecium            | X                 |                            |               |
+| Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella                      | X                 | X                          |               |
+| Klebsiella                      | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ and not _K. oxytoca_              |
+| Neisseria                       | X                 |                            | Point mutations have been vetted only for _N. gonorrhea_ and _N. meningitidis_ |
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
-| Streptococcus_pneumoniae        | X                 |                            |               |
+| Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
 | Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 |                   | X                          |               |
 

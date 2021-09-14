@@ -55,7 +55,7 @@ protein sequence.
 The methods that can apply to either nucleotide or protein sequence have
 a suffix appended to designate which type of search was used for that line in
 the report. The suffix indicates whether the line was identified in a protein
-(*P*) or nucleotide translated (*X*) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.  
+(_P_) or nucleotide translated (_X_) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.  
 
 Note as of version 3.10.11 BLASTX / POINTX / EXACTX results may actually come from `tblastn`. Tblastn is used instead of blastx to increase speed in some cases.
 
