@@ -456,9 +456,9 @@ proteins identified far more difficult to read and understand.
 
 ##### Point mutations
 
-Considered part of the 'core' database known resistance-associated point
-mutations are included for some organismic groups, but others remain
-not-covered. See [[--organism option|Running-AMRFinderPlus#--organism-option]]
+As part of the 'core' database, known resistance-associated point
+mutations are included for some organisms, but others remain
+not-covered. See [[--organism option docuemntation|Running-AMRFinderPlus#--organism-option]]
 for more which organism groups are covered. Files provided will not help much
 in finding sources of resistance in _Mycobacterium tuberculosis_, where nearly
 all the recent increase in antimicrobial resistance is attributable to
@@ -472,8 +472,7 @@ are of interest in pathogens. This set includes stress response (biocide,
 metal, and heat resistance), virulence factors, some antigens, and porins. These
 "plus" proteins have been primarily been added to the database with curated
 blast cutoffs, and are generally identified by blast searches. Some of these
-may not be acquired genes or mutations, but may be intrinsic in some organisms. 
-
+may not be acquired genes or mutations, but may be intrinsic in some organisms.
 
 ### Protein sequence curation
 
@@ -502,16 +501,15 @@ improving bacterial genome annotation. A paper by [Haft et al.
 information about NCBIfams, which is part of NCBI's Reference Sequence
 ([RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)) project.
 
-The AMRFinderPlus library
-consists of a subset of models designed for detecting and classifying candidate
-AMR proteins.  Each model was built from a manually reviewed and trimmed
-multiple sequence alignment, called the seed alignment. Regions of sequence
-that appeared extraneous, as from incorrect prediction of an upstream start
-site, were removed by trimming. Sequences that appeared non-representative,
-such as those with frameshift mutations or truncations, were removed.
-Models were built using the HMMER3 package (http://hmmer.org; [Eddy,
-2011](https://www.ncbi.nlm.nih.gov/pubmed/22039361)). For some
-HMMs, the seed alignment may consist of a single sequence.
+The AMRFinderPlus HMM library consists of a subset of models designed for detecting
+and classifying candidate AMR proteins. Each model was built from a manually
+reviewed and trimmed multiple sequence alignment, called the seed alignment.
+Regions of sequence that appeared extraneous, as from incorrect prediction of
+an upstream start site, were removed by trimming. Sequences that appeared
+non-representative, such as those with frameshift mutations or truncations,
+were removed.  Models were built using the HMMER3 package (http://hmmer.org;
+[Eddy, 2011](https://www.ncbi.nlm.nih.gov/pubmed/22039361)). For some HMMs, the
+seed alignment may consist of a single sequence.
 
 Three types of cutoffs are provided, for compatibility: trusted_cutoff (TC),
 gathering threshold (GA), and noise_cutoff (NC).  In this library, TC and
