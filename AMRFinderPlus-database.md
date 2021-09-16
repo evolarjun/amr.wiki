@@ -124,34 +124,34 @@ column is metadata about that protein or point-mutation.
 
 Tab-delimited fields are as follows:
 
-1. **allele**: If the protein has named alleles (e.g., blaTEM-1) then this
+1. __allele__: If the protein has named alleles (e.g., blaTEM-1) then this
    field will have the allele symbol for this sequence. If this row is a point
    mutation then this will contain a point-mutation symbol (e.g., 23S_C2627A)
    representing a specific point mutation. The associated accessions in the
    other columns will be for the reference gene that does not contain this
    mutation.
-2. **gene_family**: The gene symbol for this gene family. This is a short
+2. __gene_family__: The gene symbol for this gene family. This is a short
    abbreviation that is used to refer to this gene. Multiple sequences may
    share the same symbol, and this symbol will represent multiple very similar
    gene sequences.
-3. **whitelisted_taxa**: This field is only used for point mutations, and
+3. __whitelisted_taxa__: This field is only used for point mutations, and
    describes the taxon for which this point mutation is relevant. This
    corresponds to the `--organism` option to AMRFinderPlus.
-4. **product_name**: This is the name of the protein produced by the gene.
-5. **scope**: The data subset to which this row belongs. It will either be
+4. __product_name__: This is the name of the protein produced by the gene.
+5. __scope__: The data subset to which this row belongs. It will either be
    'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
    (genes related to biocide and stress resistance, general efflux, virulence,
    or antigenicity).
-6. **type**: Classification of the type of protein/point mutation. This will be
+6. __type__: Classification of the type of protein/point mutation. This will be
    AMR, STRESS, or VIRULENCE.
-7. **subtype**: A finer classification for the protein/point mutation if
+7. __subtype__: A finer classification for the protein/point mutation if
    relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or
    VIRULENCE.
-8. **class**: "Class" provides a broad definition of the phenotype affected by
+8. __class__: "Class" provides a broad definition of the phenotype affected by
    the gene or allele, and includes phenotypes such as antimicrobial and stress
    resistance, virulence, and antigenicity. See [[class subclass]] for an
    enumeration of all classes and subclasses.
-9. **subclass**: Where it is known, "Subclass" provides a more specific
+9. __subclass__: Where it is known, "Subclass" provides a more specific
    definition of the particular antibiotics or classes that are affected by the
    gene or point mutation (e.g., that are resisted by the gene/allele). While
    most subclass designations are self-explanatory, a few others have
@@ -164,49 +164,49 @@ Tab-delimited fields are as follows:
    respectively. Where the phenotypic information is incomplete, contradictory,
    or unclear, the "Class" value is used for the "Subclass" value. See [[class
    subclass]] for an enumeration of all classes and subclasses.
-10. **refseq_protein_accession**: Accession of the RefSeq protein sequence
+10. __refseq_protein_accession__: Accession of the RefSeq protein sequence
     record that defines this entry. In the case of point mutations this will be
     the accession of the reference sequence which is used to identify the
     mutation, but is usually a sensitive wild-type allele. In the case of rows
     identifying proteins, this accession points to the curated canonical
     sequence for the entry in our database. 
-11. **refseq_nucleotide_accession**: Accession of the RefSeq nucleotide
+11. __refseq_nucleotide_accession__: Accession of the RefSeq nucleotide
     sequence that contains the gene coding for the RefSeq protein accession
     (column 10).  Where possible this record contains a small amount of
     flanking sequence in addition to the coding sequence. Note that this
     accession may not point to the most common coding sequence for this
     protein.
-12. **curated_refseq_start**: During curation all sequences and annotations are
+12. __curated_refseq_start__: During curation all sequences and annotations are
     checked by NCBI curators. On occasion the start site indicated on the
     GenBank record is missing or deemed incorrect and is set by NCBI curators.
     In that case this field will be "Yes" and the RefSeq accessions will point
     to an annotation that is different from that on the GenBank record. In
     other words the GenBank accession points to a translated protein sequence
     that is not identical to that included in the database.
-13. **genbank_protein_accession**: The GenBank accession of the protein used to
+13. __genbank_protein_accession__: The GenBank accession of the protein used to
     create the RefSeq record. Note that where curated_refseq_start == "Yes"
     this will not be identical to the curated RefSeq protein sequence. 
-14. **genbank_nucleotide_accession**: The GenBank accession of the nucleotide
+14. __genbank_nucleotide_accession__: The GenBank accession of the nucleotide
     sequence that codes for this protein. This may extend far beyond the coding
     sequence and include other genes.
-15. **genbank_strand_orientation**: The orientation of the annotation used to
+15. __genbank_strand_orientation__: The orientation of the annotation used to
     create the RefSeq sequence (+/-). If this is "-" then the
     refseq_nucleotide_accession will point to a sequence that is the reverse
     complement of the genbank_nucleotide_accession.
-16. **genbank_cds_start**: The coordinate of the start of the coding sequence
+16. __genbank_cds_start__: The coordinate of the start of the coding sequence
     on the GenBank nucleotide record used to create the RefSeq record.
-17. **genbank_cds_stop**: The coordinate of the end of the coding sequence on
+17. __genbank_cds_stop__: The coordinate of the end of the coding sequence on
     the GenBank nucleotide record used to create the RefSeq record.
-18. **pubmed_reference**: PubMed reference associated with this entry.
-19. **blacklisted_taxa**: This protein is common in these taxonomic groups, and
+18. __pubmed_reference__: PubMed reference associated with this entry.
+19. __blacklisted_taxa__: This protein is common in these taxonomic groups, and
     does not contribute to acquired phenotype. When AMRFinderPlus is run with
     an `--organism` option the presence of this protein will not be reported if
     the option value matches one of these groups.
-20. **synonyms**: Other symbols used to refer to this element/gene.
-21. **hierarchy_node**: For protein sequences, this is the node in the AMR
+20. __synonyms__: Other symbols used to refer to this element/gene.
+21. __hierarchy_node__: For protein sequences, this is the node in the AMR
     hierarchy to which this protein belongs. The hierarchy itself is contained
     in [fam.tab](#famtab).
-21. **db_version**: The database version of this entry. 
+21. __db_version__: The database version of this entry. 
 
 
 ## `AMRProt`
@@ -270,32 +270,32 @@ gene/protein family structure behind the AMRFinderPlus database.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **fam_id**: The ID of the family described by this line. This is an internal
+1. __fam_id__: The ID of the family described by this line. This is an internal
    ID used by AMRFinderPlus
-2. **parent_fam_id**: Except for the root for all rows this field should have
+2. __parent_fam_id__: Except for the root for all rows this field should have
    another line for the parent FAM.id. The root has an empty value
-3. **Gene symbol**: The symbol to be reported for hits at this level
-4. **HMM identifier**: The internal identifier (NAME) used to identify the HMM
+3. __Gene symbol__: The symbol to be reported for hits at this level
+4. __HMM identifier__: The internal identifier (NAME) used to identify the HMM
    (if any) that is used at this level in the hierarchy
-5. **HMM trusted cutoff 1**: Trusted cutoff for full_score (minmum match for
+5. __HMM trusted cutoff 1__: Trusted cutoff for full_score (minmum match for
    whole HMM, both cutoffs must be met for a hit)
-6. **HMM trusted cutoff 2**: Trusted cutoff for domain_score (minimum match for
+6. __HMM trusted cutoff 2__: Trusted cutoff for domain_score (minimum match for
    a region, both cutoffs must be met for a hit)
-7. **Blast rule cutoff: Complete target identity**: This is overridden by the
+7. __Blast rule cutoff: Complete target identity__: This is overridden by the
    `--ident_min` option. "0.00" means default behavior (90%, though there will
    usually be a curated HMM in those cases). Note that this cutoff is used when
    >= 90% of the reference protein is covered by the hit
-8. **Blast rule cutoff: Complete target coverage**
-9. **Blast rule cutoff: Complete reference coverage**
-10. **Blast rule cutoff: Partial identity** This is overridden by the
+8. __Blast rule cutoff: Complete target coverage__
+9. __Blast rule cutoff: Complete reference coverage__
+10. __Blast rule cutoff: Partial identity__ This is overridden by the
     `--ident_min` option. "0.00" means default behavior (90%). Note that this
     rule is used when <90% of the reference protein is covered by the hit
-11. **Blast rule cutoff: Partial target coverage**
-12. **Blast rule cutoff:  Partial reference coverage**
-13. **Reportable 0/1/2**: Whether a hit at this level will be reported as an
+11. __Blast rule cutoff: Partial target coverage__
+12. __Blast rule cutoff:  Partial reference coverage__
+13. __Reportable 0/1/2__: Whether a hit at this level will be reported as an
     AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder
     'core' gene/family
-14. **Family name**: The gene name to be reported for hits at this level
+14. __Family name__: The gene name to be reported for hits at this level
 
 Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7
 (Complete target identity) and 10 (Partial identity).
@@ -306,19 +306,19 @@ This contains point mutation information. The sequence of the reference allele i
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **taxgroup**: The "--organism" option that is associated with this mutation
-2. **accession_version**: The accession of the reference protein
-4. **mutation_position**: The offset position in the reference protein sequence
+1. __taxgroup__: The "--organism" option that is associated with this mutation
+2. __accession_version__: The accession of the reference protein
+4. __mutation_position__: The offset position in the reference protein sequence
    for this mutation. This may differ from the position listed in the mutation
    symbol where the reference sequence doesn't match the traditional numbering
    system.
-3. **mutation_symbol**: The "gene symbol" that will be printed when this
+3. __mutation_symbol__: The "gene symbol" that will be printed when this
    mutation is found
-4. **class**: The functional "class" for this mutation (see [[Class and
+4. __class__: The functional "class" for this mutation (see [[Class and
    subclass|Interpreting-results#class-and-subclass]]) for an explanation
-5. **subclass**: The functional "subclass" for this mutation (see [[Class and
+5. __subclass__: The functional "subclass" for this mutation (see [[Class and
    subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. **mutated_protein_name**: The contents of the "Sequence name" column when
+6. __mutated_protein_name__: The contents of the "Sequence name" column when
    this mutation is found
 
 ## `AMR_DNA-<organism>.tab`
@@ -327,23 +327,25 @@ This file contains DNA point-mutation information similar to `AMRProt-mutation.t
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
-1. **accession_version@gene_name:start-stop**: This is a compound '`:`'
+1. __accession_version@gene_name:start-stop__: This is a compound '`:`'
    separated field that indicates the reference sequence location within the
-   reference accession 1.* **accession_version**: Accession number of the
-   reference sequence 1.* **gene_name**: The gene name of the reference
-   sequence ('\_' is replaced by ' ') 1.* **start-stop**: The start and stop
-   coordinates of the reference sequence on the accession provided
-2. **mutation_position**: The position of the mutation in the reference
-   sequence. This may differ from the position listed in the mutation symbol
-   where the reference sequence doesn't match the traditional numbering system.
-3. **mutation_symbol**: The "gene symbol" that will be printed when this
-   mutation is found
-4. **class**: The functional "class" for this mutation (see [[Class and
-   subclass|Interpreting-results#class-and-subclass]] for an explanation)
-5. **subclass**: The functional "subclass" for this mutation (see [[Class and
-   subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. **mutated_gene_name**: The contents of the "Sequence name" column when this
-   mutation is found
+   reference accession 
+   - __accession_version__: Accession number of the reference sequence 
+   - __gene_name__: The gene name of the reference sequence ('\_' is replaced
+     by ' ') 
+   - __start-stop__: The start and stop coordinates of the reference sequence
+     on the accession provided
+2. __mutation_position__: The position of the mutation in the reference
+sequence. This may differ from the position listed in the mutation symbol where
+the reference sequence doesn't match the traditional numbering system.
+3. __mutation_symbol__: The "gene symbol" that will be printed when this
+mutation is found
+4. __class__: The functional "class" for this mutation (see [[Class and
+subclass|Interpreting-results#class-and-subclass]] for an explanation)
+5. __subclass__: The functional "subclass" for this mutation (see [[Class and
+subclass|Interpreting-results#class-and-subclass]]) for an explanation
+6. __mutated_gene_name__: The contents of the "Sequence name" column when this
+mutation is found
 
 ## `AMRProt-susceptible.tab`
 
@@ -352,16 +354,16 @@ sequence aligns, but is more divergent than a cutoff. These proteins are only
 reported for a single `--organism`. Used for Streptococcus pneumoniae pbp
 variants
 
-1. **taxgroup**: `--organism` to report these genes
-2. **gene_symbol**: Gene symbol to report
-3. **accession_version**: Accession of the reference protein
-4. **resistance_cutoff**: Only report genes more divergent then this cutoff
-5. **class**: The functional "class" for this gene when reported (see [[Class
+1. __taxgroup__: `--organism` to report these genes
+2. __gene_symbol__: Gene symbol to report
+3. __accession_version__: Accession of the reference protein
+4. __resistance_cutoff__: Only report genes more divergent then this cutoff
+5. __class__: The functional "class" for this gene when reported (see [[Class
    and subclass|Interpreting-results#class-and-subclass]] for an explanation)
-6. **subclass**: The functional "subclass" for this gene when reported (see
+6. __subclass__: The functional "subclass" for this gene when reported (see
    [[Class and subclass|Interpreting-results#class-and-subclass]] for an
    explanation)
-7. **resistance_protein_name**: Element name for this protein when reported
+7. __resistance_protein_name__: Element name for this protein when reported
 
 ## `AMRProt-suppress`
 
@@ -370,9 +372,9 @@ This file lists organisms and genes to not report because for a given
 organism (e.g., they are nearly universal or don't confer a phenotype in that
 organism)
 
-1. **taxgroup**: `--organism` to report these genes
-2. **protein_accession**: Accession of the reference protein
-3. **protein_gi**: gi of the reference protein
+1. __taxgroup__: `--organism` to report these genes
+2. __protein_accession__: Accession of the reference protein
+3. __protein_gi__: gi of the reference protein
 
 ## `taxgroup.tab`
 
@@ -383,9 +385,9 @@ primarily intended for internal use.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. **taxgroup**: The "--organism" option value
-2. **gpipe_taxgroup**: The NCBI Pathogen Detection taxonomic group
-3. **number_of_nucl_ref_genes**: A count of the number of nucleotide references included for that taxgroup
+1. __taxgroup__: The "--organism" option value
+2. __gpipe_taxgroup__: The NCBI Pathogen Detection taxonomic group
+3. __number_of_nucl_ref_genes__: A count of the number of nucleotide references included for that taxgroup
 
 # Database curation methods
 
@@ -412,13 +414,16 @@ Inputs from all of the above resources were then manually curated, and
 assembled into a hierarchical database with manually created and curated HMMs,
 blast rules, gene names, and gene symbols.
 
-In addition, NCBI continually mines the literature for new reports of AMR
-proteins.  The ResFams collection of AMR HMMs provided important help
-early in our efforts to develop the AMR protein hierarchy and the AMRFinderPlus
-tool, but all models were rebuilt with new seed alignment sequences, new
-alignments, new cutoff scores, and new biocuration. Development continued until
-all reportable AMR proteins were covered by at least one AMR HMM, and
-classification by HMM was sufficiently specific.
+NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
+resolve issues and communicate updates and new genes.
+
+NCBI continually mines the literature for new reports of AMR proteins.  The
+ResFams collection of AMR HMMs provided important help early in our efforts to
+develop the AMR protein hierarchy and the AMRFinderPlus tool, but all models
+were rebuilt with new seed alignment sequences, new alignments, new cutoff
+scores, and new biocuration. Development continued until all reportable AMR
+proteins were covered by at least one AMR HMM, and classification by HMM was
+sufficiently specific.
 
 NCBI is also responsible for the assignment of new beta lactamase alleles for
 certain families. Once new alleles are released, then they are immediately
@@ -445,19 +450,20 @@ restricted to agricultural or veterinary applications, e.q. olaquindox. Source
 databases we drew from (e.g. CARD) contained a large number of intrinsic
 proteins that contribute weakly to resistance (loss-of-function mutants show
 increased susceptibility), and that may contribute more strongly after
-mutational events increase their expression. We avoided including most such proteins
-in the release, since flagging such proteins makes the reports on AMR
+mutational events increase their expression. We avoided including most such
+proteins in the release, since flagging such proteins makes the reports on AMR
 proteins identified far more difficult to read and understand.
 
-At present, AMRFinderPlus primarily provides analysis of adaptive resistance,
-in which mutational processes rather than gene acquisition or intrinsic
-function are responsible for the resistance that may be observed. We have
-expanded to assess point-mutation based resistant variants for only a few
-groups. Thus, the files provided will not help much in finding sources of
-resistance in _Mycobacterium tuberculosis_, where nearly all the recent
-increase in antimicrobial resistance is attributable to mutational changes that
-are not included in the database. We expect to increase coverage of
-point-mutations in the future.
+##### Point mutations
+
+Considered part of the 'core' database known resistance-associated point
+mutations are included for some organismic groups, but others remain
+not-covered. See [[--organism option|Running-AMRFinderPlus#--organism-option]]
+for more which organism groups are covered. Files provided will not help much
+in finding sources of resistance in _Mycobacterium tuberculosis_, where nearly
+all the recent increase in antimicrobial resistance is attributable to
+mutational changes that are not included in the database. We are actively
+curating and increasing coverage of point-mutations.    
 
 #### "Plus" proteins
 
