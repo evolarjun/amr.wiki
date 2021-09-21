@@ -70,6 +70,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                         |- changes.txt
                         |- taxgroup.tab
                         |- ReferenceGeneCatalog.txt
+                        |- ReferenceGeneHierarchy.txt
                         |- amr_targets.fa
                    |- YYYY-MM-DD.#
                    ...
@@ -89,21 +90,43 @@ The HMMs along with seed alignments are published on [our ftp site](https://ftp.
 
 Within each database directory there are the following files
 
-* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you want data from the AMRFinderPlus database. This is the data we use for the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), and should be the most convenient source of the database.
-* `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the hierarchical structure behind the AMRFinderPlus database.
-* `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted defline containing metadata used by AMRFinderPlus for each sequence.
+* `ReferenceGeneCatalog.txt` - This is the table we recommend you use if you
+  want data from the AMRFinderPlus database. This is the data we use for the
+  [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/),
+  and should be the most convenient source of the database.
+* `ReferenceGeneHierarchy.txt` - This is the data behind the [Reference Gene
+  Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), the arrangement of genes,
+families, and upstream nodes that our curators use to organize and relate the
+genes and HMMs in the Pathogen Detection Reference Gene Catalog and Pathogen
+Detection Reference HMM Catalog. This hierarchy drives the gene idenfication
+and naming algorithm of AMRFinderPlus.
+* `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the
+  hierarchical structure behind the AMRFinderPlus database.
+* `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted
+  defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
-* `AMR_CDS` - Coding sequences for each protein in `AMRProt`. This file is not directly used by AMRFinderPlus, but is included because it is helpful in other analyses.
-* `AMR_DNA-*` - Curated resistance causing nucleotide sequences for point mutation assessment
+* `AMR_CDS` - Coding sequences for each protein in `AMRProt`. This file is not
+  directly used by AMRFinderPlus, but is included because it is helpful in
+  other analyses.
+* `AMR_DNA-*` - Curated resistance causing nucleotide sequences for point
+  mutation assessment
 * `AMR_DNA-*.tab` - Tab-delimited file of nucleotide point-mutation information
-* `changes.txt` - A human-readable log listing the updates/changes with each release of the database
-* `min_software_version.txt` - To enable software to detect compatible database this is the database format version
-* `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism mapping (used with `--gpipe_org` option)
+* `changes.txt` - A human-readable log listing the updates/changes with each
+  release of the database
+* `min_software_version.txt` - To enable software to detect compatible database
+  this is the database format version
+* `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism
+  mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
-* `amr_targets.fa` - The set of targets with reduced sequence redundancy used for the Pathogen Detection guided assembler prcess (SAUTE). These are derived from 'core' genes plus stx only. 
-* `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation information
-* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and protein id to suppress
-* `AMRProt-susceptible.tab` - Tab-delimited file of proteins that are only reported when forms are more divergent
+* `amr_targets.fa` - The set of targets with reduced sequence redundancy used
+  for the Pathogen Detection guided assembler prcess (SAUTE). These are derived
+  from 'core' genes plus stx only. 
+* `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation
+  information
+* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and
+  protein id to suppress
+* `AMRProt-susceptible.tab` - Tab-delimited file of proteins that are only
+  reported when forms are more divergent
 
 # File formats
 
@@ -204,10 +227,65 @@ Tab-delimited fields are as follows:
     the option value matches one of these groups.
 20. __synonyms__: Other symbols used to refer to this element/gene.
 21. __hierarchy_node__: For protein sequences, this is the node in the AMR
-    hierarchy to which this protein belongs. The hierarchy itself is contained
-    in [fam.tab](#famtab).
+    hierarchy to which this protein belongs. The hierarchy itself is described
+    in the ReferenceGeneHierarchy.txt file (and fam.tab).
 21. __db_version__: The database version of this entry. 
 
+## `ReferenceGeneHierarchy.txt`
+
+This is the data behind the [Reference Gene
+Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/). 
+The
+Reference Gene Hierarchy is the arrangement of genes,
+families, and upstream nodes that our curators use to organize and relate the
+genes and HMMs in the Pathogen Detection Reference Gene Catalog, Pathogen
+Detection Reference HMM Catalog. This hierarchy drives the gene idenfication
+and naming algorithm of AMRFinderPlus.
+
+Tab-delimited fields are as follows:
+
+1. __node_id__: Unique identifier for this node. This is not a gene symbol,
+   but a helpful shorthand to keep track of the contents of the node. These are
+   created for the utility and convenience of curators and we make no
+   guarantees that these will persist in content or meaning.
+2. __parent_node_id__: Identifier for the parent node.
+3. __symbol__: The gene symbol that will be reported by AMRFinderPlus for a
+   sequence matching at this node and not one more specific.
+4. __num_prots__: The number of proteins assigned to this node or below.
+5. __hmm_acc__: Accession for the HMM assigned to this node (if any)
+6. __prot_acc__: For allelic nodes the accession of the protein at that
+   allele. Multiple proteins can exist at nodes that are non-alleleic, and
+   those can be seen by going to that node in the ReferenceGeneCatalog.txt
+7. __scope__: The data subset to which this row belongs. It will either be
+   'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
+   (genes related to biocide and stress resistance, general efflux, virulence,
+   or antigenicity).
+8. __type__: Classification of the type of protein/point mutation. This will be
+   AMR, STRESS, or VIRULENCE.
+9. __subtype__: A finer classification for the protein/point mutation if
+   relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or
+   VIRULENCE.
+10. __class__: "Class" provides a broad definition of the phenotype affected by
+   the gene or allele, and includes phenotypes such as antimicrobial and stress
+   resistance, virulence, and antigenicity. See [[class subclass]] for an
+   enumeration of all classes and subclasses.
+11. __subclass__: Where it is known, "Subclass" provides a more specific
+    definition of the particular antibiotics or classes that are affected by
+    the gene or point mutation (e.g., that are resisted by the gene/allele).
+    While most subclass designations are self-explanatory, a few others have
+    particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the
+    Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase
+    activity, but it might or might not confer resistance to other
+    beta-lactams; "QUARTERNARY AMMONIUM" are quaternary ammonium compounds. In
+    addition, stx subtypes (e.g., STX2E) and intimin subtypes (e.g., ALPHA) are
+    defined for Shiga toxin proteins (class of STX1 or STX2) and intimins
+    (class of INTIMIN) respectively. Where the phenotypic information is
+    incomplete, contradictory, or unclear, the "Class" value is used for the
+    "Subclass" value. See [[class subclass]] for an enumeration of all classes
+    and subclasses.
+12. __name__: Name for proteins at this node. For reportable nodes this will be reported by AMRFinderPlus if no more specific node is hit above cutoffs.
+13. __synonyms__: Other symbols used for this node is identified in the literature.
+14. __db_version__: The database version of this entry. 
 
 ## `AMRProt`
 FASTA formatted file containing curated Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata used by AMRFinderPlus to name elements. Fusion proteins have two FASTA entries, one describing the activity of each component.
