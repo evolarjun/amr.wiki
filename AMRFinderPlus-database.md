@@ -150,16 +150,18 @@ Tab-delimited fields are as follows:
 1. __allele__: If the protein has named alleles (e.g., blaTEM-1) then this
    field will have the allele symbol for this sequence. If this row is a point
    mutation then this will contain a point-mutation symbol (e.g., 23S_C2627A)
-   representing a specific point mutation. The associated accessions in the
-   other columns will be for the reference gene that does not contain this
-   mutation.
+   representing a specific point mutation. For point mutations the associated
+   accessions in the other columns will be for the reference gene that does not
+   contain this mutation.
 2. __gene_family__: The gene symbol for this gene family. This is a short
    abbreviation that is used to refer to this gene. Multiple sequences may
    share the same symbol, and this symbol will represent multiple very similar
    gene sequences.
 3. __whitelisted_taxa__: This field is only used for point mutations, and
    describes the taxon for which this point mutation is relevant. This
-   corresponds to the `--organism` option to AMRFinderPlus.
+   corresponds to the `--organism` option to AMRFinderPlus. See also
+   __blacklisted_taxa__ which is used to exclude universal or nearly universal
+   genes.
 4. __product_name__: This is the name of the protein produced by the gene.
 5. __scope__: The data subset to which this row belongs. It will either be
    'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
@@ -224,7 +226,8 @@ Tab-delimited fields are as follows:
 19. __blacklisted_taxa__: This protein is common in these taxonomic groups, and
     does not contribute to acquired phenotype. When AMRFinderPlus is run with
     an `--organism` option the presence of this protein will not be reported if
-    the option value matches one of these groups.
+    the option value matches one of these groups. See also __whitelisted_taxa__
+    which is used to identify an organism for point-mutation detection.
 20. __synonyms__: Other symbols used to refer to this element/gene.
 21. __hierarchy_node__: For protein sequences, this is the node in the AMR
     hierarchy to which this protein belongs. The hierarchy itself is described
