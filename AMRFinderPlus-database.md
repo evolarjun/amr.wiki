@@ -53,7 +53,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
               |- YYYY-MM-DD.#
                 ...
          |- database
-             |- <database format version> e.g., 3.2
+             |- <database format version> e.g., 3.10
                    |- YYYY-MM-DD.#
                         |- fam.tab
                         |- AMRProt
@@ -95,11 +95,11 @@ Within each database directory there are the following files
   [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/),
   and should be the most convenient source of the database.
 * `ReferenceGeneHierarchy.txt` - This is the data behind the [Reference Gene
-  Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), the arrangement of genes,
-families, and upstream nodes that our curators use to organize and relate the
-genes and HMMs in the Pathogen Detection Reference Gene Catalog and Pathogen
-Detection Reference HMM Catalog. This hierarchy drives the gene idenfication
-and naming algorithm of AMRFinderPlus.
+  Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), the
+  arrangement of genes, families, and upstream nodes that our curators use to
+  organize and relate the genes and HMMs in the Pathogen Detection Reference
+  Gene Catalog and Pathogen Detection Reference HMM Catalog. This hierarchy
+  drives the gene idenfication and naming algorithm of AMRFinderPlus.
 * `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the
   hierarchical structure behind the AMRFinderPlus database.
 * `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted
@@ -231,7 +231,10 @@ Tab-delimited fields are as follows:
 20. __synonyms__: Other symbols used to refer to this element/gene.
 21. __hierarchy_node__: For protein sequences, this is the node in the AMR
     hierarchy to which this protein belongs. The hierarchy itself is described
-    in the ReferenceGeneHierarchy.txt file (and fam.tab).
+    in the ReferenceGeneHierarchy.txt file (and fam.tab). This is not a gene symbol,
+   but a helpful shorthand to keep track of the contents of the node. These are
+   created for the utility and convenience of curators and we make no
+   guarantees that these will persist in content or meaning.
 21. __db_version__: The database version of this entry. 
 
 ## `ReferenceGeneHierarchy.txt`
@@ -298,8 +301,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 2. Protein accession-version
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. fam_id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent_fam_id if the protein is an allele, otherwise the same fam_id as
+5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
+6. The parent\_node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
 7. Resistance mechanism type
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
@@ -351,10 +354,12 @@ gene/protein family structure behind the AMRFinderPlus database.
 
 Fields are separated by tab characters and columns are as follows:
 
-1. __fam_id__: The ID of the family described by this line. This is an internal
-   ID used by AMRFinderPlus
-2. __parent_fam_id__: Except for the root for all rows this field should have
-   another line for the parent FAM.id. The root has an empty value
+1. __node_id__: The ID of the family described by this line. This is an
+   internal ID used by AMRFinderPlus, and exposed in ReferenceGeneHierarchy.txt
+   and the Reference Gene Catalog. Note that it is not a gene symbol or
+   accession and is subject to change.
+2. __parent_node_id__: Except for the root for all rows this field should have
+   another line for the parent FAM.id. The root has an empty value.
 3. __Gene symbol__: The symbol to be reported for hits at this level
 4. __HMM identifier__: The internal identifier (NAME) used to identify the HMM
    (if any) that is used at this level in the hierarchy
@@ -369,13 +374,13 @@ Fields are separated by tab characters and columns are as follows:
 8. __Blast rule cutoff: Complete target coverage__
 9. __Blast rule cutoff: Complete reference coverage__
 10. __Blast rule cutoff: Partial identity__ This is overridden by the
-    `--ident_min` option. "0.00" means default behavior (90%). Note that this
-    rule is used when <90% of the reference protein is covered by the hit
+`--ident_min` option. "0.00" means default behavior (90%). Note that this rule
+is used when <90% of the reference protein is covered by the hit
 11. __Blast rule cutoff: Partial target coverage__
 12. __Blast rule cutoff:  Partial reference coverage__
 13. __Reportable 0/1/2__: Whether a hit at this level will be reported as an
-    AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder
-    'core' gene/family
+AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder
+'core' gene/family
 14. __Family name__: The gene name to be reported for hits at this level
 
 Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7
