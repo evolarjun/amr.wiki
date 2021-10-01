@@ -3,6 +3,10 @@
 __WARNING:__ This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 ## New features
 
+### 3.10.16
+
+- Blast rules for non-reportable proteins can now override reportable HMM hits to suppress results. 
+
 ### 3.10.14
 
 - Several improvements that increase speed and improve parallelization. Speedups range from a few percent to more than 70% depending on number of threads and the characteristics of the input sequence.
