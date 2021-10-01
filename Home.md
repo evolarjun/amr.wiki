@@ -10,7 +10,7 @@ factors, biocide, heat, acid, and metal resistance genes.
 
 By default the results returned by AMRFinderPlus will be similar to those returned by the original AMRFinder and include antimicrobial resistance genes of known function.  Use the [--plus option](Running-AMRFinderPlus#option--plus) to include results that include additional classes of genes like virulence factors, biocide, heat, acid, and metal resistance genes.
 
-This release is incompatible with previous versions of the database. Run amrfinder -u to get the most
+Run amrfinder -u to get the most
 recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.
 
 <!--
