@@ -319,8 +319,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 3. DNA accession
 4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. FAM.id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent FAM.id if the protein is an allele, otherwise the same FAM.id as
+5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
+6. The parent node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
 7. Resistance mechanism type
 8. Protein name
@@ -337,8 +337,8 @@ Some notes on how we use the descriptive fields in the AMR.LIB file:
 	or BLAST hit applies.  See the section on fam.tab for details about
 	the hierarchical structure behind some of our HMMs.
 
-* `NAME`	Contains an internal node identifier that matches a FAM.id in the
-	fam.tab file below.
+* `NAME`	Contains an internal node identifier that matches a node\_id in the
+	[fam.tab](#famtab) file.
 
 * `TC` The cutoff used by AMRFinderPlus to determine what constitutes a "match" for this HMM.
 
@@ -359,7 +359,8 @@ Fields are separated by tab characters and columns are as follows:
    and the Reference Gene Catalog. Note that it is not a gene symbol or
    accession and is subject to change.
 2. __parent_node_id__: Except for the root for all rows this field should have
-   another line for the parent FAM.id. The root has an empty value.
+   another line for for the parent where the node\_id matches this field. The
+   root has an empty value.
 3. __Gene symbol__: The symbol to be reported for hits at this level
 4. __HMM identifier__: The internal identifier (NAME) used to identify the HMM
    (if any) that is used at this level in the hierarchy
