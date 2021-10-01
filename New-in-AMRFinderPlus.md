@@ -1,6 +1,9 @@
 # AMRFinderPlus 3.10
 
 __WARNING:__ This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
+
+Note that as of database release 2021-09-30.1 we renamed the _fam_id_ and _parent_fam_id_ to _node_id_ and _parent_node_id_ to maintain consistency with the new _node_id_, _parent_node_id_, and _hierarchy_node_ columns of [[ReferenceGeneHierarchy.txt|AMRFinderPlus database#referencegenehierarchytxt]] and [[ReferenceGeneCatalog.txt|AMRFinderPlus database#referencegenecatalogtxt]]. 
+
 ## New features
 
 ### 3.10.16
