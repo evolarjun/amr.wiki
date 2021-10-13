@@ -33,13 +33,16 @@ function for the gene.
 
 AMRFinderPlus splits the database into two subsets. By default it only returns genes in the 'core' subset.
 
-- "Core": this subset includes highly curated, AMR-specific genes and proteins
-from the Bacterial Antimicrobial Resistance Reference Gene Database
-(BioProject PRJNA313047), plus point mutations. The sources of input for
-this curated database include: 1) allele assignments, 2) exchanges with other
-external curated resources, 3) reports of novel antimicrobial resistance
-proteins in the literature.
-- "Plus": this subset includes genes related to biocide and stress resistance, general efflux, virulence, or antigenicity. These genes are only shown if the `--plus` option is used.
+-    "Core": this subset includes highly curated, AMR-specific genes and
+     proteins from the Bacterial Antimicrobial Resistance Reference Gene
+     Database (BioProject PRJNA313047), plus point mutations. The sources of
+     input for this curated database include: 1) allele assignments, 2)
+     exchanges with other external curated resources, 3) reports of novel
+     antimicrobial resistance proteins in the literature.
+-    "Plus": this subset includes genes related to biocide and stress
+     resistance, general efflux, virulence, or antigenicity, or AMR genes whose
+     presence/absence are unlikely to affect phenotype and/or is highly
+     uncertain. These genes are only shown if the --plus option is used.
 
 ## The "Method" column
 
