@@ -12,7 +12,7 @@ The 'plus' subset include a less-selective set of genes of interest including
 genes involved in virulence, biocide, heat, metal, and acid
 resistance. 
 
-The most recent database release can be found in <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest>. Note that this database is compiled as part of the National Database of
+The most recent database release can be found in <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest> and a log of changes with each release is available in the [changes.txt](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changes.txt) file. Note that this database is compiled as part of the National Database of
 Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the
 data is available at
 https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of
