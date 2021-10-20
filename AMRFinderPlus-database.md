@@ -482,7 +482,7 @@ Fields are separated by tab characters and columns are as follows:
 
 ### Sources of AMR proteins and HMMs
 
-To build the AMR HMM collection, NCBI first assembled a comprehensive
+To build the AMRFinderPlus HMM and Protein collection, NCBI first assembled a comprehensive
 collection of acquired (and intrinsic) anti-microbial resistance proteins.
 Sources, published or collaborative, including
 
@@ -500,6 +500,13 @@ Sources, published or collaborative, including
 Inputs from all of the above resources were then manually curated, and
 assembled into a hierarchical database with manually created and curated HMMs,
 blast rules, gene names, and gene symbols.
+
+Current curation of new genes, alleles, and point mutations is primarily from:
+
+*   Literature review by curators
+*   Submissions to NCBI for allele designations
+*   Collaboration with Gen-FS working groups
+*   Comprehensive Antibiotic Resistance Database (CARD) collaboration
 
 NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
 resolve issues and communicate updates and new genes.
