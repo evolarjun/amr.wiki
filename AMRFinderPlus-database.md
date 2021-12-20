@@ -371,7 +371,7 @@ Fields are separated by tab characters and columns are as follows:
 7. __Blast rule cutoff: Complete target identity__: This is overridden by the
    `--ident_min` option. "0.00" means default behavior (90%, though there will
    usually be a curated HMM in those cases). Note that this cutoff is used when
-   >= 90% of the reference protein is covered by the hit
+   \>= 90% of the reference protein is covered by the hit
 8. __Blast rule cutoff: Complete target coverage__
 9. __Blast rule cutoff: Complete reference coverage__
 10. __Blast rule cutoff: Partial identity__ This is overridden by the
