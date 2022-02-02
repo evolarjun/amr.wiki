@@ -41,7 +41,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
  Files on the FTP site are in the structure:
 
     |- /AMRFinderPlus
-         |- data
+         |- data  # depricated
               |- latest
               |- YYYY-MM-DD.#
                    |- fam.tab
@@ -52,7 +52,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                    ...
               |- YYYY-MM-DD.#
                 ...
-         |- database
+         |- database 
              |- <database format version> e.g., 3.10
                    |- YYYY-MM-DD.#
                         |- fam.tab
