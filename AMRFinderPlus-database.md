@@ -482,31 +482,13 @@ Fields are separated by tab characters and columns are as follows:
 
 ### Sources of AMR proteins and HMMs
 
-To build the AMRFinderPlus HMM and Protein collection, NCBI first assembled a comprehensive
-collection of acquired (and intrinsic) anti-microbial resistance proteins.
-Sources, published or collaborative, including
-
-*    the Lahey Clinic compilation of beta-lactamase sequences
-     (http://www.lahey.org/studies/ and personal communications from Dr. George
-     Jacoby and Karen Bush)
-*    the Pasteur Institute collection of beta-lactamase sequences
-*    ResFinder
-*    Comprehensive Antibiotic Resistance Database (CARD)
-*    the RAC and Integrall collections of AMR proteins found in integrons
-*    the Center for Veterinary Medicine
-*    Marilyn Roberts personal communications
-*    "Oxford" - Derrick Crook personal communications
-
-Inputs from all of the above resources were then manually curated, and
-assembled into a hierarchical database with manually created and curated HMMs,
-blast rules, gene names, and gene symbols.
-
 Current curation of new genes, alleles, and point mutations is primarily from:
 
 *   Literature review by curators
-*   Submissions to NCBI for allele designations
+*   Submissions to NCBI for allele assignment
 *   Collaboration with Gen-FS working groups
 *   Comprehensive Antibiotic Resistance Database (CARD) collaboration
+*   Direct communication / consultation with domain experts
 
 NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
 resolve issues and communicate updates and new genes.
@@ -529,6 +511,25 @@ https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 health agencies, and most are identified using curated blast cutoffs. Many of
 the "plus" proteins come from classes of genes that are less intensely studied,
 and so you may be less confident of their impact on phenotype.
+
+To build the AMRFinderPlus HMM and Protein collection, NCBI first assembled a comprehensive
+collection of acquired (and intrinsic) anti-microbial resistance proteins.
+Sources, published or collaborative, including
+
+*    the Lahey Clinic compilation of beta-lactamase sequences
+     (http://www.lahey.org/studies/ and personal communications from Dr. George
+     Jacoby and Karen Bush)
+*    the Pasteur Institute collection of beta-lactamase sequences
+*    ResFinder
+*    Comprehensive Antibiotic Resistance Database (CARD)
+*    the RAC and Integrall collections of AMR proteins found in integrons
+*    the Center for Veterinary Medicine
+*    Marilyn Roberts personal communications
+*    "Oxford" - Derrick Crook personal communications
+
+Inputs from all of the above resources were then manually curated, and
+assembled into a hierarchical database with manually created and curated HMMs,
+blast rules, gene names, and gene symbols.
 
 ### Types of proteins covered
 
