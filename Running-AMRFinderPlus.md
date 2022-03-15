@@ -175,6 +175,7 @@ that are affected by this option.
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            | Use for the _A. baumannii-calcoaceticus_ species complex              |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
+| Clostridioides_difficile        | X                 |                            |               |
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
