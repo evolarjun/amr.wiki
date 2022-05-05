@@ -73,3 +73,4 @@ Protein hits generally take priority over nucleotide hits, except if the protein
     ALLELE > EXACT > BLAST > INTERNAL_STOP > PARTIAL_CONTIG_END > PARTIAL > HMM
 
 
+For algorithmic details see Feldgarden et al. Sci Rep. 2021 Jun 16;11(1):12728 doi: [10.1038/s41598-021-91456-0](https://doi.org/10.1038/s41598-021-91456-0). PMID: [34135355](https://pubmed.ncbi.nlm.nih.gov/34135355/); PMCID: [PMC8208984](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/).
