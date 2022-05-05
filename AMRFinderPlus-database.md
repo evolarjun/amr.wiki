@@ -617,7 +617,7 @@ AMRFinderPlus uses `--cut_tc`.
 ## Gene/Protein Hierarchy
 
 AMRFinderPlus treats all families and alleles of AMR proteins as nodes in
-hierarchical tree.  Below is an example of the parent-child relationships for
+[hierarchical tree](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/).  Below is an example of the parent-child relationships for
 a beta-lactamase allele and the broader families that contain it.
 
     bla - beta-lactamase
