@@ -1,7 +1,7 @@
 # Introduction
 
 This database derives from the [Pathogen Detection Reference Gene
-Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) and is used
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), and [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm/) and is used
 by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
 browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) as well as the
@@ -459,7 +459,7 @@ This file lists organisms and genes to not report because for a given
 organism (e.g., they are nearly universal or don't confer a phenotype in that
 organism)
 
-1. __taxgroup__: `--organism` to report these genes
+1. __taxgroup__: `--organism` to suppress these genes
 2. __protein_accession__: Accession of the reference protein
 3. __protein_gi__: gi of the reference protein
 
@@ -491,7 +491,7 @@ Current curation of new genes, alleles, and point mutations is primarily from:
 *   Direct communication / consultation with domain experts
 
 NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
-resolve issues and communicate updates and new genes.
+resolve issues and communicate updates and new genes. If you know of a gene or point mutation we're missing please email us at pd-help@ncbi.nlm.nih.gov and if possible include the mutation, reference accession, resistances conferred, and at least one citation to make our curators lives a bit easier.
 
 NCBI continually mines the literature for new reports of AMR proteins.  The
 ResFams collection of AMR HMMs provided important help early in our efforts to
@@ -529,7 +529,7 @@ Sources, published or collaborative, including
 
 Inputs from all of the above resources were then manually curated, and
 assembled into a hierarchical database with manually created and curated HMMs,
-blast rules, gene names, and gene symbols.
+blast rules, gene names, and gene symbols. See the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/), [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) and [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm/) for web interfaces to view the curated results.
 
 ### Types of proteins covered
 
