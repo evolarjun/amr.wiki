@@ -67,6 +67,9 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
+`--database_version` Print out complete version information of both the database
+and software.
+
 `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
 cores on the running host may cause `blastp` to fail. Using more than 4 threads
