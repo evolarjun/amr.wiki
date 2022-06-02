@@ -67,7 +67,7 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-`--database_version` Print out complete version information of both the database
+`-V` or `--database_version` Print out complete version information of both the database
 and software.
 
 `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
