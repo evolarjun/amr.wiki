@@ -8,6 +8,8 @@ are important genes or point mutations we're missing please let us know by email
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene) for the complete list
 of proteins and point mutations).
 
+
+
  | Organism                       | Acquired resistance | Mutational resistance | Virulence genes | Stress response genes | Notes         |
  | :----------------------------- | :-----------------: | :-------------------: | :-------------: | :-------------------: | :------------ |
  | Acinetobacter baumannii        | X                   | X                     |                 | X                     |

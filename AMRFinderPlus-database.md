@@ -618,7 +618,7 @@ AMRFinderPlus uses `--cut_tc`.
 
 For virulence and stress resistance genes and AMR point mutations AMRFinderPlus
 curation is ongoing and organism specific data has not have been curated for
-all taxa. The [Curated organisms table](Curated-organisms.md) indicates which
+all taxa. The [Curated organisms table](Curated-organisms) indicates which
 organisms and element types NCBI Pathogen Detection curators believe they have
 good coverage in the database for, and that AMRFinderPlus with the latest
 database version should have good coverage to identify known phenotypically
