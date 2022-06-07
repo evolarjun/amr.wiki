@@ -1,5 +1,5 @@
 | Organism                       | Acquired resistance | Mutational resistance | Virulence genes | Stress response genes |
-| :----------------------------- | -------:----------- | --------:------------ | -----:--------- | ---------:----------- | 
+| :----------------------------- | :------------------ | :-------------------- | :-------------- | :-------------------- | 
 | Acinetobacter baumannii        | X                   | X                     |                 | X                     |
 | Aeromonas hydrophila           | X                   |                       |                 |                       |
 | Aeromonas salmonicida          | X                   |                       |                 |                       |
