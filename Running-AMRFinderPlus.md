@@ -169,6 +169,8 @@ and [blacklisted
 genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*)
 that are affected by this option.
 
+New candidate organism table:
+[[Curated Organisms]]
 
 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
