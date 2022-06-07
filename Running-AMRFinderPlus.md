@@ -167,7 +167,8 @@ the [point
 mutations](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/whitelisted_taxa:*)
 and [blacklisted
 genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*)
-that are affected by this option.
+that are affected by this option. A summary of what taxa have received specific attention from curators and where the AMRFinderPlus database has coverage for point mutations, virulence genes, and stress response genes is on the [Curated organisms](Curated-organisms.md) page.
+
 
 New candidate organism table:
 [[Curated Organisms]]

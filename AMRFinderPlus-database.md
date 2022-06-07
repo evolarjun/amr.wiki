@@ -583,8 +583,8 @@ this is separate from the alignment trimming step below.
 
 ### HMMs
 
-All HMMs used by AMRFinderPlus can be found in the library
-[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/AMR.LIB)
+All HMMs used by AMRFinderPlus can be found at the [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm), in the database file
+[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/AMR.LIB) in HMMER3 format,
 and with seed alignments and some additional data on our [NCBIfam ftp
 site](https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest). This library
 is a special subset from a larger collection of protein profile HMMs being
@@ -614,6 +614,16 @@ Because all three types of cutoff are provided, searches may be performed
 using any of the HMMER package switches, `--cut_tc`, `--cut_ga`, or `--cut_nc`.
 AMRFinderPlus uses `--cut_tc`.
 
+## Organism-specific curation
+
+For virulence and stress resistance genes and AMR point mutations AMRFinderPlus
+curation is ongoing and organism specific data has not have been curated for
+all taxa. The [Curated organisms table](Curated-organisms.md) indicates which
+organisms and element types NCBI Pathogen Detection curators believe they have
+good coverage in the database for, and that AMRFinderPlus with the latest
+database version should have good coverage to identify known phenotypically
+important genes or point mutations.
+
 ## Gene/Protein Hierarchy
 
 AMRFinderPlus treats all families and alleles of AMR proteins as nodes in
@@ -636,9 +646,13 @@ its own HMM, but every AMR protein is covered by at least one HMM somewhere
 above it in the hierarchy.
 
 Note that some nodes in the hierarchy group together child families that are
-not necessarily related by homology.  Such nodes will always lack an HMM.
-For example, the family bla ("beta-lactamase") contains child families bla-A
+not necessarily related by homology.  Such nodes will always lack an HMM.  For
+example, the family bla ("beta-lactamase") contains child families bla-A
 ("class A beta-lactamase") and "metallo-beta-lactamase", which are similar in
-function but lack any sequence homology to each other.
+function but lack any sequence homology to each other. We now have a [Reference
+Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy) browser
+available with links to proteins in the [Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene) and [Reference HMM
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm).
 
 
