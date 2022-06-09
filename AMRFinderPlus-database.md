@@ -478,6 +478,8 @@ Fields are separated by tab characters and columns are as follows:
 
 # Database curation methods
 
+We have published a paper detailing the curation methods we use: Feldgarden M, Brover V, Fedorov B, Haft DH, Prasad AB, Klimke W. Curation of the AMRFinderPlus databases: applications, functionality and impact. Microb Genom. 2022 Jun;8(6). doi: [10.1099/mgen.0.000832](https://doi.org/10.1099/mgen.0.000832). PMID: [35675101](https://pubmed.gov/35675101)
+
 ## AMR Proteins
 
 ### Sources of AMR proteins and HMMs
@@ -490,8 +492,11 @@ Current curation of new genes, alleles, and point mutations is primarily from:
 *   Comprehensive Antibiotic Resistance Database (CARD) collaboration
 *   Direct communication / consultation with domain experts
 
-NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
-resolve issues and communicate updates and new genes. If you know of a gene or point mutation we're missing please email us at pd-help@ncbi.nlm.nih.gov and if possible include the mutation, reference accession, resistances conferred, and at least one citation to make our curators lives a bit easier.
+NCBI maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
+resolve issues and communicate updates and new genes. If you know of a gene or
+point mutation we're missing please email us at pd-help@ncbi.nlm.nih.gov and if
+possible include the mutation, reference accession, resistances conferred, and
+at least one citation to make our curators lives a bit easier.
 
 NCBI continually mines the literature for new reports of AMR proteins.  The
 ResFams collection of AMR HMMs provided important help early in our efforts to
