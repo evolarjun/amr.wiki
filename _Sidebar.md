@@ -36,6 +36,7 @@
     * [[File Formats|AMRFinderPlus database#file-formats]]
     * [[Database curation methods|AMRFinderPlus database#database-curation-methods]]
         * [[Gene Hierarchy|AMRFinderPlus database#geneprotein-hierarchy]]
+        * [Organism-specific-curation](https://github.com/evolarjun/amr/wiki/AMRFinderPlus-database#organism-specific-curation)
 * [[Protein searches|Methods#Protein-searches--p]]
 * [[Translated nucleotide searches|Methods#translated-dna-searches--n]]
 * [[Point mutations|Methods#point-mutation-identification]]
