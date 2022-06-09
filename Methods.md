@@ -10,7 +10,7 @@ the [[AMRFinderPlus database page|AMRFinderPlus-database]].
 The AMRFinderPlus database is generated at NCBI and curation is ongoing. The
 most recent versions are available at
 https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest,
-and older versions are archived there as well.
+and older versions are archived there as well. Hits are identified based on the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) and are named by the most specific hit that meets all requirements. 
 
 ## Protein searches (-p)
 
@@ -73,3 +73,4 @@ Protein hits generally take priority over nucleotide hits, except if the protein
     ALLELE > EXACT > BLAST > INTERNAL_STOP > PARTIAL_CONTIG_END > PARTIAL > HMM
 
 
+For algorithmic details see Feldgarden et al. Sci Rep. 2021 Jun 16;11(1):12728 doi: [10.1038/s41598-021-91456-0](https://doi.org/10.1038/s41598-021-91456-0). PMID: [34135355](https://pubmed.ncbi.nlm.nih.gov/34135355/); PMCID: [PMC8208984](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/).
