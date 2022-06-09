@@ -21,7 +21,7 @@ Note that for AMRFinderPlus to identify point mutations the specific `--organism
  | Bordetella pertussis           |                     |                       |                 |                       |
  | Burkholderia sp.               | X                   |                       |                 |                       |
  | Campylobacter                  | X                   | X                     |                 | X                     |
- | Citrobacter freundii           | X                   |                       | X               |                       |
+ | Citrobacter freundii           | X                   |                       |                 |                       |
  | Clostridioides difficile       | X                   | X                     | X               |                       |
  | Clostridium botulinum          | X                   |                       |                 |                       |
  | Clostridium perfringens        | X                   |                       | X               |                       |
@@ -31,7 +31,7 @@ Note that for AMRFinderPlus to identify point mutations the specific `--organism
  | Edwardsiella piscicida         | X                   |                       |                 |                       |
  | Edwardsiella tarda             | X                   |                       |                 |                       |
  | Elizabethkingia anophelis      | X                   |                       |                 |                       |
- | Enterobacter                   | X                   |                       | X               | X                     |
+ | Enterobacter                   | X                   |                       |                 | X                     |
  | Enterococcus faecalis          | X                   | X                     |                 | X                     |
  | Enterococcus faecium           | X                   | X                     |                 | X                     |
  | Escherichia                    | X                   | X                     | X               | X                     |
@@ -47,7 +47,7 @@ Note that for AMRFinderPlus to identify point mutations the specific `--organism
  | Neisseria                      | X                   | X                     |                 | X                     |
  | Photobacterium damselae        | X                   |                       |                 |                       |
  | Providencia alcalifaciens      | X                   |                       |                 |                       |
- | Pseudomonas aeruginosa         | X                   | X                     | X               | X                     |
+ | Pseudomonas aeruginosa         | X                   | X                     |                 | X                     |
  | Pseudomonas putida             | X                   |                       |                 |                       |
  | Salmonella                     | X                   | X                     | X               | X                     |
  | Serratia marcescens            | X                   |                       |                 |                       |
