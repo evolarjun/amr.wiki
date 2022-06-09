@@ -478,7 +478,7 @@ Fields are separated by tab characters and columns are as follows:
 
 # Database curation methods
 
-We have published a paper detailing the curation methods we use: Feldgarden M, Brover V, Fedorov B, Haft DH, Prasad AB, Klimke W. Curation of the AMRFinderPlus databases: applications, functionality and impact. Microb Genom. 2022 Jun;8(6). doi: [10.1099/mgen.0.000832](https://doi.org/10.1099/mgen.0.000832). PMID: [35675101](https://pubmed.gov/35675101)
+We also published a paper detailing the curation methods we use: Feldgarden M, Brover V, Fedorov B, Haft DH, Prasad AB, Klimke W. Curation of the AMRFinderPlus databases: applications, functionality and impact. Microb Genom. 2022 Jun;8(6). doi: [10.1099/mgen.0.000832](https://doi.org/10.1099/mgen.0.000832). PMID: [35675101](https://pubmed.gov/35675101)
 
 ## AMR Proteins
 
