@@ -257,7 +257,7 @@ By default AMRFinderPlus reads the format of files downloaded from
 GenBank/RefSeq. The `--annotation_format` option added to version 3.10.38 adds
 automated parsing of the output files of different annotation engines. 
 
-#### The `--annotation_format <format>` option
+### The `--annotation_format <format>` option
 
 This option allows AMRFinderPlus to parse and associate entries in GFF files
 with protein and nucleotide FASTA files in the data coming out of other
@@ -281,11 +281,13 @@ Parameters for the `--annotation_format` / `-a` are as follows:
 
 
 
-#### `-g <gff_file>` 
+### `-g <gff_file>` 
 
 GFF files are used to get sequence coordinates for AMRFinder hits from protein
-sequence and associate them with hits on nucleotide sequence. For default
-behavior __The value of the 'Name=' variable in the 9th field in the GFF must
+sequence and associate them with hits on nucleotide sequence. Use the [`--annotation_format` option described above](#the---annotation_format-format-option) for some common data sources. 
+
+#### Default behavior
+The defaults will correctly parse input files downloaded from NCBI resources such as GenBank and RefSeq. __The value of the 'Name=' variable in the 9th field in the GFF must
 match the identifier in the protein FASTA file__ (everything between the '>'
 and the first whitespace character on the defline). The first column of the GFF
 must be the nucleotide sequence identifier in the nucleotide_fasta if provided
@@ -296,10 +298,7 @@ See
 and
 [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)
 for a simple example. See [[Test your installation]] for how to run the
-examples.  See [Using PROKKA or RAST GFF files with
-AMRFinderPlus](https://github.com/ncbi/amr/wiki/Tips-and-tricks#using-prokka-or-RAST-gff-files-with-amrfinderplus)
-on the [[Tips and Tricks]] page to see commands to convert those GFF files for
-AMRFinderPlus use.
+examples.  
 
 Simple example below (These were taken from
 [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff).
@@ -323,7 +322,7 @@ Matching protien deflines:
 ```
 
 
-Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. For Prokka or RAST generated GFFs see [Using Prokka or RAST GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-or-rastgff-files-with-amrfinderplus) on our [[Tips and Tricks]] page.
+Some annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading. The [`--annotation_format` option described above](#the---annotation_format-format-option) will automatically handle most of them, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. 
 
 #### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
@@ -331,6 +330,13 @@ the first non-whitespace characters on the defline. Sequence identifiers are wha
 [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa)
 and
 [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
+
+If you're having trouble with the input file formats see the
+[`--annotation_format` option described
+above](#the---annotation_format-format-option) or email us at
+pd-help@ncbi.nlm.nih.gov (or open a [github
+issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF
+files you are trying to use and we should be able to help.
 
 # Output format
 
