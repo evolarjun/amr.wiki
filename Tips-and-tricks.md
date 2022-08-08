@@ -3,8 +3,8 @@
 * [Combine mutliple AMRFinderPlus output files](#combine-mutliple-amrfinderplus-output-files)
 * [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
 * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
-* [Using Prokka or RAST GFF files with AMRFinderPlus](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
 * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
+* [Using Prokka or RAST GFF files with AMRFinderPlus (depricated)](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
 
 ### Use a loop to run on a number of files serially
 
@@ -61,9 +61,7 @@ awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 
 For example to filter for 'core' genes only:
 
-```
-awk 'NR == 1 || $i == 'core' { print }' <amrfinder_output>
-```
+    awk 'NR == 1 || $i == 'core' { print }' <amrfinder_output>
 
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
@@ -80,18 +78,6 @@ curl -O https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected
 awk -F'\t' 'NR == 1 || $11 == "BETA-LACTAM" { print }' test_both.expected
 ```
 
-
-
-### Using Prokka or RAST GFF files with AMRFinderPlus
-
-Using GFF files output from [Prokka](https://github.com/tseemann/prokka) or [RAST](https://rast.nmpdr.org/) will not work by default because their formats are different from what AMRFinderPlus expects. Running the following perl one-liner will convert the Prokka/RAST output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
-
-```
-perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
-```
-
-See also the discussion for issues [#24](https://github.com/ncbi/amr/issues/24#issuecomment-615538273) and [#55](https://github.com/ncbi/amr/issues/55).
-
 ### Considerations for HPC and maximizing throughput
 
 Groups wanting to do very large numbers of AMRFinderPlus analyses may want to run it on a cluster or to run many jobs in parallel.
@@ -101,3 +87,18 @@ In our experience CPU is the primary bottleneck when trying to run many runs of 
 This assumes you have sufficient RAM to run all of the jobs in parallel. RAM requirements depend on the sequence input because BLAST and HMMER RAM requirements will depend on how many hits they have to keep track of while they're running. In our experience RAM is usually not an issue, but tests on your data may be required to get a good idea of maximum RAM use if your environment is memory limited.
 
 AMRFinderPlus reads and writes some fairly large temporary files in `/tmp`, so it is possible disk access to `/tmp` may have a significant effect on performance. You can change the location for the temporary files by setting the `TMPDIR` environment variable.
+
+
+### Using Prokka or RAST GFF files with AMRFinderPlus 
+__DEPRICATED__
+
+As of version 3.10.38 AMRFinderPlus includes an `--annotation_format` option to automatically parse the output of [Prokka](https://github.com/tseemann/prokka) and [RAST](https://rast.nmpdr.org/).  This section is maintained becuase it illustrates a way of making other annotation outputs compatible with AMRFinderPlus.
+
+Using GFF files output from [Prokka](https://github.com/tseemann/prokka) or [RAST](https://rast.nmpdr.org/) will not work by default because their formats are different from what AMRFinderPlus expects. Running the following perl one-liner will convert the Prokka/RAST output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
+
+```
+perl -pe '/^##FASTA/ && exit; s/(\W)Name=/$1OldName=/i; s/ID=([^;]+)/ID=$1;Name=$1/' <prokka_output.gff>  > <amrfinder.gff>
+```
+
+See also the discussion for issues [#24](https://github.com/ncbi/amr/issues/24#issuecomment-615538273) and [#55](https://github.com/ncbi/amr/issues/55), and [#91](https://github.com/ncbi/amr/issues/91).
+
