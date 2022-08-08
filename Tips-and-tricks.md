@@ -61,7 +61,7 @@ awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 
 For example to filter for 'core' genes only:
 
-    awk 'NR == 1 || $i == 'core' { print }' <amrfinder_output>
+    awk -F'\t' 'NR == 1 || $8 == "core" { print }' <amrfinder_output>
 
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
