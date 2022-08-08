@@ -57,6 +57,22 @@ database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
 
 ## Less frequently used options:
 
+`-a <format>` or `--annotation_format <format>` read non-standard format to
+determine GFF entry association with protein and nucleotide FASTA entries. This
+option is experimental at this time; please report issues to
+pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
+and RefSeq files and is described in the section [Input file
+formats](#input-file-formats) the following options are available. See [Input file
+formats](#input-file-formats) for more details.
+- bakta - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+  plasmids
+- microscope - Microbial Genome Annotation & Analysis Platform 
+- patric - Pathosystems Resource Integration Center / BV-BRC
+- pgap - NCBI Prokaryotic Genome Annotation Pipeline
+- prokka - Prokka rapid prokaryotic genome annotation
+- pseudomonasdb - The Pseudomonas Genome Database
+- rast - Rapid Annotation using Subsystem Technology
+
 `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
 
@@ -231,10 +247,45 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
 
 # Input file formats
 
+There are three possible input files to AMRFinderPlus, the `--protein` FASTA
+file, the `--nucleotide` FASTA file, and the `--gff` file to tie them together.
+When run in the most sensitive and accurate combined mode AMRFinderPlus needs a
+way to relate the results from the protein FASTA file and the nucleotide FASTA
+file together and it uses the `--gff` file to do that. Unfortunately there
+isn't a standard for relating the entries of the FASTA files with the GFF file.
+By default AMRFinderPlus reads the format of files downloaded from
+GenBank/RefSeq. The `--annotation_format` option added to version 3.10.38 adds
+automated parsing of the output files of different annotation engines. 
+
+#### The `--annotation_format <format>` option
+
+This option allows AMRFinderPlus to parse and associate entries in GFF files
+with protein and nucleotide FASTA files in the data coming out of other
+annotation systems and databases. This feature is a bit experimental as we do
+not have extensive experience with many of these data sources, so please report
+any issues to pd-help@ncbi.nlm.nih.gov or as [GitHub
+issues](https://github.com/ncbi/amr/issues). The default behavior is described
+under the [`-g <gff_file>`](#-g-gff_file) section below. 
+
+Parameters for the `--annotation_format` / `-a` are as follows:
+
+- bakta - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+  plasmids <https://github.com/oschwengers/bakta>
+- microscope - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
+- patric - Pathosystems Resource Integration Center <https://www.patricbrc.org> / BV-BRC <https://www.bv-brc.org>
+- pgap - NCBI Prokaryotic Genome Annotation Pipeline <https://www.ncbi.nlm.nih.gov/genome/annotation_prok>
+- prokka - Prokka rapid prokaryotic genome annotation <https://github.com/tseemann/prokka>
+- pseudomonasdb - The Pseudomonas Genome Database <https://pseudomonas.com/>
+- rast - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
+
+
+
+
 #### `-g <gff_file>` 
 
 GFF files are used to get sequence coordinates for AMRFinder hits from protein
-sequence. __The value of the 'Name=' variable in the 9th field in the GFF must
+sequence and associate them with hits on nucleotide sequence. For default
+behavior __The value of the 'Name=' variable in the 9th field in the GFF must
 match the identifier in the protein FASTA file__ (everything between the '>'
 and the first whitespace character on the defline). The first column of the GFF
 must be the nucleotide sequence identifier in the nucleotide_fasta if provided
@@ -245,9 +296,14 @@ See
 and
 [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)
 for a simple example. See [[Test your installation]] for how to run the
-examples. See [Using PROKKA or RAST GFF files with AMRFinderPlus](https://github.com/ncbi/amr/wiki/Tips-and-tricks#using-prokka-or-RAST-gff-files-with-amrfinderplus) on the [[Tips and Tricks]] page to see commands to convert those GFF files for AMRFinderPlus use.
+examples.  See [Using PROKKA or RAST GFF files with
+AMRFinderPlus](https://github.com/ncbi/amr/wiki/Tips-and-tricks#using-prokka-or-RAST-gff-files-with-amrfinderplus)
+on the [[Tips and Tricks]] page to see commands to convert those GFF files for
+AMRFinderPlus use.
 
-Simple example below (These were taken from [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff). See those files to see how the identifiers line up):
+Simple example below (These were taken from
+[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff).
+See those files to see how the identifiers line up):
 
 ```
 contig09	.	gene	1	675	.	-	.	Name=aph3pp-Ib_partial_5p_neg
