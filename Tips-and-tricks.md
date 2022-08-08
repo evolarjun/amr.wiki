@@ -56,7 +56,7 @@ grep -h -v 'Protein identifier' *.amrfinder >> combined.tsv
 There are, of course, many ways to do this. Ex:
 
 ```
-awk 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
+awk -F'\t' 'NR == 1 || $<column number> == "<value>" { print }' <amrfinder_output>
 ```
 
 For example to filter for 'core' genes only:
