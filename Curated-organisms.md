@@ -19,7 +19,8 @@ Note that for AMRFinderPlus to identify point mutations the specific `--organism
  | Aeromonas veronii              | X                   |                       |                 |                       |
  | Bacillus cereus                | X                   |                       | X               |                       |
  | Bordetella pertussis           |                     |                       |                 |                       |
- | Burkholderia sp.               | X                   | X                     |                 |                       |
+ | Burkholderia cepacia complex   | X                   | X                     |                 |                       |
+ | Burkholderia pseudomallei group| X                   | X                     |                 |                       |
  | Campylobacter                  | X                   | X                     |                 | X                     |
  | Citrobacter freundii           | X                   |                       |                 |                       |
  | Clostridioides difficile       | X                   | X                     | X               |                       |
