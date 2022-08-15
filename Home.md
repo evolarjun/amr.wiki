@@ -1,5 +1,6 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
+![Latest AMRFinderPlus version](https://img.shields.io/github/v/release/ncbi/amr) ![Anaconda version](https://anaconda.org/bioconda/ncbi-amrfinderplus/badges/version.svg) ![Latest DockerHub version](https://img.shields.io/docker/v/ncbi/amr?label=DockerHub)
 ## Overview for AMRFinderPlus 3.10
 
 This software and the accompanying database identify acquired
