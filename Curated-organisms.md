@@ -8,7 +8,7 @@ are important genes or point mutations we're missing please let us know by email
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene) for the complete list
 of proteins and point mutations).
 
-Note that for AMRFinderPlus to identify point mutations the specific `--organism` option should be used. See the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option) for more information.
+Note that for AMRFinderPlus to identify mutational resistance the specific `--organism` option should be used. See the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option) for more information on how to use that.
 
  | Organism                       | Acquired resistance | Mutational resistance | Virulence genes | Stress response genes | Notes         |
  | :----------------------------- | :-----------------: | :-------------------: | :-------------: | :-------------------: | :------------ |
