@@ -1,10 +1,10 @@
 # Introduction
 
-This database derives from the [Pathogen Detection Reference Gene
+This database is derived from the [Pathogen Detection Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), and [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm/) and is used
 by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
-browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) as well as the
+browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) and [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/microbigge) as well as the
 command-line version of [[AMRFinderPlus|home]]. The 'core' subset version focuses
 on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa.
 
