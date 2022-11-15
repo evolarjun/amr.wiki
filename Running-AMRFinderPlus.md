@@ -64,14 +64,14 @@ pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
 and RefSeq files and is described in the section [Input file
 formats](#input-file-formats) the following options are available. See [Input file
 formats](#input-file-formats) for more details.
-- bakta - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+- `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids
-- microscope - Microbial Genome Annotation & Analysis Platform 
-- patric - Pathosystems Resource Integration Center / BV-BRC
-- pgap - NCBI Prokaryotic Genome Annotation Pipeline
-- prokka - Prokka rapid prokaryotic genome annotation
-- pseudomonasdb - The Pseudomonas Genome Database
-- rast - Rapid Annotation using Subsystem Technology
+- `microscope` - Microbial Genome Annotation & Analysis Platform 
+- `patric` - Pathosystems Resource Integration Center / BV-BRC
+- `pgap` - NCBI Prokaryotic Genome Annotation Pipeline
+- `prokka` - Prokka rapid prokaryotic genome annotation
+- `pseudomonasdb` - The Pseudomonas Genome Database
+- `rast` - Rapid Annotation using Subsystem Technology
 
 `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
@@ -271,14 +271,14 @@ under the [`-g <gff_file>`](#-g-gff_file) section below.
 
 Parameters for the `--annotation_format` / `-a` are as follows:
 
-- bakta - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+- `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids <https://github.com/oschwengers/bakta>
-- microscope - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
-- patric - Pathosystems Resource Integration Center <https://www.patricbrc.org> / BV-BRC <https://www.bv-brc.org>
-- pgap - NCBI Prokaryotic Genome Annotation Pipeline <https://www.ncbi.nlm.nih.gov/genome/annotation_prok>
-- prokka - Prokka rapid prokaryotic genome annotation <https://github.com/tseemann/prokka>
-- pseudomonasdb - The Pseudomonas Genome Database <https://pseudomonas.com/>
-- rast - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
+- `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
+- `patric` - Pathosystems Resource Integration Center <https://www.patricbrc.org> / BV-BRC <https://www.bv-brc.org>
+- `pgap` - NCBI Prokaryotic Genome Annotation Pipeline <https://www.ncbi.nlm.nih.gov/genome/annotation_prok>
+- `prokka` - Prokka rapid prokaryotic genome annotation <https://github.com/tseemann/prokka>
+- `pseudomonasdb` - The Pseudomonas Genome Database <https://pseudomonas.com/>
+- `rast` - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
 
 
 ### `-g <gff_file>` 
