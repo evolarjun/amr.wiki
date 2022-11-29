@@ -2,7 +2,8 @@ See [[Test your installation]] for some basic examples of expected input and exp
 
 # Usage:
 
-`amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`
+`amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`<br />
+`amrfinder -u`
 
 The only required arguments are either `-p <protein_fasta>` for proteins or `-n
 <nucleotide_fasta>` for nucleotides. We also provide an automatic update
