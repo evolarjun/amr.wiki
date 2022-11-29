@@ -14,11 +14,11 @@ the latest AMR database, as well as any code changes in AMRFinderPlus. Use
 
 ### Commonly used options:
 
-`-p <protein_fasta>` or `--protein <protein_fasta>` Protein FASTA file to search.
+- `-p <protein_fasta>` or `--protein <protein_fasta>` Protein FASTA file to search.
 
-`-n <nucleotide_fasta>` or `--nucleotide <nucleotide_fasta>` Nucleotide FASTA file to search.
+- `-n <nucleotide_fasta>` or `--nucleotide <nucleotide_fasta>` Nucleotide FASTA file to search.
 
-`-g <gff_file>` or `--gff <gff_file>` GFF file to give sequence coordinates for
+- `-g <gff_file>` or `--gff <gff_file>` GFF file to give sequence coordinates for
 proteins listed in `-p <protein_fasta>`. Required for combined searches of
 protein and nucleotide. The value of the 'Name=' variable in the 9th field in
 the GFF must match the identifier in the protein FASTA file (everything between
@@ -29,70 +29,70 @@ whitespace character on the defline). To interpret the output of
 [external PGAP](https://github.com/ncbi/pgap) annotations use the `--pgap`
 option.
 
-`-O <organism>` or `--organism <organism>` Taxon used for screening known
+- `-O <organism>` or `--organism <organism>` Taxon used for screening known
 resistance causing point mutations and blacklisting of common, non-informative
 genes. `amrfinder -l` will list the possible values for this option. Note that
 rRNA mutations will not be screened if only a protein file is provided. To
 screen known Shigella mutations use Escherichia as the organism. See [Organism
 option](#--organism-option) below for more details.
  
-`-u` or `--update` Download the latest version of the AMRFinderPlus database to
+- `-u` or `--update` Download the latest version of the AMRFinderPlus database to
 the default location (location of the AMRFinderPlus binaries/data). Creates a
 directory under `data` in the format `YYYY-MM-DD.<version>` (e.g.,
 `2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update`
 to overwrite the existing directory with a new download.
 
-`-U` or `--force_update` Download the latest version of the AMRFinderPlus
+- `-U` or `--force_update` Download the latest version of the AMRFinderPlus
 database to the default location. Creates a directory under `data` in the
 format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`), and overwrites an
 existing directory.
 
-`-l` or `--list_organisms` Print the list of all possible taxonomy groups used
+- `-l` or `--list_organisms` Print the list of all possible taxonomy groups used
 with the `-O/--organism` option.
 
-<a name="option--plus">
-`--plus` Provide results from "Plus" genes such as virulence factors,
-stress-response genes, etc. See [[AMRFinderPlus
-database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
+
+- <a name="option--plus">`--plus` Provide results from "Plus" genes such as virulence factors,
+stress-response genes, etc. See [AMRFinderPlus
+database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for details.
 
 ## Less frequently used options:
 
-`-a <format>` or `--annotation_format <format>` read non-standard format to
+- `-a <format>` or `--annotation_format <format>` read non-standard format to
 determine GFF entry association with protein and nucleotide FASTA entries. This
 option is experimental at this time; please report issues to
 pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
 and RefSeq files and is described in the section [Input file
 formats](#input-file-formats) the following options are available. See [Input file
 formats](#input-file-formats) for more details.
-- `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+    -  `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids
-- `microscope` - Microbial Genome Annotation & Analysis Platform 
-- `patric` - Pathosystems Resource Integration Center / BV-BRC
-- `pgap` - NCBI Prokaryotic Genome Annotation Pipeline
-- `prokka` - Prokka rapid prokaryotic genome annotation
-- `pseudomonasdb` - The Pseudomonas Genome Database
-- `rast` - Rapid Annotation using Subsystem Technology
+    -  `microscope` - Microbial Genome Annotation & Analysis Platform 
+    -  `patric` - Pathosystems Resource Integration Center / BV-BRC
+    -  `pgap` - NCBI Prokaryotic Genome Annotation Pipeline
+    -  `prokka` - Prokka rapid prokaryotic genome annotation
+    -  `pseudomonasdb` - The Pseudomonas Genome Database
+    -  `rast` - Rapid Annotation using Subsystem Technology
 
-`--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
+- `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
 
-`-d <database_dir>` or `--database <database_dir>` Use an alternate database
+- `-d <database_dir>` or `--database <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-`-V` or `--database_version` Print out complete version information of both the database
+- `-V` or `--database_version` Print out complete version information of both the database
 and software.
 
-`--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
+- `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
 cores on the running host may cause `blastp` to fail. Using more than 4 threads
 may speed up searches with nucleotide sequences, but will have little effect if
 only protein is used as the input.
 
-`--mutation_all <point_mut_report>` Report genotypes at all locations screened
+- `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
 mutations that were the sensitive variant and the point mutations that could
 not be called because the sequence was not found. This file will contain all
@@ -105,64 +105,64 @@ sites have gene symbols that match the
 [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) 
 standardized nomenclature for point mutations.
 
-`--name <identifier>` Prepend a column containing an identifier for this run of 
+- `--name <identifier>` Prepend a column containing an identifier for this run of 
 AMRFinderPlus. For example this can be used to add a sample name column to the 
 AMRFinderPlus results.
 
-`--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
+- `--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
 of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
 will include the entire region that aligns to the references for point
 mutations. 
 
-`--nucleotide_flank5_output <nucleotide.fasta>` FASTA file of the regions of
+- `--nucleotide_flank5_output <nucleotide.fasta>` FASTA file of the regions of
 the `--nucleotide <input.fa>` that were identified by AMRFinderPlus plus
 `--nucleotide_flank5_size` additional nucleotides in the 5' direction, this
 will include the entire region that aligns to the references for point
 mutations plus the additional flank. 
 
-`--nucleotide_flank5_size <num_bases>` The number of additional bases in the 5'
+- `--nucleotide_flank5_size <num_bases>` The number of additional bases in the 5'
 direction to add to the element sequence in the `--nucleotide_flank5_output`
 direction.
 
-`-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
+- `-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
 
-`--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
+- `--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
 AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
 proteins provided on input, AMRFinderPlus will not do a translation of hits
 identified from nucleotide sequence. 
 
-`-q` suppress the printing of status messages to standard error while AMRFinderPlus
+- `-q` suppress the printing of status messages to standard error while AMRFinderPlus
 is running. Error messages will still be printed.
 
-`--report_all_equal` Report all equally scoring BLAST and HMM matches. This
+- `--report_all_equal` Report all equally scoring BLAST and HMM matches. This
 will report multiple lines for a single element if there are multiple reference
 proteins that have the same score. On those lines the fields _Accession of
 closest sequence_ and _Name of closest sequence_ will be different showing each
 of the database proteins that are equally close to the query sequence.
 
-`-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
+- `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
 0.9 otherwise. Setting this value to something other than -1 will override any
 curated similarity cutoffs.
 
-`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
+- `-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
 covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
 
-`-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
+- `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
 description](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi) for
 a description of the available tables.
 
-`--pgap` Alters the GFF and FASTA file handling to correctly interpret the
+- `--pgap` Alters the GFF and FASTA file handling to correctly interpret the
 output of the pgap pipeline. Note that you should use the `annot.fna` file in
 the pgap output directory as the argument to the `-n/--nucleotide` option.
 
-`--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
+- `--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
 
-`--parm <parameter string>` Pass additional parameters to amr_report. This is
+- `--parm <parameter string>` Pass additional parameters to amr_report. This is
 mostly used for development and debugging.
 
-`--debug` Perform some additional integrity checks. May be useful for
+- `--debug` Perform some additional integrity checks. May be useful for
 debugging, but not intended for public use.
 
 ## `--organism` option
