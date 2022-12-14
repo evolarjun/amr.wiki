@@ -299,9 +299,9 @@ FASTA formatted file containing curated Protein sequences along with the name
 of the gene/allele that we have assigned them. This FASTA file has a custom
 formatted defline with additional metadata used by AMRFinderPlus to name
 elements. Fusion proteins have two FASTA entries, one describing the activity
-of each component. Point mutation references may also be duplicated to aid in
-blast-based detection of frame-shifts and mutations within one amino-acid of
-the amino- or carboxy-terminals. 
+of each component. Point mutation references may also be present in mutant
+forms to aid in blast-based detection of frame-shifts and mutations within one
+amino-acid of the amino- or carboxy-terminals. 
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI (0 if GI does not exist)
