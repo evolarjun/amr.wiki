@@ -304,8 +304,8 @@ forms to aid in blast-based detection of frame-shifts and mutations within one
 amino-acid of the amino- or carboxy-terminals. 
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein GI (0 if GI does not exist)
-2. Protein accession-version
+1. Protein GI (0 if GI does not exist).
+2. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field. E.g.: WP\_004179093.1:129:pmrB\_ALNQLV129del
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
