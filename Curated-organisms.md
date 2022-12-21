@@ -39,14 +39,16 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Escherichia                    | X                   | X                     | X               | X                     |
  | Flavobacterium psychrophilum   | X                   |                       |                 |                       |
  | Francisella tularemia          |                     |                       |                 |                       |
- | Klebsiella                     | X                   | X                     | X               |                       |
- | Kluyvera_intermedia            | X                   |                       |                 |                       |
+ | Klebsiella oxytoca             | X                   | X                     | X               |                       |
+ | Klebsiella penumoniae          | X                   | X                     | X               |                       |
+ | Kluyvera intermedia            | X                   |                       |                 |                       |
  | Legionella pneumophila         | X                   |                       |                 |                       |
  | Listeria monocytogenes         | X                   |                       |                 | X                     |
  | Morganella morganii            | X                   |                       |                 |                       |
  | Mycobacterium tuberculosis     |                     |                       |                 |                       |
  | Mycoplasma genitalium          |                     |                       |                 |                       |
- | Neisseria                      | X                   | X                     |                 | X                     |
+ | Neisseria meningitidis         | X                   | X                     |                 | X                     |
+ | Neisseria gonorrhoeae          | X                   | X                     |                 | X                     |
  | Photobacterium damselae        | X                   |                       |                 |                       |
  | Providencia alcalifaciens      | X                   |                       |                 |                       |
  | Pseudomonas aeruginosa         | X                   | X                     |                 | X                     |
