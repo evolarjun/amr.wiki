@@ -203,8 +203,10 @@ For information on which organisms our curators have specifically worked on and 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella                      | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ and not _K. oxytoca_              |
-| Neisseria                       | X                 |                            | Point mutations have been vetted only for _N. gonorrhea_ and _N. meningitidis_ |
+| Klebsiella_oxytoca              | X                 | X                          |               |
+| Klebsiella_pneumoniae           | X                 | X                          |               |
+| Neisseria_gonorrhoeae           | X                 |                            |               |
+| Neisseria_meningitidis          | X                 |                            |               |
 | Pseudomonas_aeruginosa          | X                 |                            |               |
 | Salmonella                      | X                 | X                          |               |
 | Staphylococcus_aureus           | X                 |                            |               |
