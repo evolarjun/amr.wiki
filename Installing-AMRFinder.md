@@ -12,7 +12,7 @@ Here are links to instructions for three methods of installation. The simplest, 
 
 ## Docker
 
-A DockerHub image [NCBI/amr](https://hub.docker.com/r/ncbi/amr#!) is provided, and the [build instructions](https://github.com/ncbi/docker/tree/master/amr) for the docker image are available on GitHub. See the [docker README](https://github.com/ncbi/docker/blob/master/amr/README.md) for details and some examples of how to use it.
+A DockerHub image [NCBI/amr](https://hub.docker.com/r/ncbi/amr#!) is provided, and should be downloadable using `docker pull ncbi/amr`. The build instructions for the docker image are [available on GitHub](https://github.com/ncbi/docker/tree/master/amr). See the [docker README](https://github.com/ncbi/docker/blob/master/amr/README.md) for details and some examples of how to use it.
 
 # Other methods
 
