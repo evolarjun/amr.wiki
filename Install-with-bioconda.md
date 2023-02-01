@@ -41,10 +41,10 @@ Make sure the conda environment you just created is activated
 source ~/miniconda3/bin/activate
 ```
 
-Install AMRFinder and all of the prerequisites. 
+Install AMRFinder and all of the prerequisites in a new environment. 
 
 ```bash
-conda install -y -c bioconda -c conda-forge ncbi-amrfinderplus
+conda create -y -c bioconda -c conda-forge -n amrfinder ncbi-amrfinderplus
 ```
 
 # What next?
