@@ -142,12 +142,13 @@ closest sequence_ and _Name of closest sequence_ will be different showing each
 of the database proteins that are equally close to the query sequence.
 
 - `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
-(Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
-0.9 otherwise. Setting this value to something other than -1 will override any
-curated similarity cutoffs.
+(Methods BLAST or PARTIAL). -1 means use the curated threshold if it exists and
+0.9 otherwise. Setting this value to something other than -1 will override
+curated similarity cutoffs, so we do not recommend using this option unless you 
+have a specific reason.
 
 - `-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
-covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
+covered for a BLAST-based hit (Methods BLAST or PARTIAL). Default value is 0.5
 
 - `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
