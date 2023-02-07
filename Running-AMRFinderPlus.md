@@ -204,8 +204,8 @@ For information on which organisms our curators have specifically worked on and 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella_oxytoca              | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_  |
-| Klebsiella_pneumoniae           | X                 | X                          |               |
+| Klebsiella_oxytoca              | X                 | X                          |   |
+| Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex              |
 | Neisseria_gonorrhoeae           | X                 |                            |               |
 | Neisseria_meningitidis          | X                 |                            |               |
 | Pseudomonas_aeruginosa          | X                 |                            |               |
