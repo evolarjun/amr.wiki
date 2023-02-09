@@ -5,13 +5,18 @@
 
 ## Overview for AMRFinderPlus 3.11 
 
-This software and the accompanying database identify acquired
-antimicrobial resistance genes in bacterial protein and/or assembled nucleotide
-sequences as well as known resistance-associated point mutations for several taxa. With AMRFinderPlus
-we added select members of additional classes of genes such as virulence
-factors, biocide, heat, acid, and metal resistance genes.
+This software and the accompanying database identify acquired antimicrobial
+resistance genes in bacterial protein and/or assembled nucleotide sequences as
+well as known resistance-associated point mutations for several taxa. With
+AMRFinderPlus we added select members of additional classes of genes such as
+virulence factors, biocide, heat, acid, and metal resistance genes. 
 
-By default the results returned by AMRFinderPlus will be similar to those returned by the original AMRFinder and include antimicrobial resistance genes of known function.  Use the [--plus option](Running-AMRFinderPlus#option--plus) to include results that include additional classes of genes like virulence factors, biocide, heat, acid, and metal resistance genes.
+Note that AMRFinderPlus reports gene and point mutation presence/absence; it
+does not infer phenotypic resistance. Many of the resistance genes detected by
+AMRFinderPlus may not be relevant for clinical management or antimicrobial
+surveillance. See the [Note regarding Genotype vs.
+Phenotype](Interpreting-results#note-regarding-genotype-vs-phenotype) for more
+information.
 
 Run amrfinder -u to get the most
 recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.

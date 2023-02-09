@@ -1,12 +1,13 @@
 ## Note regarding Genotype vs. Phenotype
 
 Users of AMRFinderPlus or its supporting data files are cautioned that presence
-of a gene encoding an antimicrobial resistance (AMR) protein or resistance causing mutation does
-not necessarily indicate that the isolate carrying the gene is resistant to the
-corresponding antibiotic. AMR genes must be expressed to confer resistance.
-Many AMR proteins reduce antibiotic susceptibility somewhat, but not
-sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain or
-lose resistance to an antibiotic by mutational processes, such as the loss
+of a gene encoding an antimicrobial resistance (AMR) protein or resistance
+causing mutation does not necessarily indicate that the isolate carrying the
+gene is resistant to the corresponding antibiotic. AMRFinderPlus does not
+predict phenotypic resistance. AMR genes must be expressed to confer
+resistance.  Many AMR proteins reduce antibiotic susceptibility somewhat, but
+not sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain
+or lose resistance to an antibiotic by mutational processes, such as the loss
 of a porin required to allow the antibiotic into the cell. For some families of
 AMR proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
@@ -152,8 +153,11 @@ will be identified.
 ## Class and Subclass
 
 These are classifications of the effect of the gene on resistance to various
-stresses. Be aware that genotype and phenotype may not correspond (see also [note regarding genotype and phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)). The class and subclass fields are also used to add typing information in the cases
-of stx and intimins. These fields are blank for many "plus" genes.
+stresses. Be aware that AMRFinderPlus identifies genetic elements, but genotype
+and phenotype may not correspond (see also [note regarding genotype and
+phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)).
+The class and subclass fields are also used to add typing information in the
+cases of stx and intimins. These fields are blank for many "plus" genes.
 
 For a list of all possible combinations of class and subclass see
 [[class-subclass]].  For AMR genes "Class" can be thought of as drug class, and
