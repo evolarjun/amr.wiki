@@ -33,7 +33,7 @@ If necessary
 
 Then
 
-    conda update -c bioconda -c conda-forge ncbi-amrfinderplus
+    conda update -c conda-forge -c bioconda ncbi-amrfinderplus
 
 Binary installations
 --------------------
