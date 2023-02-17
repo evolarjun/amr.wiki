@@ -44,7 +44,7 @@ source ~/miniconda3/bin/activate
 Install AMRFinder and all of the prerequisites in a new environment. 
 
 ```bash
-conda create -y -c bioconda -c conda-forge -n amrfinder ncbi-amrfinderplus
+conda create -y -c conda-forge -c bioconda -n amrfinder ncbi-amrfinderplus
 ```
 
 # What next?
