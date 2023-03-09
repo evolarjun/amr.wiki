@@ -10,7 +10,7 @@ There is a required positional parameter which is the database directory. Note t
 
 `--quiet` or `-q` Suppress status messages to STDERR
 
-`--debug` prints the hmmpress and mkakeblastdb commands run to STDOUT prior to running them
+`--debug` prints the hmmpress and makeblastdb commands run to STDOUT prior to running them
 
 ### Output:
 
