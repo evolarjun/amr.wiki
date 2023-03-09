@@ -232,7 +232,7 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
     # print a list of command-line options
     amrfinder --help
     
-    # Download the latest AMRFinder plus database
+    # Download the latest AMRFinderPlus database
     amrfinder -u
     
     # Protein AMRFinder with no genomic coordinates
@@ -249,6 +249,14 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
     
     # Full AMRFinderPlus search combining results
     amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Escherichia --plus
+
+# Accessory programs for specific scenarios
+
+AMRFinderPlus includes a couple of programs to assist with non-standard scenarios for database updates.
+
+`[[amrfinder_update]]` downloads and indexes the latest database version to a custom location.
+
+`[[amrfinder_index]]` will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
 
 
 # Input file formats
@@ -285,9 +293,12 @@ Parameters for the `--annotation_format` / `-a` are as follows:
 - `rast` - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
 
 
+Thu Mar  9 09:10:39 2023
+--------------------------
+
 ### `-g <gff_file>` 
 
-GFF files are used to get sequence coordinates for AMRFinder hits from protein
+GFF files are used to get sequence coordinates for AMRFinderPlus hits from protein
 sequence and associate them with hits on nucleotide sequence. Use the [`--annotation_format` option described above](#the---annotation_format-format-option) for some common data sources. 
 
 #### Default behavior
@@ -318,7 +329,7 @@ Matching deflines from assembly:
 >contig09 >case4_case6_sul2_aph3pp-Ib Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527 (reverse comp'd)
 >contig11 blaTEM divergent, with internal stop codon
 ```
-Matching protien deflines:
+Matching protein deflines:
 ```
 >aph3pp-Ib_partial_5p_neg  NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527  704-137
 >sul2_partial_3p_neg   NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1377  2-667
@@ -332,7 +343,7 @@ Some annotation pipelines will produce annotation files that AMRFinderPlus will 
 
 FASTA files are in a fairly standard format: Lines beginning with '>' are
 considered deflines, and sequence identifiers are the first non-whitespace
-characters on the defline. Sequence identifiers are what is reported AMRFinder
+characters on the defline. Sequence identifiers are what is reported AMRFinderPlus
 output Example FASTA files:
 [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa)
 and
@@ -353,7 +364,7 @@ AMRFinder output is in tab-delimited format (.tsv). The output format depends
 on the options `-p`, `-n`, and `-g`. Protein searches with gff files (`-p <file.fa> -g <file.gff>` and translated dna searches (`-n <file.fa>`) will  
 include the `Contig id`, `start`, and `stop` columns. 
 
-### Sample AMRFinder report:
+### Sample AMRFinderPlus report:
 
 `amrfinder -p ` [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa) ` -g ` [`test_prot.gff`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) ` -n ` [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)` -O Campylobacter`
 
