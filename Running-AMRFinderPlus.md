@@ -254,9 +254,9 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
 
 AMRFinderPlus includes a couple of programs to assist with non-standard scenarios for database updates.
 
-[`amrfinder_update`](../amrfinder_update) downloads and indexes the latest database version to a custom location.
+[`amrfinder_update`](amrfinder_update) downloads and indexes the latest database version to a custom location.
 
-[`amrfinder_index`](../amrfinder_index) will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
+[`amrfinder_index`](amrfinder_index) will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
 
 
 # Input file formats
