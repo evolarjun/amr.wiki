@@ -1,4 +1,4 @@
-`amrfinder_index` will rebuild the BLAST and HMMER databases in a database directory. This functionality is normally provided by `amrfinder -u`, but is included as a separate program to help with certain unusual scenarios.
+`amrfinder_index` will rebuild the BLAST and HMMER databases in a database directory. This functionality is normally provided by `amrfinder -u` and `amrfinder_update`, but is included as a separate program to help with certain unusual scenarios.
 
 ### Usage:
 
