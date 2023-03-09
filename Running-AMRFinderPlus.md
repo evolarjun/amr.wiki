@@ -250,13 +250,13 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
     # Full AMRFinderPlus search combining results
     amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Escherichia --plus
 
-# Accessory programs for specific scenarios
+# Accessory programs for non-standard database issues
 
 AMRFinderPlus includes a couple of programs to assist with non-standard scenarios for database updates.
 
-`[[amrfinder_update]]` downloads and indexes the latest database version to a custom location.
+[[`amrfinder_update`]] downloads and indexes the latest database version to a custom location.
 
-`[[amrfinder_index]]` will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
+[[`amrfinder_index`]] will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
 
 
 # Input file formats
