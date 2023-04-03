@@ -64,6 +64,7 @@ pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
 and RefSeq files and is described in the section [Input file
 formats](#input-file-formats) the following options are available. See [Input file
 formats](#input-file-formats) for more details.
+    -  `genbank` - GenBank (default)
     -  `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids
     -  `microscope` - Microbial Genome Annotation & Analysis Platform 
@@ -283,6 +284,7 @@ under the [`-g <gff_file>`](#-g-gff_file) section below.
 
 Parameters for the `--annotation_format` / `-a` are as follows:
 
+- `genbank` - Files downloaded from NCBI GenBank or RefSeq (the default)
 - `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids <https://github.com/oschwengers/bakta>
 - `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
