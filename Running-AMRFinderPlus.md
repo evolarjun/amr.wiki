@@ -15,11 +15,11 @@ the latest AMR database, as well as any code changes in AMRFinderPlus. Use
 
 ### Commonly used options:
 
-- `-p <protein_fasta>` or `--protein <protein_fasta>` Protein FASTA file to search.
+- `--protein <protein_fasta>` or `-p <protein_fasta>` Protein FASTA file to search.
 
-- `-n <nucleotide_fasta>` or `--nucleotide <nucleotide_fasta>` Nucleotide FASTA file to search.
+- `--nucleotide <nucleotide_fasta>` or `-n <nucleotide_fasta>` Nucleotide FASTA file to search.
 
-- `-g <gff_file>` or `--gff <gff_file>` GFF file to give sequence coordinates for
+- `--gff <gff_file>` or `-g <gff_file>` GFF file to give sequence coordinates for
 proteins listed in `-p <protein_fasta>`. Required for combined searches of
 protein and nucleotide. The value of the 'Name=' variable in the 9th field in
 the GFF must match the identifier in the protein FASTA file (everything between
@@ -30,27 +30,26 @@ whitespace character on the defline). To interpret the output of
 [external PGAP](https://github.com/ncbi/pgap) annotations use the `--pgap`
 option.
 
-- `-O <organism>` or `--organism <organism>` Taxon used for screening known
+- `--organism <organism>` or `-O <organism>` Taxon used for screening known
 resistance causing point mutations and blacklisting of common, non-informative
 genes. `amrfinder -l` will list the possible values for this option. Note that
 rRNA mutations will not be screened if only a protein file is provided. To
 screen known Shigella mutations use Escherichia as the organism. See [Organism
 option](#--organism-option) below for more details.
+
+- `--list_organisms` or `-l` Print the list of all possible taxonomy groups used
+with the `-O/--organism` option.
  
-- `-u` or `--update` Download the latest version of the AMRFinderPlus database to
+- `--update` or `-u` Download the latest version of the AMRFinderPlus database to
 the default location (location of the AMRFinderPlus binaries/data). Creates a
 directory under `data` in the format `YYYY-MM-DD.<version>` (e.g.,
 `2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update`
 to overwrite the existing directory with a new download.
 
-- `-U` or `--force_update` Download the latest version of the AMRFinderPlus
+- `--force_update` or `-U`  Download the latest version of the AMRFinderPlus
 database to the default location. Creates a directory under `data` in the
 format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`), and overwrites an
 existing directory.
-
-- `-l` or `--list_organisms` Print the list of all possible taxonomy groups used
-with the `-O/--organism` option.
-
 
 - <a name="option--plus">`--plus` Provide results from "Plus" genes such as virulence factors,
 stress-response genes, etc. See [AMRFinderPlus
@@ -58,13 +57,14 @@ database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for d
 
 ## Less frequently used options:
 
-- `-a <format>` or `--annotation_format <format>` read non-standard format to
+- `--annotation_format <format>` or `-a <format>` read non-standard format to
 determine GFF entry association with protein and nucleotide FASTA entries. This
 option is experimental at this time; please report issues to
 pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
 and RefSeq files and is described in the section [Input file
 formats](#input-file-formats) the following options are available. See [Input file
 formats](#input-file-formats) for more details.
+    -  `genbank` - GenBank (default)
     -  `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids
     -  `microscope` - Microbial Genome Annotation & Analysis Platform 
@@ -77,14 +77,14 @@ formats](#input-file-formats) for more details.
 - `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
 
-- `-d <database_dir>` or `--database <database_dir>` Use an alternate database
+- `--database <database_dir>` or `-d <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-- `-V` or `--database_version` Print out complete version information of both the database
+- `--database_version` or `-V` Print out complete version information of both the database
 and software.
 
 - `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
@@ -141,16 +141,17 @@ proteins that have the same score. On those lines the fields _Accession of
 closest sequence_ and _Name of closest sequence_ will be different showing each
 of the database proteins that are equally close to the query sequence.
 
-- `-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
+- `--ident_min <0-1>` or `-i <0-1>` Minimum identity for a blast-based hit hit
 (Methods BLAST or PARTIAL). -1 means use the curated threshold if it exists and
 0.9 otherwise. Setting this value to something other than -1 will override
-curated similarity cutoffs, so we do not recommend using this option unless you 
-have a specific reason.
+curated similarity cutoffs. We only recommend using this option if you have a 
+specific reason; don't make our curators sad by throwing away some of their 
+hard work.
 
-- `-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
+- `--coverage_min <0-1>` or `-c <0-1>` Minimum proportion of reference gene
 covered for a BLAST-based hit (Methods BLAST or PARTIAL). Default value is 0.5
 
-- `-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
+- `--translation_table <1-33>` or `-t <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
 description](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi) for
 a description of the available tables.
@@ -283,6 +284,7 @@ under the [`-g <gff_file>`](#-g-gff_file) section below.
 
 Parameters for the `--annotation_format` / `-a` are as follows:
 
+- `genbank` - Files downloaded from NCBI GenBank or RefSeq (the default)
 - `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids <https://github.com/oschwengers/bakta>
 - `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
