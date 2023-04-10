@@ -304,7 +304,7 @@ The defaults will correctly parse input files downloaded from NCBI resources suc
 
 Note that in GFF files some characters in identifiers need to be escaped using URL-style escapes:
 
-- # (comment start)
+- \# (comment start)
 - tab (%09)
 - newline (%0A)
 - carriage return (%0D)
