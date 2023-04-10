@@ -284,7 +284,8 @@ under the [`-g <gff_file>`](#-g-gff_file) section below.
 
 Parameters for the `--annotation_format` / `-a` are as follows:
 
-- `genbank` - Files downloaded from NCBI GenBank or RefSeq (the default)
+- `genbank` - Files downloaded from NCBI GenBank or RefSeq (default), rules are somewhat complicated by need to handle various NCBI-produced formats
+- `standard` - Follows simpler rules. 
 - `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids <https://github.com/oschwengers/bakta>
 - `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
@@ -294,17 +295,17 @@ Parameters for the `--annotation_format` / `-a` are as follows:
 - `pseudomonasdb` - The Pseudomonas Genome Database <https://pseudomonas.com/>
 - `rast` - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
 
-
-Thu Mar  9 09:10:39 2023
---------------------------
-
 ### `-g <gff_file>` 
 
 GFF files are used to get sequence coordinates for AMRFinderPlus hits from protein
 sequence and associate them with hits on nucleotide sequence. Use the [`--annotation_format` option described above](#the---annotation_format-format-option) for some common data sources. 
 
-#### Default behavior
-The defaults will correctly parse input files downloaded from NCBI resources such as GenBank and RefSeq. __The value of the 'Name=' variable in the 9th field in the GFF must
+The defaults will correctly parse input files downloaded from NCBI resources such as GenBank and RefSeq (`--annotation_format genbank`). This parsing is very similar to the "Standard behavior" described below except that `locus_tag=<protein accession>` and `<project>:<accession>` formats are handled in deflines and GFF files.
+
+#### `--annotation_format standard`
+
+This is enabled by the `--annotation_format standard` option and is very similar to `--annotation_format genbank`.  
+__The value of the 'Name=' variable in the 9th field in the GFF must
 match the identifier in the protein FASTA file__ (everything between the '>'
 and the first whitespace character on the defline). The first column of the GFF
 must be the nucleotide sequence identifier in the nucleotide_fasta if provided
@@ -338,8 +339,8 @@ Matching protein deflines:
 >blaTEM-internal_stop
 ```
 
-
 Some annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading. The [`--annotation_format` option described above](#the---annotation_format-format-option) will automatically handle most of them, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [GitHub issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. 
+
 
 ### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
 
