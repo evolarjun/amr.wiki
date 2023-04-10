@@ -302,6 +302,21 @@ sequence and associate them with hits on nucleotide sequence. Use the [`--annota
 
 The defaults will correctly parse input files downloaded from NCBI resources such as GenBank and RefSeq (`--annotation_format genbank`). This parsing is very similar to the "Standard behavior" described below except that `locus_tag=<protein accession>` and `<project>:<accession>` formats are handled in deflines and GFF files.
 
+Note that in GFF files some characters in identifiers need to be escaped using URL-style escapes:
+
+- # (comment start)
+- tab (%09)
+- newline (%0A)
+- carriage return (%0D)
+- % percent (%25)
+- control characters (%00 through %1F, %7F)
+- ; semicolon (%3B)
+- = equals (%3D)
+- & ampersand (%26)
+- , comma (%2C)
+
+In addition quotes and tick-marks are trimmed, and for the default `--annotation_format genbank` the ":" character should be avoided or escaped because it is used in some NCBI formats.
+
 #### `--annotation_format standard`
 
 This is enabled by the `--annotation_format standard` option and is very similar to `--annotation_format genbank`.  
