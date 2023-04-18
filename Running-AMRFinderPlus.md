@@ -373,6 +373,14 @@ and
 The sequence identifiers must match  the GFF file to use combined searches or
 add genomic coordinates to protein searches (see above).
 
+Because of some strange handling by BLAST the following additional requirements must be met for the FASTA sequence identifiers for the `-n <nucleotide_fasta>` file:
+
+'makeblastdb' truncates and/or alters sequence identifiers with the following characteristics. Now nucleotide FASTA identifiers (characters after '>' and before the first whitespace) with any of the following will cause `amrfinder` to exit with an error message.
+
+   - FASTA identifier starts with '?'
+   - FASTA identifier contains the two character sequence ',,' or '\t' (the character '\\' followed by the character 't')
+   - FASTA identifier ends with ';' '~' ',' or '.'
+
 If you're having trouble with the input file formats see the
 [`--annotation_format` option described
 above](#the---annotation_format-format-option) or email us at
