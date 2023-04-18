@@ -23,7 +23,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Burkholderia cepacia complex   | X                   | X                     |                 |                       |
  | Burkholderia pseudomallei group| X                   | X                     |                 |                       |
  | Campylobacter                  | X                   | X                     |                 | X                     |
- | Citrobacter freundii           | X                   |                       |                 |                       |
+ | Citrobacter freundii           | X                   | X                     |                 |                       |
  | Clostridioides difficile       | X                   | X                     | X               |                       |
  | Clostridium botulinum          | X                   |                       |                 |                       |
  | Clostridium perfringens        | X                   |                       | X               |                       |
@@ -33,12 +33,13 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Edwardsiella piscicida         | X                   |                       |                 |                       |
  | Edwardsiella tarda             | X                   |                       |                 |                       |
  | Elizabethkingia anophelis      | X                   |                       |                 |                       |
- | Enterobacter                   | X                   |                       |                 | X                     |
+ | Enterobacter cloacae           | X                   | X                     |                 | X                     |
  | Enterococcus faecalis          | X                   | X                     |                 | X                     |
  | Enterococcus faecium           | X                   | X                     |                 | X                     |
  | Escherichia                    | X                   | X                     | X               | X                     |
  | Flavobacterium psychrophilum   | X                   |                       |                 |                       |
  | Francisella tularemia          |                     |                       |                 |                       |
+ | Klebsiella aerogenes           | X                   | X                     |                 |                       |
  | Klebsiella oxytoca             | X                   | X                     | X               |                       |
  | Klebsiella penumoniae          | X                   | X                     | X               |                       |
  | Kluyvera intermedia            | X                   |                       |                 |                       |
@@ -54,7 +55,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Pseudomonas aeruginosa         | X                   | X                     |                 | X                     |
  | Pseudomonas putida             | X                   |                       |                 |                       |
  | Salmonella                     | X                   | X                     | X               | X                     |
- | Serratia marcescens            | X                   |                       |                 |                       |
+ | Serratia marcescens            | X                   | X                     |                 |                       |
  | Shewanella algae               | X                   |                       |                 |                       |
  | Shigella                       | X                   | X                     | X               | X                     |
  | Staphylococcus aureus          | X                   | X                     | X               | X                     |

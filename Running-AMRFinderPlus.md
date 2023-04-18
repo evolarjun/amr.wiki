@@ -201,16 +201,20 @@ For information on which organisms our curators have specifically worked on and 
 | Burkholderia_cepacia            | X                 |                            | Use for the [_Burkholderia cepacia_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=87882) |
 | Burhkholderia_pesudomallei      | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
+| Citrobacter_freundii            | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
+| Enterobacter_cloacae            | X                 |                            |               |
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
+| Klebsiella_aerogenes            | X                 | X                          |               |
 | Klebsiella_oxytoca              | X                 | X                          |   |
 | Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex              |
 | Neisseria_gonorrhoeae           | X                 |                            |               |
 | Neisseria_meningitidis          | X                 |                            |               |
 | Pseudomonas_aeruginosa          | X                 |                            |               |
 | Salmonella                      | X                 | X                          |               |
+| Serratia_marcescens             | X                 |                            |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
