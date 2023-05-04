@@ -9,7 +9,7 @@ Some users have reported errors with the automatic updating. You can automatical
 
     amrfinder_update -d <database_directory>
 
-To use that directory use the `-d` option: 
+To use that directory when you run `amrfinder` use the `-d` option: 
 
     amrfinder -d <database_directory>/latest  ...
 
