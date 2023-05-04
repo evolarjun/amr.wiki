@@ -5,7 +5,7 @@ This should be as easy as running:
     
     amrfinder --update
 
-Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using [[amrfinder_update]]:
+Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using [[amrfinder_update]]. Ex:
 
     amrfinder_update -d <database_directory>
 
@@ -15,7 +15,7 @@ To use that directory use the `-d` option:
 
 Note that if you're running under sudo your path might change (e.g., https://github.com/ncbi/amr/issues/74). The following should work:
 
-    sudo PATH=$PATH amrfinder --force_update
+    sudo PATH="$PATH" amrfinder --force_update
 
 Software Upgrades
 =================
