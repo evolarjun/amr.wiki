@@ -3,7 +3,7 @@ Database Updates
 
 This should be as easy as running:
     
-    amrfinder --update
+    amrfinder --force_update
 
 Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using [[amrfinder_update]]. Ex:
 
