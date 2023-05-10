@@ -267,11 +267,19 @@ AMRFinderPlus includes a couple of programs to assist with non-standard scenario
 
 There are three possible input files to AMRFinderPlus, the `--protein` FASTA
 file, the `--nucleotide` FASTA file, and the `--gff` file to tie them together.
-When run in the most sensitive and accurate combined mode AMRFinderPlus needs a
-way to relate the results from the protein FASTA file and the nucleotide FASTA
-file together and it uses the `--gff` file to do that. Unfortunately there
-isn't a standard for relating the entries of the FASTA files with the GFF file.
-By default AMRFinderPlus reads the format of files downloaded from
+Any of these files will be automatically decompressed with `gunzip` if their
+filename ends in `.gz`; automatic handling of gzipped input files requires the
+command `gunzip` to be in your path.
+
+Note that AMRFinderPlus does not support unicode (UTF-8), however as of version
+3.11.14 it should ignore unicode characters that don't start contain bytes
+between 0x00 and 0x1F.
+
+When run in the most sensitive and accurate "combined" mode AMRFinderPlus needs
+a way to relate the results from the protein FASTA file and the nucleotide
+FASTA file together and it uses the `--gff` file to do that. Unfortunately
+there isn't a standard for relating the entries of the FASTA files with the GFF
+file.  By default AMRFinderPlus reads the format of files downloaded from
 GenBank/RefSeq. The `--annotation_format` option added to version 3.10.38 adds
 automated parsing of the output files of different annotation engines. 
 
