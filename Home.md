@@ -115,6 +115,10 @@ See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
 
 See our our [AMRFinderPlus paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/) for more details.
 
+## How to cite
+
+To make your methods repeatable you should state both the version of the software and the version of the database that you used in your work. For example: "We used AMRFinderPlus version 3.11.11 with database version 2023-04-17.1 to identify antimicrobial resistance genes and point mutations in the assemblies (Feldgarden et al. 2021)."
+
 ### Citation
 
 #### AMRFinderPlus
