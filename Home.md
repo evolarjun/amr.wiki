@@ -89,7 +89,7 @@ searches, etc.
  - [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
 The Pathogen Detection team at NCBI has a page describing the [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
-- AMRFinderPlus database
+- Browse the AMRFinderPlus database on the web
     - [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
 Proteins used by AMRFinderPlus in table form with query, filtering, and additional metadata. This information is also included in 
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
