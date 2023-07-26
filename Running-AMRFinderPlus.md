@@ -206,6 +206,7 @@ For information on which organisms our curators have specifically worked on and 
 | Citrobacter_freundii            | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
 | Enterobacter_cloacae            | X                 |                            |               |
+| Enterobacter_asburiae           | X                 |                            |               | 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
