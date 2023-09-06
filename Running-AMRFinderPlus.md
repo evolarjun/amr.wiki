@@ -55,6 +55,9 @@ existing directory.
 stress-response genes, etc. See [AMRFinderPlus
 database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for details.
 
+- `--database_version` or `-V` Print out complete version information of both the database
+and software.
+
 ## Less frequently used options:
 
 - `--annotation_format <format>` or `-a <format>` read non-standard format to
@@ -84,8 +87,7 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-- `--database_version` or `-V` Print out complete version information of both the database
-and software.
+- `--print_node` Add an additional "Hierarchy node" column to the output with the node identifier in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
 
 - `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
@@ -204,6 +206,7 @@ For information on which organisms our curators have specifically worked on and 
 | Citrobacter_freundii            | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
 | Enterobacter_cloacae            | X                 |                            |               |
+| Enterobacter_asburiae           | X                 |                            |               | 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |

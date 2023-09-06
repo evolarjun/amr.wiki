@@ -33,6 +33,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Edwardsiella piscicida         | X                   |                       |                 |                       |
  | Edwardsiella tarda             | X                   |                       |                 |                       |
  | Elizabethkingia anophelis      | X                   |                       |                 |                       |
+ | Enterobacter asburiae          | X                   | X                     |                 |                       | 
  | Enterobacter cloacae           | X                   | X                     |                 | X                     |
  | Enterococcus faecalis          | X                   | X                     |                 | X                     |
  | Enterococcus faecium           | X                   | X                     |                 | X                     |

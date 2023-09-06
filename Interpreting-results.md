@@ -49,7 +49,7 @@ AMRFinderPlus splits the database into two subsets. By default it only returns g
 
 Important information about how likely the hit is to be functional and/or how
 novel a hit is can be found in the "method" column. A description of possible
-values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. 
+values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#fields]]. 
 Note that for BLAST-based "Methods" there is a suffix of either 'X' or 'P'
 that indicates whether it was found using translated genomic sequence or
 protein sequence. 

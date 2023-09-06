@@ -85,15 +85,17 @@ searches, etc.
 
 # Related Resources
 
-- [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
+
+ - [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
 The Pathogen Detection team at NCBI has a page describing the [AMR
 Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
-- [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
+- Browse the AMRFinderPlus database on the web
+    - [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
 Proteins used by AMRFinderPlus in table form with query, filtering, and additional metadata. This information is also included in 
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
-- [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) - The hierarchical organization of genes and HMMs used by our curators and AMRFinderPlus to allow accurate naming of genes.
-- [Pathogen Detection Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/hmm/) - HMMs used by AMRFinderPlus in table form with query, filtering, and additional metadata
-- [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 600,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
+    - [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) - The hierarchical organization of genes and HMMs used by our curators and AMRFinderPlus to allow accurate naming of genes.
+    - [Pathogen Detection Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/hmm/) - HMMs used by AMRFinderPlus in table form with query, filtering, and additional metadata
+- [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 1,500,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
 - [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/) - Detailed AMRFinderPlus results for individual elements, links to sequence, and additional metadata are included in the [Pathogen Detection Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/)
 
 # amrfinder-announce mailing list
