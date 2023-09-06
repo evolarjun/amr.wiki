@@ -87,7 +87,7 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-- `--print_node` Add an additional "Hierarchy node" column to the output with the node identifier in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
+- `--print_node` Add an additional "Hierarchy node" column to the output with the node identifier used for naming this hit in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
 
 - `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
