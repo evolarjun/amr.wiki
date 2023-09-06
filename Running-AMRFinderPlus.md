@@ -432,18 +432,18 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 
 ### Fields:
 
-- Protein Identifier - This is from the FASTA defline for the protein or DNA sequence.
-- Contig id - (optional) Contig name.
-- Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
-- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
-- Gene symbol - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
-- Sequence name - Full-text name for the protein, RNA, or point mutation.
-- Scope - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
-- Element type - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
-- Element subtype - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
-- Class - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
-- Subclass - If more specificity about drugs within the drug class is known it is elaborated here. 
-- Method - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
+- __Protein Identifier__ - This is from the FASTA defline for the protein or DNA sequence.
+- __Contig id__ - (optional) Contig name.
+- __Start__ - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
+- __Stop__ - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
+- __Gene symbol__ - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
+- __Sequence name__ - Full-text name for the protein, RNA, or point mutation.
+- __Scope__ - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
+- __Element type__ - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
+- __Element subtype__ - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
+- __Class__ - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
+- __Subclass__ - If more specificity about drugs within the drug class is known it is elaborated here. 
+- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
   - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinderPlus database.
   - EXACT - 100% sequence match over 100% of length to a protein in the database that is not a named allele.
   - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinderPlus database.
@@ -452,15 +452,16 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
   - HMM - HMM was hit above the cutoff, but there was not a BLAST hit that met standards for BLAST or PARTIAL. This does not have a suffix because only protein sequences are searched by HMM. 
   - INTERNAL_STOP - Translated blast reveals a stop codon that occurred before the end of the protein. This can only be assessed if the `-n <nucleotide_fasta>` option is used.
   - POINT - Point mutation identified by blast.  
-- Target length - The length of the query protein or gene. The length will be in amino-acids if the reference sequence is a protein, but nucleotide if the reference sequence is nucleotide.
-- Reference sequence length - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA.
-- % Coverage of reference sequence - % of reference covered by blast hit if a blast alignment was detected, otherwise NA.
-- % Identity to reference sequence - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA.
-- Alignment length - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference if a blast alignment was detected, otherwise NA.
-- Accession of closest protein - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
-- Name of closest protein - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
-- HMM id - Accession for the HMM, NA if none.
-- HMM description - The family name associated with the HMM, NA if none.
+- __Target length__ - The length of the query protein or gene. The length will be in amino-acids if the reference sequence is a protein, but nucleotide if the reference sequence is nucleotide.
+- __Reference sequence length__ - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA.
+- __% Coverage of reference sequence__ - % of reference covered by blast hit if a blast alignment was detected, otherwise NA.
+- __% Identity to reference sequence__ - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA.
+- __Alignment length__ - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference if a blast alignment was detected, otherwise NA.
+- __Accession of closest protein__ - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
+- __Name of closest protein__ - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
+- __HMM id__ - Accession for the HMM, NA if none.
+- __HMM description__ - The family name associated with the HMM, NA if none.
+- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Only appears when the `--print_node` option is used.
 
 ## Common errors and what they mean
 
