@@ -240,18 +240,17 @@ Tab-delimited fields are as follows:
 ## `ReferenceGeneHierarchy.txt`
 
 This is the data behind the [Reference Gene
-Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/). 
-The
-Reference Gene Hierarchy is the arrangement of genes,
-families, and upstream nodes that our curators use to organize and relate the
-genes and HMMs in the Pathogen Detection Reference Gene Catalog, Pathogen
-Detection Reference HMM Catalog. This hierarchy drives the gene idenfication
-and naming algorithm of AMRFinderPlus.
+Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/).  The
+Reference Gene Hierarchy is the arrangement of genes, families, and upstream
+nodes that our curators use to organize and relate the genes and HMMs in the
+Pathogen Detection Reference Gene Catalog, Pathogen Detection Reference HMM
+Catalog. This hierarchy drives the gene idenfication and naming algorithm of
+AMRFinderPlus.
 
 Tab-delimited fields are as follows:
 
-1. __node_id__: Unique identifier for this node. This is not a gene symbol,
-   but a helpful shorthand to keep track of the contents of the node. These are
+1. __node_id__: Unique identifier for this node. This is not a gene symbol, but
+   a helpful shorthand to keep track of the contents of the node. These are
    created for the utility and convenience of curators and we make no
    guarantees that these will persist in content or meaning.
 2. __parent_node_id__: Identifier for the parent node.
@@ -259,9 +258,9 @@ Tab-delimited fields are as follows:
    sequence matching at this node and not one more specific.
 4. __num_prots__: The number of proteins assigned to this node or below.
 5. __hmm_acc__: Accession for the HMM assigned to this node (if any)
-6. __prot_acc__: For allelic nodes the accession of the protein at that
-   allele. Multiple proteins can exist at nodes that are non-alleleic, and
-   those can be seen by going to that node in the ReferenceGeneCatalog.txt
+6. __prot_acc__: For allelic nodes the accession of the protein at that allele.
+   Multiple proteins can exist at nodes that are non-alleleic, and those can be
+   seen by going to that node in the ReferenceGeneCatalog.txt
 7. __scope__: The data subset to which this row belongs. It will either be
    'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
    (genes related to biocide and stress resistance, general efflux, virulence,
@@ -272,9 +271,9 @@ Tab-delimited fields are as follows:
    relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or
    VIRULENCE.
 10. __class__: "Class" provides a broad definition of the phenotype affected by
-   the gene or allele, and includes phenotypes such as antimicrobial and stress
-   resistance, virulence, and antigenicity. See [[class subclass]] for an
-   enumeration of all classes and subclasses.
+    the gene or allele, and includes phenotypes such as antimicrobial and
+    stress resistance, virulence, and antigenicity. See [[class subclass]] for
+    an enumeration of all classes and subclasses.
 11. __subclass__: Where it is known, "Subclass" provides a more specific
     definition of the particular antibiotics or classes that are affected by
     the gene or point mutation (e.g., that are resisted by the gene/allele).
@@ -289,8 +288,15 @@ Tab-delimited fields are as follows:
     incomplete, contradictory, or unclear, the "Class" value is used for the
     "Subclass" value. See [[class subclass]] for an enumeration of all classes
     and subclasses.
-12. __name__: Name for proteins at this node. For reportable nodes this will be reported by AMRFinderPlus if no more specific node is hit above cutoffs.
-13. __synonyms__: Other symbols used for this node is identified in the literature.
+12. __name__: Name for proteins at this node. For reportable nodes this will be
+    reported by AMRFinderPlus if no more specific node is hit above cutoffs.
+13. __synonyms__: Other symbols used for this node is identified in the
+    literature.
+14. __display_parent__: (1/0) Used internally to group notable genes for
+    display
+15. __allele__: (1/0) 1 if this node is designated as an allele (which means
+    the name/symbol would only be associated with exact matches, any variation
+    and the name/symbol of the parent node would be returned by AMRFinderPlus)
 14. __db_version__: The database version of this entry. 
 
 ## `AMRProt`
