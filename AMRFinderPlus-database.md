@@ -292,11 +292,11 @@ Tab-delimited fields are as follows:
     reported by AMRFinderPlus if no more specific node is hit above cutoffs.
 13. __synonyms__: Other symbols used for this node is identified in the
     literature.
-14. __display_parent__: (1/0) Used internally to group notable genes for
-    display
-15. __allele__: (1/0) 1 if this node is designated as an allele (which means
+14. __display_parent__: (0/1) Used internally to group notable genes for
+    display.
+15. __allele__: (0/1) 1 if this node is designated as an allele (which means
     the name/symbol would only be associated with exact matches, any variation
-    and the name/symbol of the parent node would be returned by AMRFinderPlus)
+    and the name/symbol of the parent node would be returned by AMRFinderPlus).
 14. __db_version__: The database version of this entry. 
 
 ## `AMRProt`
