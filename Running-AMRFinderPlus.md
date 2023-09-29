@@ -299,7 +299,7 @@ under the [`-g <gff_file>`](#-g-gff_file) section below.
 Parameters for the `--annotation_format` / `-a` are as follows:
 
 - `genbank` - Files downloaded from NCBI GenBank or RefSeq (default), rules are somewhat complicated by need to handle various NCBI-produced formats
-- `standard` - Follows [rules below](#--annotation_format-standard) that will parse files downloaded from NCBI databases.
+- `standard` - Default behavior follows [the rules below](#--annotation_format-standard) to parse files downloaded from NCBI databases
 - `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
   plasmids <https://github.com/oschwengers/bakta>
 - `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
