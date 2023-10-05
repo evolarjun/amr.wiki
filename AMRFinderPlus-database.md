@@ -321,7 +321,7 @@ Fields in the defline are separated by '|' characters and are as follows:
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
 9. Subclass
 10. Class
-11. Protein name
+11. Protein name with ' ' replaced by '_'
 
 ## `AMR_CDS`
 FASTA formatted file containing coding sequences for curated Protein sequences along with the name of the gene/allele that they code for. This FASTA file has a custom formatted defline with additional metadata. Note that there is only one coding sequence included per protein in the database, and the coding sequence included here may not be a common one. This file is currently not used by AMRFinderPlus, but is included because it is often requested. Also note that these sequences include the stop codon.  Note that as in the `AMRProt` file there are duplicated sequences (for fusion genes).
@@ -336,7 +336,7 @@ Fields in the defline are separated by '|' characters and are as follows:
 6. The parent node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
 7. Resistance mechanism type
-8. Protein name
+8. Protein name with ' ' replaced by '_'
 
 ## `AMR.LIB`
 HMM library in HMMER3 ASCII text format. Each model in the AMR.LIB has a format similar to the HMMs of Pfam (see http://pfam.xfam.org ).
