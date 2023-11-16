@@ -201,7 +201,7 @@ For information on which organisms our curators have specifically worked on and 
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            | Use for the [_A. baumannii-calcoaceticus_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=909768) |
 | Burkholderia_cepacia            | X                 |                            | Use for the [_Burkholderia cepacia_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=87882) |
-| Burkholderia_pseudomallei      | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
+| Burkholderia_pseudomallei       | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Citrobacter_freundii            | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
@@ -222,7 +222,9 @@ For information on which organisms our curators have specifically worked on and 
 | Streptococcus_agalactiae        | X                 |                            |               |
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
 | Streptococcus_pyogenes          | X                 |                            |               |
-| Vibrio_cholerae                 |                   | X                          |               |
+| Vibrio_cholerae                 | X                 | X                          |               |
+| Vibrio_fulfinicus               | X                 |                            |               |
+| Vibrio_parahaemolyticus         | X                 |                            |               |
 
 Note that variant detection for Streptococcus\_pneumoniae PBPs uses a new mechanism
 identifying divergent alleles. See [[Interpreting Results|Interpreting results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae]] for more

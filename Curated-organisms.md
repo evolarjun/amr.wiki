@@ -65,10 +65,10 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Streptococcus iniae            | X                   |                       |                 |                       |
  | Streptococcus pneumoniae       | X                   | X                     |                 |                       |
  | Streptococcus pyogenes         | X                   | X                     |                 |                       |
- | Vibrio cholerae                | X                   |                       |                 |                       |
+ | Vibrio cholerae                | X                   | X                     |                 |                       |
  | Vibrio harveyi                 | X                   |                       |                 |                       |
- | Vibrio parahaemolyticus        | X                   |                       |                 |                       |
- | Vibrio vulnificus              | X                   |                       |                 |                       |
+ | Vibrio parahaemolyticus        | X                   | X                     |                 |                       |
+ | Vibrio vulnificus              | X                   | X                     |                 |                       |
  | Yersinia enterocolitica        | X                   |                       | X               | X                     |
  | Yersinia pestis                | X                   |                       | X               |                       |
  | Yersinia ruckeri               | X                   |                       | X               |                       |
