@@ -223,7 +223,7 @@ For information on which organisms our curators have specifically worked on and 
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
 | Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 | X                 | X                          |               |
-| Vibrio_fulfinicus               | X                 |                            |               |
+| Vibrio_vulfinicus               | X                 |                            |               |
 | Vibrio_parahaemolyticus         | X                 |                            |               |
 
 Note that variant detection for Streptococcus\_pneumoniae PBPs uses a new mechanism
