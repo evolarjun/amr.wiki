@@ -304,9 +304,10 @@ Tab-delimited fields are as follows:
 FASTA formatted file containing curated Protein sequences along with the name
 of the gene/allele that we have assigned them. This FASTA file has a custom
 formatted defline with additional metadata used by AMRFinderPlus to name
-elements. Fusion proteins have two FASTA entries, one describing the activity
-of each component. Point mutation references may also be present in mutant
-forms to aid in blast-based detection of frame-shifts and mutations within one
+elements. Protein sequences are terminated with a "\*" character for the stop
+codon. Fusion proteins have two FASTA entries, one describing the activity of
+each component. Point mutation references may also be present in mutant forms
+to aid in blast-based detection of frame-shifts and mutations within one
 amino-acid of the amino- or carboxy-terminals. 
 
 Fields in the defline are separated by '|' characters and are as follows:
@@ -324,7 +325,15 @@ Fields in the defline are separated by '|' characters and are as follows:
 11. Protein name with ' ' replaced by '_'
 
 ## `AMR_CDS`
-FASTA formatted file containing coding sequences for curated Protein sequences along with the name of the gene/allele that they code for. This FASTA file has a custom formatted defline with additional metadata. Note that there is only one coding sequence included per protein in the database, and the coding sequence included here may not be a common one. This file is currently not used by AMRFinderPlus, but is included because it is often requested. Also note that these sequences include the stop codon.  Note that as in the `AMRProt` file there are duplicated sequences (for fusion genes).
+
+FASTA formatted file containing coding sequences for curated Protein sequences
+along with the name of the gene/allele that they code for. This FASTA file has
+a custom formatted defline with additional metadata. Note that there is only
+one coding sequence included per protein in the database, and the coding
+sequence included here may not be a common one. This file is currently not used
+by AMRFinderPlus, but is included because it is often requested. Also note that
+these sequences include the stop codon.  Note that as in the `AMRProt` file
+there are duplicated sequences (for fusion genes).
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI that this sequence codes for

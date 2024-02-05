@@ -20,12 +20,12 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Aeromonas veronii              | X                   |                       |                 |                       |
  | Bacillus cereus                | X                   |                       | X               |                       |
  | Bordetella pertussis           |                     |                       |                 |                       |
- | Burkholderia cepacia complex   | X                   | X                     |                 |                       |
- | Burkholderia pseudomallei group| X                   | X                     |                 |                       |
+ | Burkholderia cepacia complex   | X                   | X                     | X               |                       |
+ | Burkholderia pseudomallei group| X                   | X                     | X               |                       |
  | Campylobacter                  | X                   | X                     |                 | X                     |
  | Citrobacter freundii           | X                   | X                     |                 |                       |
  | Clostridioides difficile       | X                   | X                     | X               |                       |
- | Clostridium botulinum          | X                   |                       |                 |                       |
+ | Clostridium botulinum          | X                   |                       | X               |                       |
  | Clostridium perfringens        | X                   |                       | X               |                       |
  | Corynebacterium striatum       | X                   |                       |                 |                       |
  | Cronobacter                    | X                   |                       |                 |                       |
