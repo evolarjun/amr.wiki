@@ -7,7 +7,12 @@ phenotypically informative genes/point mutations for that organism. If there
 are important genes or point mutations we're missing please let us know by
 emailing us at pd-help@ncbi.nlm.nih.gov. See the [Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene) for the complete list
-of proteins and point mutations, and the [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm) for the HMMs in the latest database release.
+of proteins and point mutations, the [Reference HMM
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm) for the HMMs in the latest
+database release, and the [Reference Gene
+Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) for the
+naming hierarchy which includes the relationship between HMMs and gene
+sequences.
 
 Note that for AMRFinderPlus to identify mutational resistance (point mutations) the specific `--organism` option should be used. See the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option) for more information on how to use that.
 

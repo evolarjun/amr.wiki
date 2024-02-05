@@ -308,6 +308,7 @@ Parameters for the `--annotation_format` / `-a` are as follows:
 - `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
 - `patric` - Pathosystems Resource Integration Center <https://www.patricbrc.org> / BV-BRC <https://www.bv-brc.org>
 - `pgap` - NCBI Prokaryotic Genome Annotation Pipeline <https://www.ncbi.nlm.nih.gov/genome/annotation_prok>
+- `prodigal` - Prodigal Gene Prediction Software <https://github.com/hyattpd/Prodigal>
 - `prokka` - Prokka rapid prokaryotic genome annotation <https://github.com/tseemann/prokka>
 - `pseudomonasdb` - The Pseudomonas Genome Database <https://pseudomonas.com/>
 - `rast` - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
