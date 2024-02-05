@@ -196,7 +196,7 @@ that are affected by this option. A summary of what taxa have received specific 
 
 For information on which organisms our curators have specifically worked on and believe we have good coverage in the AMRFinderPlus database for see [[Curated Organisms]]
 
-
+<a name="organisms-table">
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            | Use for the [_A. baumannii-calcoaceticus_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=909768) |
