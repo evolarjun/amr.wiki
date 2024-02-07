@@ -322,7 +322,7 @@ Fields in the defline are separated by '|' characters and are as follows:
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
 9. Subclass
 10. Class
-11. Protein name with ' ' replaced by '_'
+11. Protein name with ' ' replaced by '\_'
 
 ## `AMR_CDS`
 
@@ -429,6 +429,14 @@ Fields are separated by tab characters and columns are as follows:
    subclass|Interpreting-results#class-and-subclass]]) for an explanation
 6. __mutated_protein_name__: The contents of the "Sequence name" column when
    this mutation is found
+
+## `AMR_DNA-<organism>
+
+FASTA formatted file containing DNA reference sequences for non-coding and RNA point mutations. This FASTA file has a custom formatted defline with additional metadata. This includes the accession for the source of the sequence and some naming information. Fields are separated by '@' symbols and are as follows.
+
+1. The nucleotide accession that this sequence was derived from
+2. The name of the gene or promoter region for the point mutation, ' ' is replaced with '\_'
+3. A colon (:) separated field with the gene symbol for the gene and the location within the sequence pointed at by the accession in the first field.
 
 ## `AMR_DNA-<organism>.tab`
 
