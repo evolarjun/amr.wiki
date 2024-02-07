@@ -432,7 +432,11 @@ Fields are separated by tab characters and columns are as follows:
 
 ## `AMR_DNA-<organism>`
 
-FASTA formatted file containing DNA reference sequences for non-coding and RNA point mutations. This FASTA file has a custom formatted defline with additional metadata. This includes the accession for the source of the sequence and some naming information. Fields are separated by '@' symbols and are as follows.
+FASTA formatted file containing DNA reference sequences for the point mutations
+in non-protein-coding genes or regions. This FASTA file has a custom formatted
+defline with additional metadata. This includes the accession for the source of
+the sequence and some naming information, and is the first column in `AMR_DNA-<organism>.tab file`. Fields are separated by '@' symbols
+and are as follows. 
 
 1. The nucleotide accession that this sequence was derived from
 2. The name of the gene or promoter region for the point mutation, ' ' is replaced with '\_'
@@ -444,7 +448,7 @@ This file contains DNA point-mutation information similar to `AMRProt-mutation.t
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
-1. __accession_version@gene_name:start-stop__: This is a compound '`:`'
+1. __accession_version@gene_name:start-stop__: This is a compound '`@` and `:`'
    separated field that indicates the reference sequence location within the
    reference accession 
    - __accession_version__: Accession number of the reference sequence 
