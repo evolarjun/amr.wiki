@@ -1,10 +1,8 @@
 # Installation
 
-AMRFinderPlus requires HMMER, BLAST+, Linux, and perl. We provide a [bioconda](https://bioconda.github.io/) package, Linux binaries, and the source code is available to compile AMRFinderPlus yourself though we haven't extensively tested compiling AMRFinderPlus on other systems and aren't supporting non-Linux systems at this time. 
+AMRFinderPlus requires HMMER, BLAST+, Linux, and perl. We provide a [bioconda](https://bioconda.github.io/) package, x86 Linux binaries, a docker image, and the source code is available to compile AMRFinderPlus yourself. In our experience it compiles well on x86 and ARM MacOS and Linux, but we haven't extensively tested compiling AMRFinderPlus on other systems. We aren't officially supporting non-x86 Linux systems at this time. 
 
 # How to install
-
-We distribute AMRFinderPlus, through **Bioconda**, as a **linux x86 binary**, as a **docker image**, and as **source code** through GitHub.
 
 ## Bioconda
 
