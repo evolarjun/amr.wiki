@@ -1,6 +1,6 @@
 Make sure `amrfinder` and the dependencies blast and HMMER are executable and in your path. If you installed via bioconda you may need to run:
 ```bash
-source ~/miniconda3/bin/activate
+source ~/miniconda3/bin/activate amrfinder
 ```
 Make sure you have the latest AMRFinder database files:
 ```bash
