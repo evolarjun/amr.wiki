@@ -7,41 +7,37 @@ Make sure you have the latest AMRFinder database files:
 amrfinder -u
 ```
 
-The [[bioconda installation|Install with bioconda]] doesn't yet include the test files, so you can use the following commands to download them:
+The [[bioconda installation|Install with bioconda]] doesn't yet include the test files, so if you need to you can use the following commands to download them:
 
 ```bash
-curl -O https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa \
-     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa \
-     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff \
-     -O https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected \
-     -O https://raw.githubusercontent.com/ncbi/amr/master/test_dna.expected \
-     -O https://raw.githubusercontent.com/ncbi/amr/master/test_prot.expected 
-
+    BASE_URL=https://raw.githubusercontent.com/ncbi/amr/master
+    curl --silent -L \
+       -O ${BASE_URL}/test_dna.fa \
+       -O ${BASE_URL}/test_prot.fa \
+       -O ${BASE_URL}/test_prot.gff \
+       -O ${BASE_URL}/test_both.expected \
+       -O ${BASE_URL}/test_dna.expected \
+       -O ${BASE_URL}/test_dna_mut_all.expected \
+       -O ${BASE_URL}/test_prot.expected \
+       -O ${BASE_URL}/test_amrfinder.sh
 ```
 
+Then to test the version of `amrfinder` that is in your `PATH` (e.g., installed with Bioconda) type
 
-Protein only search:
 ```bash
-amrfinder --plus -p test_prot.fa -g test_prot.gff -O Escherichia --print_node > test_prot.got
-diff test_prot.expected test_prot.got
-
+bash test_amrfinder.sh path
 ```
 
-Nucleotide only search:
+Or if you're in the source or binary directory you downloaded from github and want to test `./amrfinder` use:
 ```bash
-amrfinder --plus -n test_dna.fa -O Escherichia --print_node > test_dna.got
-diff test_dna.expected test_dna.got
-
+bash test_amrfinder.sh
 ```
 
-Full combined search:
-```bash
-amrfinder --plus -n test_dna.fa -p test_prot.fa -g test_prot.gff -O Escherichia --print_node > test_both.got
-diff test_both.expected test_both.got
+If the tests all pass the output will end with
 
 ```
-
-There should be no differences in output.
+Success!
+```
 
 ## Troubleshooting
 
