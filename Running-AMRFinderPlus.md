@@ -201,9 +201,11 @@ For information on which organisms our curators have specifically worked on and 
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            | Use for the [_A. baumannii-calcoaceticus_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=909768) |
 | Burkholderia_cepacia            | X                 |                            | Use for the [_Burkholderia cepacia_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=87882) |
+| Burkholderia_mallei             | X                 |                            |               |
 | Burkholderia_pseudomallei       | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Citrobacter_freundii            | X                 |                            |               |
+| Corynebacterium_diphtheriae.    | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
 | Enterobacter_cloacae            | X                 |                            |               |
 | Enterobacter_asburiae           | X                 |                            |               | 
