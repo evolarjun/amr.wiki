@@ -16,7 +16,7 @@ the latest AMR database. See [Software upgrades](https://github.com/ncbi/amr/wik
 
 - `--protein <protein_fasta>` or `-p <protein_fasta>` Protein FASTA file to search.
 
-- `--nucleotide <nucleotide_fasta>` or `-n <nucleotide_fasta>` Nucleotide FASTA file to search.
+- `--nucleotide <nucleotide_fasta>` or `-n <nucleotide_fasta>` Assembled nucleotide FASTA file to search.
 
 - `--gff <gff_file>` or `-g <gff_file>` GFF file to give sequence coordinates for
 proteins listed in `-p <protein_fasta>`. Required for combined searches of
