@@ -44,7 +44,7 @@ source ~/miniconda3/bin/activate
 Install AMRFinder and all of the prerequisites in a new environment. 
 
 ```bash
-conda create -y -c conda-forge -c bioconda -n amrfinder ncbi-amrfinderplus
+conda create -y -c conda-forge -c bioconda -n amrfinder --strict-channel-priority ncbi-amrfinderplus
 ```
 
 # What next?
@@ -67,10 +67,10 @@ See [[Test your installation]] for testing instructions
 ## To update your installation
 
 ```bash
-conda update -y -c conda-forge -c bioconda ncbi-amrfinderplus
+conda update -y -c conda-forge -c bioconda --strict-channel-priority ncbi-amrfinderplus
 ```
 
 ## Email
 
-If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov and we'll do what we can to help.
+If you are still having trouble installing AMRFinderPlus or have any questions [open an issue](https://github.com/ncbi/amr/issues) or let us know by emailing us at pd-help@ncbi.nlm.nih.gov and we'll do what we can to help.
 
