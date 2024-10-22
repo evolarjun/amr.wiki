@@ -2,23 +2,23 @@ See [[Test your installation]] for some basic examples of expected input and exp
 
 # Usage:
 
-`amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`
+`amrfinder (-p <protein_fasta> | -n <nucleotide_fasta) [options]`<br />
+`amrfinder -u`
 
 The only required arguments are either `-p <protein_fasta>` for proteins or `-n
-<nucleotide_fasta>` for nucleotides. We also provide an automatic update
-mechanism to update the code and database by using `-u`. This will update to
-the latest AMR database, as well as any code changes in AMRFinderPlus. Use
-'`--help`' to see the complete set of options and flags.
+<nucleotide_fasta>` for assembled nucleotide sequence. We also provide an automatic update
+mechanism to update the database by using `-u`. This will update to
+the latest AMR database. See [Software upgrades](https://github.com/ncbi/amr/wiki/Upgrading#software-upgrades) for information about updating the software. Use '`--help`' to see the complete set of options and flags.
 
 ## Options:
 
 ### Commonly used options:
 
-`-p <protein_fasta>` or `--protein <protein_fasta>` Protein FASTA file to search.
+- `--protein <protein_fasta>` or `-p <protein_fasta>` Protein FASTA file to search.
 
-`-n <nucleotide_fasta>` or `--nucleotide <nucleotide_fasta>` Nucleotide FASTA file to search.
+- `--nucleotide <nucleotide_fasta>` or `-n <nucleotide_fasta>` Assembled nucleotide FASTA file to search. When running in combined mode (ie. using `-n`, `-p`, and `-g` options) this should be the genomic sequence, not the cut out coding sequence.
 
-`-g <gff_file>` or `--gff <gff_file>` GFF file to give sequence coordinates for
+- `--gff <gff_file>` or `-g <gff_file>` GFF file to give sequence coordinates for
 proteins listed in `-p <protein_fasta>`. Required for combined searches of
 protein and nucleotide. The value of the 'Name=' variable in the 9th field in
 the GFF must match the identifier in the protein FASTA file (everything between
@@ -29,54 +29,72 @@ whitespace character on the defline). To interpret the output of
 [external PGAP](https://github.com/ncbi/pgap) annotations use the `--pgap`
 option.
 
-`-O <organism>` or `--organism <organism>` Taxon used for screening known
+- `--organism <organism>` or `-O <organism>` Taxon used for screening known
 resistance causing point mutations and blacklisting of common, non-informative
 genes. `amrfinder -l` will list the possible values for this option. Note that
 rRNA mutations will not be screened if only a protein file is provided. To
 screen known Shigella mutations use Escherichia as the organism. See [Organism
 option](#--organism-option) below for more details.
+
+- `--list_organisms` or `-l` Print the list of all possible taxonomy groups used
+with the `-O/--organism` option.
  
-`-u` or `--update` Download the latest version of the AMRFinderPlus database to
+- `--update` or `-u` Download the latest version of the AMRFinderPlus database to
 the default location (location of the AMRFinderPlus binaries/data). Creates a
 directory under `data` in the format `YYYY-MM-DD.<version>` (e.g.,
 `2019-03-06.1`). Will not overwrite an existing directory. Use `--force_update`
 to overwrite the existing directory with a new download.
 
-`-U` or `--force_update` Download the latest version of the AMRFinderPlus
+- `--force_update` or `-U`  Download the latest version of the AMRFinderPlus
 database to the default location. Creates a directory under `data` in the
 format `YYYY-MM-DD.<version>` (e.g., `2019-03-06.1`), and overwrites an
 existing directory.
 
-`-l` or `--list_organisms` Print the list of all possible taxonomy groups used
-with the `-O/--organism` option.
+- <a name="option--plus">`--plus` Provide results from "Plus" genes such as virulence factors,
+stress-response genes, etc. See [AMRFinderPlus
+database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for details.
 
-<a name="option--plus">
-`--plus` Provide results from "Plus" genes such as virulence factors,
-stress-response genes, etc. See [[AMRFinderPlus
-database|AMRFinderPlus-database#types-of-proteins-covered]] for details.
+- `--database_version` or `-V` Print out complete version information of both the database
+and software.
 
 ## Less frequently used options:
 
-`--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
+- `--annotation_format <format>` or `-a <format>` read non-standard format to
+determine GFF entry association with protein and nucleotide FASTA entries. This
+option is experimental at this time; please report issues to
+pd-help@ncbi.nlm.nih.gov.  In addition to the default which works with GenBank
+and RefSeq files and is described in the section [Input file
+formats](#input-file-formats) the following options are available. See [Input file
+formats](#input-file-formats) for more details.
+    -  `genbank` - GenBank (default)
+    -  `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+  plasmids
+    -  `microscope` - Microbial Genome Annotation & Analysis Platform 
+    -  `patric` - Pathosystems Resource Integration Center / BV-BRC
+    -  `pgap` - NCBI Prokaryotic Genome Annotation Pipeline
+    -  `prokka` - Prokka rapid prokaryotic genome annotation
+    -  `pseudomonasdb` - The Pseudomonas Genome Database
+    -  `rast` - Rapid Annotation using Subsystem Technology
+
+- `--blast_bin <directory>` Directory to search for 3rd party binaries (blast and
 hmmer) if not in the path.
 
-`-d <database_dir>` or `--database <database_dir>` Use an alternate database
+- `--database <database_dir>` or `-d <database_dir>` Use an alternate database
 directory. This can be useful if you want to run an analysis with a database
 version that is not the latest. This should point to the directory containing
 the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-`-V` or `--database_version` Print out complete version information of both the database
-and software.
+- `--print_node` <a name="option--print_node"></a> Add an additional "Hierarchy node" column to the output with the node identifier used for naming this hit in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
 
-`--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
+- `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
 cores on the running host may cause `blastp` to fail. Using more than 4 threads
 may speed up searches with nucleotide sequences, but will have little effect if
 only protein is used as the input.
 
-`--mutation_all <point_mut_report>` Report genotypes at all locations screened
+- `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
 mutations that were the sensitive variant and the point mutations that could
 not be called because the sequence was not found. This file will contain all
@@ -89,64 +107,66 @@ sites have gene symbols that match the
 [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) 
 standardized nomenclature for point mutations.
 
-`--name <identifier>` Prepend a column containing an identifier for this run of 
+- `--name <identifier>` Prepend a column containing an identifier for this run of 
 AMRFinderPlus. For example this can be used to add a sample name column to the 
 AMRFinderPlus results.
 
-`--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
+- `--nucleotide_output <nucleotide.fasta>` Print a FASTA file of just the regions
 of the `--nucleotide <input.fa>` that were identified by AMRFinderPlus. This
 will include the entire region that aligns to the references for point
 mutations. 
 
-`--nucleotide_flank5_output <nucleotide.fasta>` FASTA file of the regions of
+- `--nucleotide_flank5_output <nucleotide.fasta>` FASTA file of the regions of
 the `--nucleotide <input.fa>` that were identified by AMRFinderPlus plus
 `--nucleotide_flank5_size` additional nucleotides in the 5' direction, this
 will include the entire region that aligns to the references for point
 mutations plus the additional flank. 
 
-`--nucleotide_flank5_size <num_bases>` The number of additional bases in the 5'
+- `--nucleotide_flank5_size <num_bases>` The number of additional bases in the 5'
 direction to add to the element sequence in the `--nucleotide_flank5_output`
 direction.
 
-`-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
+- `-o <output_file>` Print AMRFinderPlus output to a file instead of standard out.
 
-`--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
+- `--protein_output <protein.fasta>` Print FASTA file of Proteins identified by
 AMRFinderPlus in the `--protein <input.fa>` file. Only selects from the
 proteins provided on input, AMRFinderPlus will not do a translation of hits
 identified from nucleotide sequence. 
 
-`-q` suppress the printing of status messages to standard error while AMRFinderPlus
+- `-q` suppress the printing of status messages to standard error while AMRFinderPlus
 is running. Error messages will still be printed.
 
-`--report_all_equal` Report all equally scoring BLAST and HMM matches. This
+- `--report_all_equal` Report all equally scoring BLAST and HMM matches. This
 will report multiple lines for a single element if there are multiple reference
 proteins that have the same score. On those lines the fields _Accession of
 closest sequence_ and _Name of closest sequence_ will be different showing each
 of the database proteins that are equally close to the query sequence.
 
-`-i <0-1>` or `--ident_min <0-1>` Minimum identity for a blast-based hit hit
-(Methods BLAST or PARTIAL). -1 means use a curated threshold if it exists and
-0.9 otherwise. Setting this value to something other than -1 will override any
-curated similarity cutoffs.
+- `--ident_min <0-1>` or `-i <0-1>` Minimum identity for a blast-based hit hit
+(Methods BLAST or PARTIAL). -1 means use the curated threshold if it exists and
+0.9 otherwise. Setting this value to something other than -1 will override
+curated similarity cutoffs. We only recommend using this option if you have a 
+specific reason; don't make our curators sad by throwing away some of their 
+hard work.
 
-`-c <0-1>` or `--coverage_min <0-1>` Minimum proportion of reference gene
-covered for a BLAST-based hit (Methods BLAST or PARTIAL). 
+- `--coverage_min <0-1>` or `-c <0-1>` Minimum proportion of reference gene
+covered for a BLAST-based hit (Methods BLAST or PARTIAL). Default value is 0.5
 
-`-t <1-33>` or `--translation_table <1-33>` Number from 1 to 33 to represent
+- `--translation_table <1-33>` or `-t <1-33>` Number from 1 to 33 to represent
 the translation table used for BLASTX. Default is 11. See [Translation table
 description](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi) for
 a description of the available tables.
 
-`--pgap` Alters the GFF and FASTA file handling to correctly interpret the
+- `--pgap` Alters the GFF and FASTA file handling to correctly interpret the
 output of the pgap pipeline. Note that you should use the `annot.fna` file in
 the pgap output directory as the argument to the `-n/--nucleotide` option.
 
-`--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
+- `--gpipe_org` Use Pathogen Detection taxgroup names as arguments to the --organism option
 
-`--parm <parameter string>` Pass additional parameters to amr_report. This is
+- `--parm <parameter string>` Pass additional parameters to amr_report. This is
 mostly used for development and debugging.
 
-`--debug` Perform some additional integrity checks. May be useful for
+- `--debug` Perform some additional integrity checks. May be useful for
 debugging, but not intended for public use.
 
 ## `--organism` option
@@ -170,30 +190,45 @@ the [point
 mutations](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/whitelisted_taxa:*)
 and [blacklisted
 genes](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/blacklisted_taxa:*)
-that are affected by this option.
+that are affected by this option. A summary of what taxa have received specific attention from curators and where the AMRFinderPlus database has coverage for point mutations, virulence genes, and stress response genes is on the [Curated organisms](Curated-organisms) page.
 
 
+For information on which organisms our curators have specifically worked on and believe we have good coverage in the AMRFinderPlus database for see [[Curated Organisms]]
+
+<a name="organisms-table">
 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
-| Acinetobacter_baumannii         | X                 |                            | Use for the _A. baumannii-calcoaceticus_ species complex              |
+| Acinetobacter_baumannii         | X                 |                            | Use for the [_A. baumannii-calcoaceticus_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=909768) |
+| Burkholderia_cepacia            | X                 |                            | Use for the [_Burkholderia cepacia_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=87882) |
+| Burkholderia_mallei             | X                 |                            |               |
+| Burkholderia_pseudomallei       | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
+| Citrobacter_freundii            | X                 |                            |               |
+| Corynebacterium_diphtheriae.    | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
+| Enterobacter_cloacae            | X                 |                            |               |
+| Enterobacter_asburiae           | X                 |                            |               | 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_ |
-| Klebsiella                      | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ and not _K. oxytoca_              |
-| Neisseria                       | X                 |                            | Point mutations have been vetted only for _N. gonorrhea_ and _N. meningitidis_ |
+| Klebsiella_oxytoca              | X                 | X                          |   |
+| Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_             |
+| Neisseria_gonorrhoeae           | X                 |                            |               |
+| Neisseria_meningitidis          | X                 |                            |               |
 | Pseudomonas_aeruginosa          | X                 |                            |               |
 | Salmonella                      | X                 | X                          |               |
+| Serratia_marcescens             | X                 |                            |               |
 | Staphylococcus_aureus           | X                 |                            |               |
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
 | Streptococcus_pyogenes          | X                 |                            |               |
-| Vibrio_cholerae                 |                   | X                          |               |
+| Vibrio_cholerae                 | X                 | X                          |               |
+| Vibrio_vulnificus               | X                 |                            |               |
+| Vibrio_parahaemolyticus         | X                 |                            |               |
 
-Note that variant detection for Streptococcus\_pneumoniae uses a new mechanism
+Note that variant detection for Streptococcus\_pneumoniae PBPs uses a new mechanism
 identifying divergent alleles. See [[Interpreting Results|Interpreting results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae]] for more
 information.
 
@@ -208,7 +243,7 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
     # print a list of command-line options
     amrfinder --help
     
-    # Download the latest AMRFinder plus database
+    # Download the latest AMRFinderPlus database
     amrfinder -u
     
     # Protein AMRFinder with no genomic coordinates
@@ -226,13 +261,85 @@ These examples use the test files [test_prot.gff](https://raw.githubusercontent.
     # Full AMRFinderPlus search combining results
     amrfinder -p test_prot.fa -g test_prot.gff -n test_dna.fa -O Escherichia --plus
 
+# Accessory programs for non-standard database issues
+
+AMRFinderPlus includes a couple of programs to assist with non-standard scenarios for database updates.
+
+[`amrfinder_update`](amrfinder_update) downloads and indexes the latest database version to a custom location.
+
+[`amrfinder_index`](amrfinder_index) will run the commands to generate the BLAST and HMMER databases from the distributed AMRFinderPlus database files. This indexing is automatic when running `amrfinder -u` or `amrfinder_update`.
+
 
 # Input file formats
 
-#### `-g <gff_file>` 
+There are three possible input files to AMRFinderPlus, the `--protein` FASTA
+file, the `--nucleotide` FASTA file, and the `--gff` file to tie them together.
+Any of these files will be automatically decompressed with `gunzip` if their
+filename ends in `.gz`; automatic handling of gzipped input files requires the
+command `gunzip` to be in your path.
 
-GFF files are used to get sequence coordinates for AMRFinder hits from protein
-sequence. __The value of the 'Name=' variable in the 9th field in the GFF must
+Note that AMRFinderPlus does not support unicode (UTF-8), however as of version
+3.11.14 it should ignore unicode characters that don't start contain bytes
+between 0x00 and 0x1F.
+
+When run in the most sensitive and accurate "combined" mode AMRFinderPlus needs
+a way to relate the results from the protein FASTA file and the nucleotide
+FASTA file together and it uses the `--gff` file to do that. Unfortunately
+there isn't a standard for relating the entries of the FASTA files with the GFF
+file.  By default AMRFinderPlus reads the format of files downloaded from
+GenBank/RefSeq. The `--annotation_format` option added to version 3.10.38 adds
+automated parsing of the output files of different annotation engines. 
+
+### The `--annotation_format <format>` option
+
+This option allows AMRFinderPlus to parse and associate entries in GFF files
+with protein and nucleotide FASTA files in the data coming out of other
+annotation systems and databases. This feature is a bit experimental as we do
+not have extensive experience with many of these data sources, so please report
+any issues to pd-help@ncbi.nlm.nih.gov or as [GitHub
+issues](https://github.com/ncbi/amr/issues). The default behavior is described
+under the [`-g <gff_file>`](#-g-gff_file) section below. 
+
+Parameters for the `--annotation_format` / `-a` are as follows:
+
+- `genbank` - Files downloaded from NCBI GenBank or RefSeq (default), rules are somewhat complicated by need to handle various NCBI-produced formats
+- `standard` - Default behavior follows [the rules below](#--annotation_format-standard) to parse files downloaded from NCBI databases
+- `bakta` - Bakta: rapid & standardized annotation of bacterial genomes, MAGs &
+  plasmids <https://github.com/oschwengers/bakta>
+- `microscope` - Microbial Genome Annotation & Analysis Platform <https://mage.genoscope.cns.fr/microscope>
+- `patric` - Pathosystems Resource Integration Center <https://www.patricbrc.org> / BV-BRC <https://www.bv-brc.org>
+- `pgap` - NCBI Prokaryotic Genome Annotation Pipeline <https://www.ncbi.nlm.nih.gov/genome/annotation_prok>
+- `prodigal` - Prodigal Gene Prediction Software <https://github.com/hyattpd/Prodigal>
+- `prokka` - Prokka rapid prokaryotic genome annotation <https://github.com/tseemann/prokka>
+- `pseudomonasdb` - The Pseudomonas Genome Database <https://pseudomonas.com/>
+- `rast` - Rapid Annotation using Subsystem Technology <http://RAST.nmpdr.org>
+
+### `-g <gff_file>` 
+
+GFF files are used to get sequence coordinates for AMRFinderPlus hits from protein
+sequence and associate them with hits on nucleotide sequence. Use the [`--annotation_format` option described above](#the---annotation_format-format-option) for some common data sources. 
+
+The defaults will correctly parse input files downloaded from NCBI resources such as GenBank and RefSeq (`--annotation_format genbank`). This parsing is very similar to the "Standard behavior" described below except that `locus_tag=<protein accession>` and `<project>:<accession>` formats are handled in deflines and GFF files.
+
+Note that in GFF files some characters in identifiers need to be escaped using URL-style escapes:
+
+- \# (comment start)
+- tab (%09)
+- newline (%0A)
+- carriage return (%0D)
+- % percent (%25)
+- control characters (%00 through %1F, %7F)
+- ; semicolon (%3B)
+- = equals (%3D)
+- & ampersand (%26)
+- , comma (%2C)
+
+In addition quotes and tick-marks are trimmed, and for the default `--annotation_format genbank` the ":" character should be avoided or escaped because it is used in some NCBI formats.
+
+#### `--annotation_format standard`
+
+This is enabled by the `--annotation_format standard` option and is very similar to `--annotation_format genbank`.  
+__The value of the 'Name=' variable in the 9th field in the GFF must
 match the identifier in the protein FASTA file__ (everything between the '>'
 and the first whitespace character on the defline). The first column of the GFF
 must be the nucleotide sequence identifier in the nucleotide_fasta if provided
@@ -243,9 +350,11 @@ See
 and
 [test_dna.fa](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)
 for a simple example. See [[Test your installation]] for how to run the
-examples. See [Using PROKKA or RAST GFF files with AMRFinderPlus](https://github.com/ncbi/amr/wiki/Tips-and-tricks#using-prokka-or-RAST-gff-files-with-amrfinderplus) on the [[Tips and Tricks]] page to see commands to convert those GFF files for AMRFinderPlus use.
+examples.  
 
-Simple example below (These were taken from [test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff). See those files to see how the identifiers line up):
+Simple example below (These were taken from
+[test_prot.gff](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff).
+See those files to see how the identifiers line up):
 
 ```
 contig09	.	gene	1	675	.	-	.	Name=aph3pp-Ib_partial_5p_neg
@@ -257,22 +366,42 @@ Matching deflines from assembly:
 >contig09 >case4_case6_sul2_aph3pp-Ib Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527 (reverse comp'd)
 >contig11 blaTEM divergent, with internal stop codon
 ```
-Matching protien deflines:
+Matching protein deflines:
 ```
 >aph3pp-Ib_partial_5p_neg  NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1527  704-137
 >sul2_partial_3p_neg   NZ_QKNQ01000001.1 Providencia rettgeri strain Pret_2032, whole genome shotgun sequence  2160922-2162737  150-1377  2-667
 >blaTEM-internal_stop
 ```
 
+Some annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading. The [`--annotation_format` option described above](#the---annotation_format-format-option) will automatically handle most of them, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [GitHub issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. 
 
-Many annotation pipelines will produce annotation files that AMRFinderPlus will have trouble reading, but it it usually a simple matter to convert them to an appropriate format. If you are having trouble email us at pd-help@ncbi.nlm.nih.gov (or open a [github issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF files you are trying to use and we should be able to help. For Prokka or RAST generated GFFs see [Using Prokka or RAST GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-or-rastgff-files-with-amrfinderplus) on our [[Tips and Tricks]] page.
 
-#### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
-FASTA files are in a fairly standard format: Lines beginning with '>' are considered deflines, and sequence identifiers are
-the first non-whitespace characters on the defline. Sequence identifiers are what is reported AMRFinder output Example FASTA files:
+### `-p <protein_fasta>` and `-n <nucleotide_fasta>`
+
+FASTA files are in a fairly standard format: Lines beginning with '>' are
+considered deflines, and sequence identifiers are the first non-whitespace
+characters on the defline. Sequence identifiers are what is reported AMRFinderPlus
+output Example FASTA files:
 [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa)
 and
-[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa). The sequence identifiers must match  the GFF file to use combined searches or add genomic coordinates to protein searches (see above).
+[`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa).
+The sequence identifiers must match  the GFF file to use combined searches or
+add genomic coordinates to protein searches (see above).
+
+Because of some strange handling by BLAST the following additional requirements must be met for the FASTA sequence identifiers for the `-n <nucleotide_fasta>` file:
+
+'makeblastdb' truncates and/or alters sequence identifiers with the following characteristics. Now nucleotide FASTA identifiers (characters after '>' and before the first whitespace) with any of the following will cause `amrfinder` to exit with an error message.
+
+   - FASTA identifier starts with '?'
+   - FASTA identifier contains the two character sequence ',,' or '\t' (the character '\\' followed by the character 't')
+   - FASTA identifier ends with ';' '~' ',' or '.'
+
+If you're having trouble with the input file formats see the
+[`--annotation_format` option described
+above](#the---annotation_format-format-option) or email us at
+pd-help@ncbi.nlm.nih.gov (or open a [github
+issue](https://github.com/ncbi/amr/issues))  with examples of the FASTA and GFF
+files you are trying to use and we should be able to help.
 
 # Output format
 
@@ -280,7 +409,7 @@ AMRFinder output is in tab-delimited format (.tsv). The output format depends
 on the options `-p`, `-n`, and `-g`. Protein searches with gff files (`-p <file.fa> -g <file.gff>` and translated dna searches (`-n <file.fa>`) will  
 include the `Contig id`, `start`, and `stop` columns. 
 
-### Sample AMRFinder report:
+### Sample AMRFinderPlus report:
 
 `amrfinder -p ` [`test_prot.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.fa) ` -g ` [`test_prot.gff`](https://raw.githubusercontent.com/ncbi/amr/master/test_prot.gff) ` -n ` [`test_dna.fa`](https://raw.githubusercontent.com/ncbi/amr/master/test_dna.fa)` -O Campylobacter`
 
@@ -308,18 +437,18 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 
 ### Fields:
 
-- Protein Identifier - This is from the FASTA defline for the protein or DNA sequence.
-- Contig id - (optional) Contig name.
-- Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
-- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
-- Gene symbol - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
-- Sequence name - Full-text name for the protein, RNA, or point mutation.
-- Scope - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
-- Element type - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
-- Element subtype - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
-- Class - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
-- Subclass - If more specificity about drugs within the drug class is known it is elaborated here. 
-- Method - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
+- __Protein Identifier__ - This is from the FASTA defline for the protein or DNA sequence.
+- __Contig id__ - (optional) Contig name.
+- __Start__ - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
+- __Stop__ - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
+- __Gene symbol__ - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_"
+- __Sequence name__ - Full-text name for the protein, RNA, or point mutation.
+- __Scope__ - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
+- __Element type__ - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
+- __Element subtype__ - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
+- __Class__ - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
+- __Subclass__ - If more specificity about drugs within the drug class is known it is elaborated here. 
+- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
   - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinderPlus database.
   - EXACT - 100% sequence match over 100% of length to a protein in the database that is not a named allele.
   - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinderPlus database.
@@ -328,15 +457,16 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
   - HMM - HMM was hit above the cutoff, but there was not a BLAST hit that met standards for BLAST or PARTIAL. This does not have a suffix because only protein sequences are searched by HMM. 
   - INTERNAL_STOP - Translated blast reveals a stop codon that occurred before the end of the protein. This can only be assessed if the `-n <nucleotide_fasta>` option is used.
   - POINT - Point mutation identified by blast.  
-- Target length - The length of the query protein or gene. The length will be in amino-acids if the reference sequence is a protein, but nucleotide if the reference sequence is nucleotide.
-- Reference sequence length - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA.
-- % Coverage of reference sequence - % of reference covered by blast hit if a blast alignment was detected, otherwise NA.
-- % Identity to reference sequence - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA.
-- Alignment length - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference if a blast alignment was detected, otherwise NA.
-- Accession of closest protein - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
-- Name of closest protein - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
-- HMM id - Accession for the HMM, NA if none.
-- HMM description - The family name associated with the HMM, NA if none.
+- __Target length__ - The length of the query protein or gene. The length will be in amino-acids if the reference sequence is a protein, but nucleotide if the reference sequence is nucleotide.
+- __Reference sequence length__ - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA.
+- __% Coverage of reference sequence__ - % of reference covered by blast hit if a blast alignment was detected, otherwise NA.
+- __% Identity to reference sequence__ - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA.
+- __Alignment length__ - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference if a blast alignment was detected, otherwise NA.
+- __Accession of closest protein__ - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
+- __Name of closest protein__ - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
+- __HMM id__ - Accession for the HMM, NA if none.
+- __HMM description__ - The family name associated with the HMM, NA if none.
+- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Only appears when the `--print_node` option is used.
 
 ## Common errors and what they mean
 
@@ -350,10 +480,7 @@ To automatically combine overlapping results from protein and nucleotide searche
 AMRFinderPlus does not have the concept of circular contigs, so genes that cross the break in circular contigs may be detected only as fragments. By default AMRFinderPlus has a length cutoff of 50% of the full gene length, so one side or the other should be detected at least as a partial_contig_end or blast hit. Depending on the annotation system proteins may be annotated crossing the contig boundary in circular contigs (NCBI's PGAP does this). These full-length proteins will be analyzed by AMRFinderPlus. Note that the stop coordinate in this case will extend past the contig boundary as described by the [GFF specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md).
 
 #### GFF file formats are not all standard
-GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See the [section on GFF file format](Running-AMRFinderPlus#-g-gff_file) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
-
-#### Prokka GFF files incompatible
-Using GFF files output from [Prokka](https://github.com/tseemann/prokka) will not work by default. See [Using Prokka GFF files with AMRFinderPlus](Tips-and-tricks#using-prokka-gff-files-with-amrfinderplus) for a Perl one-liner to convert Prokka GFFs to GFFs compatible with AMRFinderPlus.
+GFF files are used to identify coordinates for protein sequences, but the association between the identifiers in the GFF and FASTA files is not part of the standard. See [Input file formats](#input-file-formats) for details of how AMRFinderPlus associates FASTA file entries with GFF file entries. If you have issues getting your GFF files to work please file an issue or email us at pd-help@ncbi.nlm.nih.gov including the files you are trying to use. 
 
 If you find bugs or have other questions/comments please email
 us at pd-help@ncbi.nlm.nih.gov or Create a [GitHub issue](https://github.com/ncbi/amr/issues).

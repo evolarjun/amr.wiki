@@ -1,14 +1,22 @@
 # NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus)
 
-## Overview for AMRFinderPlus 3.10
+[![Latest AMRFinderPlus version](https://img.shields.io/github/v/release/ncbi/amr)](https://github.com/ncbi/amr/releases/latest) [![Latest Anaconda version](https://img.shields.io/conda/vn/bioconda/ncbi-amrfinderplus)](https://anaconda.org/bioconda/ncbi-amrfinderplus) [![Latest DockerHub version](https://img.shields.io/docker/v/ncbi/amr/latest?label=docker%20hub)](https://hub.docker.com/r/ncbi/amr)
+<!-- See https://github.com/badges/shields -->
 
-This software and the accompanying database identify acquired
-antimicrobial resistance genes in bacterial protein and/or assembled nucleotide
-sequences as well as known resistance-associated point mutations for several taxa. With AMRFinderPlus
-we added select members of additional classes of genes such as virulence
-factors, biocide, heat, acid, and metal resistance genes.
+## Overview for AMRFinderPlus 3.11 
 
-By default the results returned by AMRFinderPlus will be similar to those returned by the original AMRFinder and include antimicrobial resistance genes of known function.  Use the [--plus option](Running-AMRFinderPlus#option--plus) to include results that include additional classes of genes like virulence factors, biocide, heat, acid, and metal resistance genes.
+This software and the accompanying database identify acquired antimicrobial
+resistance genes in bacterial protein and/or assembled nucleotide sequences as
+well as known resistance-associated point mutations for several taxa. With
+AMRFinderPlus we added select members of additional classes of genes such as
+virulence factors, biocide, heat, acid, and metal resistance genes. 
+
+Note that AMRFinderPlus reports gene and point mutation presence/absence; it
+does not infer phenotypic resistance. Many of the resistance genes detected by
+AMRFinderPlus may not be relevant for clinical management or antimicrobial
+surveillance. See the [Note regarding Genotype vs.
+Phenotype](Interpreting-results#note-regarding-genotype-vs-phenotype) for more
+information.
 
 Run amrfinder -u to get the most
 recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.
@@ -77,14 +85,17 @@ searches, etc.
 
 # Related Resources
 
-- [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) - 
+
+ - [Pathogen Detection AMR resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
 The Pathogen Detection team at NCBI has a page describing the [AMR
-Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide.
-- [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
+Resources](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/resources/) we provide and [Help docs regarding those resources](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#amr).
+- Browse the AMRFinderPlus database on the web
+    - [Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) -
 Proteins used by AMRFinderPlus in table form with query, filtering, and additional metadata. This information is also included in 
 a tab-delimited file [Reference Gene Catalog on FTP](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/Data/latest).
-- [Pathogen Detection Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/hmm/) - HMMs used by AMRFinderPlus in table form with query, filtering, and additional metadata
-- [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 600,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
+    - [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) - The hierarchical organization of genes and HMMs used by our curators and AMRFinderPlus to allow accurate naming of genes.
+    - [Pathogen Detection Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/hmm/) - HMMs used by AMRFinderPlus in table form with query, filtering, and additional metadata
+- [Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/) - NCBI runs AMRFinderPlus on all microbial genome assemblies in the Pathogen Detection system (over 1,500,000 isolate assemblies).  Gene symbols from AMRFinderPlus runs, along with other metadata for the isolates are visible in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/search/)
 - [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/) - Detailed AMRFinderPlus results for individual elements, links to sequence, and additional metadata are included in the [Pathogen Detection Microbial Browser for Identification of Genetic and Genomic Elements (MicroBIGG-E)](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/microbigge/)
 
 # amrfinder-announce mailing list
@@ -105,6 +116,10 @@ See [[Version 1 documentation|v1 Home]] for the old AMRFinder version 1 software
 # Publication
 
 See our our [AMRFinderPlus paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/) for more details.
+
+## How to cite
+
+To make your methods repeatable you should state both the version of the software and the version of the database that you used in your work. For example: "We used AMRFinderPlus version 3.11.11 with database version 2023-04-17.1 to identify antimicrobial resistance genes and point mutations in the assemblies (Feldgarden et al. 2021)."
 
 ### Citation
 

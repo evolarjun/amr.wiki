@@ -26,8 +26,8 @@ searches are run.
 BLASTP is run with the `-evalue 1e-20 -comp_based_stats 0` 
 options against the AMR gene database described above.  Exact BLAST matches
 over the full length of the reference protein are reported. If there is no
-exact match, then the following rules are applied unless overridden by
-a curated blast cutoff: Matches with < 90% identity or with < 50% coverage of
+exact match, then the following default rules are applied *unless overridden by
+a curated blast cutoff*: Matches with < 90% identity or with < 50% coverage of
 the protein are dropped. If the hit is to a fusion protein than at least 90% of
 the protein must be covered. Curated blast cutoffs override these defaults.
 A BLAST match to a reference protein is removed if it is covered by another

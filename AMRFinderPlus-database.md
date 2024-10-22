@@ -1,10 +1,10 @@
 # Introduction
 
-This database derives from the [Pathogen Detection Reference Gene
+This database is derived from the [Pathogen Detection Reference Gene
 Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/), [Pathogen Detection Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/), and [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm/) and is used
 by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
-browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) as well as the
+browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) and [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/microbigge) as well as the
 command-line version of [[AMRFinderPlus|home]]. The 'core' subset version focuses
 on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa.
 
@@ -240,18 +240,17 @@ Tab-delimited fields are as follows:
 ## `ReferenceGeneHierarchy.txt`
 
 This is the data behind the [Reference Gene
-Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/). 
-The
-Reference Gene Hierarchy is the arrangement of genes,
-families, and upstream nodes that our curators use to organize and relate the
-genes and HMMs in the Pathogen Detection Reference Gene Catalog, Pathogen
-Detection Reference HMM Catalog. This hierarchy drives the gene idenfication
-and naming algorithm of AMRFinderPlus.
+Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/).  The
+Reference Gene Hierarchy is the arrangement of genes, families, and upstream
+nodes that our curators use to organize and relate the genes and HMMs in the
+Pathogen Detection Reference Gene Catalog, Pathogen Detection Reference HMM
+Catalog. This hierarchy drives the gene idenfication and naming algorithm of
+AMRFinderPlus.
 
 Tab-delimited fields are as follows:
 
-1. __node_id__: Unique identifier for this node. This is not a gene symbol,
-   but a helpful shorthand to keep track of the contents of the node. These are
+1. __node_id__: Unique identifier for this node. This is not a gene symbol, but
+   a helpful shorthand to keep track of the contents of the node. These are
    created for the utility and convenience of curators and we make no
    guarantees that these will persist in content or meaning.
 2. __parent_node_id__: Identifier for the parent node.
@@ -259,9 +258,9 @@ Tab-delimited fields are as follows:
    sequence matching at this node and not one more specific.
 4. __num_prots__: The number of proteins assigned to this node or below.
 5. __hmm_acc__: Accession for the HMM assigned to this node (if any)
-6. __prot_acc__: For allelic nodes the accession of the protein at that
-   allele. Multiple proteins can exist at nodes that are non-alleleic, and
-   those can be seen by going to that node in the ReferenceGeneCatalog.txt
+6. __prot_acc__: For allelic nodes the accession of the protein at that allele.
+   Multiple proteins can exist at nodes that are non-alleleic, and those can be
+   seen by going to that node in the ReferenceGeneCatalog.txt
 7. __scope__: The data subset to which this row belongs. It will either be
    'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
    (genes related to biocide and stress resistance, general efflux, virulence,
@@ -272,9 +271,9 @@ Tab-delimited fields are as follows:
    relevant. One of AMR, POINT, ACID, BIOCIDE, ANTIGEN, HEAT, METAL, or
    VIRULENCE.
 10. __class__: "Class" provides a broad definition of the phenotype affected by
-   the gene or allele, and includes phenotypes such as antimicrobial and stress
-   resistance, virulence, and antigenicity. See [[class subclass]] for an
-   enumeration of all classes and subclasses.
+    the gene or allele, and includes phenotypes such as antimicrobial and
+    stress resistance, virulence, and antigenicity. See [[class subclass]] for
+    an enumeration of all classes and subclasses.
 11. __subclass__: Where it is known, "Subclass" provides a more specific
     definition of the particular antibiotics or classes that are affected by
     the gene or point mutation (e.g., that are resisted by the gene/allele).
@@ -289,16 +288,31 @@ Tab-delimited fields are as follows:
     incomplete, contradictory, or unclear, the "Class" value is used for the
     "Subclass" value. See [[class subclass]] for an enumeration of all classes
     and subclasses.
-12. __name__: Name for proteins at this node. For reportable nodes this will be reported by AMRFinderPlus if no more specific node is hit above cutoffs.
-13. __synonyms__: Other symbols used for this node is identified in the literature.
+12. __name__: Name for proteins at this node. For reportable nodes this will be
+    reported by AMRFinderPlus if no more specific node is hit above cutoffs.
+13. __synonyms__: Other symbols used for this node is identified in the
+    literature.
+14. __display_parent__: (0/1) Used internally to group notable genes for
+    display.
+15. __allele__: (0/1) 1 if this node is designated as an allele (which means
+    the name/symbol would only be associated with exact matches, any variation
+    and the name/symbol of the parent node would be returned by AMRFinderPlus).
 14. __db_version__: The database version of this entry. 
 
 ## `AMRProt`
-FASTA formatted file containing curated Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata used by AMRFinderPlus to name elements. Fusion proteins have two FASTA entries, one describing the activity of each component.
+
+FASTA formatted file containing curated Protein sequences along with the name
+of the gene/allele that we have assigned them. This FASTA file has a custom
+formatted defline with additional metadata used by AMRFinderPlus to name
+elements. Protein sequences are terminated with a "\*" character for the stop
+codon. Fusion proteins have two FASTA entries, one describing the activity of
+each component. Point mutation references may also be present in mutant forms
+to aid in blast-based detection of frame-shifts and mutations within one
+amino-acid of the amino- or carboxy-terminals. 
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein GI (0 if GI does not exist)
-2. Protein accession-version
+1. Protein GI (0 if GI does not exist).
+2. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field. E.g.: WP\_004179093.1:129:pmrB\_ALNQLV129del
 3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
@@ -308,10 +322,18 @@ Fields in the defline are separated by '|' characters and are as follows:
 8. Reportability level (0 - do not report, 1 - plus, 2 - core)
 9. Subclass
 10. Class
-11. Protein name
+11. Protein name with ' ' replaced by '\_'
 
 ## `AMR_CDS`
-FASTA formatted file containing coding sequences for curated Protein sequences along with the name of the gene/allele that they code for. This FASTA file has a custom formatted defline with additional metadata. Note that there is only one coding sequence included per protein in the database, and the coding sequence included here may not be a common one. This file is currently not used by AMRFinderPlus, but is included because it is often requested. Also note that these sequences include the stop codon. 
+
+FASTA formatted file containing coding sequences for curated Protein sequences
+along with the name of the gene/allele that they code for. This FASTA file has
+a custom formatted defline with additional metadata. Note that there is only
+one coding sequence included per protein in the database, and the coding
+sequence included here may not be a common one. This file is currently not used
+by AMRFinderPlus, but is included because it is often requested. Also note that
+these sequences include the stop codon.  Note that as in the `AMRProt` file
+there are duplicated sequences (for fusion genes).
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI that this sequence codes for
@@ -323,7 +345,7 @@ Fields in the defline are separated by '|' characters and are as follows:
 6. The parent node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
 7. Resistance mechanism type
-8. Protein name
+8. Protein name with ' ' replaced by '_'
 
 ## `AMR.LIB`
 HMM library in HMMER3 ASCII text format. Each model in the AMR.LIB has a format similar to the HMMs of Pfam (see http://pfam.xfam.org ).
@@ -408,13 +430,26 @@ Fields are separated by tab characters and columns are as follows:
 6. __mutated_protein_name__: The contents of the "Sequence name" column when
    this mutation is found
 
+## `AMR_DNA-<organism>`
+
+FASTA formatted file containing DNA reference sequences for the point mutations
+in non-protein-coding genes or regions. This FASTA file has a custom formatted
+defline with additional metadata. This includes the accession for the source of
+the sequence, some naming information, and is the first column in
+`AMR_DNA-<organism>.tab file`. Fields are separated by '@' symbols and are as
+follows. 
+
+1. The nucleotide accession that this sequence was derived from
+2. The name of the gene or promoter region for the point mutation, ' ' is replaced with '\_'
+3. A colon (:) separated field with the gene symbol for the gene and the location within the sequence pointed at by the accession in the first field. See the description below for the __accession_version@gene_name:start-stop__ field in `AMR_DNA-<organism>.tab` file.
+
 ## `AMR_DNA-<organism>.tab`
 
 This file contains DNA point-mutation information similar to `AMRProt-mutation.tab`
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
-1. __accession_version@gene_name:start-stop__: This is a compound '`:`'
+1. __accession_version@gene_name:start-stop__: This is a compound '`@` and `:`'
    separated field that indicates the reference sequence location within the
    reference accession 
    - __accession_version__: Accession number of the reference sequence 
@@ -478,6 +513,8 @@ Fields are separated by tab characters and columns are as follows:
 
 # Database curation methods
 
+We also published a paper detailing the curation methods we use: Feldgarden M, Brover V, Fedorov B, Haft DH, Prasad AB, Klimke W. Curation of the AMRFinderPlus databases: applications, functionality and impact. Microb Genom. 2022 Jun;8(6). doi: [10.1099/mgen.0.000832](https://doi.org/10.1099/mgen.0.000832). PMID: [35675101](https://pubmed.gov/35675101)
+
 ## AMR Proteins
 
 ### Sources of AMR proteins and HMMs
@@ -490,8 +527,11 @@ Current curation of new genes, alleles, and point mutations is primarily from:
 *   Comprehensive Antibiotic Resistance Database (CARD) collaboration
 *   Direct communication / consultation with domain experts
 
-NCBI also maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
-resolve issues and communicate updates and new genes. If you know of a gene or point mutation we're missing please email us at pd-help@ncbi.nlm.nih.gov and if possible include the mutation, reference accession, resistances conferred, and at least one citation to make our curators lives a bit easier.
+NCBI maintains a collaboration with [CARD](https://card.mcmaster.ca/) to
+resolve issues and communicate updates and new genes. If you know of a gene or
+point mutation we're missing please email us at pd-help@ncbi.nlm.nih.gov and if
+possible include the mutation, reference accession, resistances conferred, and
+at least one citation to make our curators lives a bit easier.
 
 NCBI continually mines the literature for new reports of AMR proteins.  The
 ResFams collection of AMR HMMs provided important help early in our efforts to
@@ -583,8 +623,8 @@ this is separate from the alignment trimming step below.
 
 ### HMMs
 
-All HMMs used by AMRFinderPlus can be found in the library
-[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/AMR.LIB)
+All HMMs used by AMRFinderPlus can be found at the [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm), in the database file
+[AMR.LIB](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/data/latest/AMR.LIB) in HMMER3 format,
 and with seed alignments and some additional data on our [NCBIfam ftp
 site](https://ftp.ncbi.nlm.nih.gov/hmm/NCBIfam-AMRFinder/latest). This library
 is a special subset from a larger collection of protein profile HMMs being
@@ -614,6 +654,16 @@ Because all three types of cutoff are provided, searches may be performed
 using any of the HMMER package switches, `--cut_tc`, `--cut_ga`, or `--cut_nc`.
 AMRFinderPlus uses `--cut_tc`.
 
+## Organism-specific curation
+
+For virulence and stress resistance genes and AMR point mutations AMRFinderPlus
+curation is ongoing and organism specific data has not have been curated for
+all taxa. The [Curated organisms table](Curated-organisms) indicates which
+organisms and element types NCBI Pathogen Detection curators believe they have
+good coverage in the database for, and that AMRFinderPlus with the latest
+database version should have good coverage to identify known phenotypically
+important genes or point mutations.
+
 ## Gene/Protein Hierarchy
 
 AMRFinderPlus treats all families and alleles of AMR proteins as nodes in
@@ -636,9 +686,13 @@ its own HMM, but every AMR protein is covered by at least one HMM somewhere
 above it in the hierarchy.
 
 Note that some nodes in the hierarchy group together child families that are
-not necessarily related by homology.  Such nodes will always lack an HMM.
-For example, the family bla ("beta-lactamase") contains child families bla-A
+not necessarily related by homology.  Such nodes will always lack an HMM.  For
+example, the family bla ("beta-lactamase") contains child families bla-A
 ("class A beta-lactamase") and "metallo-beta-lactamase", which are similar in
-function but lack any sequence homology to each other.
+function but lack any sequence homology to each other. We now have a [Reference
+Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy) browser
+available with links to proteins in the [Reference Gene
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene) and [Reference HMM
+Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm).
 
 

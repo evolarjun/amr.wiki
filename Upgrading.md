@@ -5,17 +5,17 @@ This should be as easy as running:
     
     amrfinder --update
 
-Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using:
+Some users have reported errors with the automatic updating. You can automatically update to a directory different from the default by using [[amrfinder_update]]. Ex:
 
     amrfinder_update -d <database_directory>
 
-To use that directory use the `-d` option: 
+To use that directory when you run `amrfinder` use the `-d` option: 
 
     amrfinder -d <database_directory>/latest  ...
 
 Note that if you're running under sudo your path might change (e.g., https://github.com/ncbi/amr/issues/74). The following should work:
 
-    sudo PATH=$PATH amrfinder --force_update
+    sudo PATH="$PATH" amrfinder --force_update
 
 Software Upgrades
 =================
@@ -33,7 +33,7 @@ If necessary
 
 Then
 
-    conda update -c bioconda -c conda-forge ncbi-amrfinderplus
+    conda update -c conda-forge -c bioconda ncbi-amrfinderplus
 
 Binary installations
 --------------------

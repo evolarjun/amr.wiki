@@ -4,7 +4,8 @@
 
 **[[Installing AMRFinderPlus|Installing AMRFinder]]**  
 * [[Overview|Installing AMRFinder]]
-* [[Install with bioconda]] (recommended)   
+* [[Install with bioconda]] (recommended)
+* [[Docker Image|Installing AMRFinder#docker]]
 * [[Install with binary]]   
 * [[Compile from source]]   
 * [[Test your installation]]  
@@ -14,6 +15,7 @@
 * [[--organism option|Running AMRFinderPlus#--organism-option]]
 * [[Examples|Running AMRFinderPlus#examples]]
 * [[Input file formats|Running AMRFinderPlus#input file formats]]
+    * [--annotation_format](./Running-AMRFinderPlus#the---annotation_format-format-option)
 * [[Output format|Running AMRFinderPlus#output format]]
 * [[Common errors|Running AmrfinderPlus#common errors and what they mean]]
 * [[Known issues|Running AMRFinderPlus#known issues]]
@@ -36,6 +38,7 @@
     * [[File Formats|AMRFinderPlus database#file-formats]]
     * [[Database curation methods|AMRFinderPlus database#database-curation-methods]]
         * [[Gene Hierarchy|AMRFinderPlus database#geneprotein-hierarchy]]
+        * [Organism specific curation](https://github.com/evolarjun/amr/wiki/AMRFinderPlus-database#organism-specific-curation)
 * [[Protein searches|Methods#Protein-searches--p]]
 * [[Translated nucleotide searches|Methods#translated-dna-searches--n]]
 * [[Point mutations|Methods#point-mutation-identification]]

@@ -1,12 +1,13 @@
 ## Note regarding Genotype vs. Phenotype
 
 Users of AMRFinderPlus or its supporting data files are cautioned that presence
-of a gene encoding an antimicrobial resistance (AMR) protein or resistance causing mutation does
-not necessarily indicate that the isolate carrying the gene is resistant to the
-corresponding antibiotic. AMR genes must be expressed to confer resistance.
-Many AMR proteins reduce antibiotic susceptibility somewhat, but not
-sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain or
-lose resistance to an antibiotic by mutational processes, such as the loss
+of a gene encoding an antimicrobial resistance (AMR) protein or resistance
+causing mutation does not necessarily indicate that the isolate carrying the
+gene is resistant to the corresponding antibiotic. AMRFinderPlus does not
+predict phenotypic resistance. AMR genes must be expressed to confer
+resistance.  Many AMR proteins reduce antibiotic susceptibility somewhat, but
+not sufficiently to cross clinical breakpoints. Meanwhile, an isolate may gain
+or lose resistance to an antibiotic by mutational processes, such as the loss
 of a porin required to allow the antibiotic into the cell. For some families of
 AMR proteins, especially those borne by plasmids, correlations of genotype to
 phenotype are much more easily deciphered, but users are cautioned against
@@ -48,7 +49,7 @@ AMRFinderPlus splits the database into two subsets. By default it only returns g
 
 Important information about how likely the hit is to be functional and/or how
 novel a hit is can be found in the "method" column. A description of possible
-values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#sample-amrfinder-report]]. 
+values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#fields]]. 
 Note that for BLAST-based "Methods" there is a suffix of either 'X' or 'P'
 that indicates whether it was found using translated genomic sequence or
 protein sequence. 
@@ -116,7 +117,7 @@ meet the BLAST cutoffs will show up as HMM-only hits.
 
 ### POINTX, POINTP, and POINTN
 
-Point mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. AMRFinderPlus does not report all point mutations in those genes, only ones that have been found in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
+These methods are indicated when AMRFinderPlus detects a mutation; mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. The suffixes X, N, and P refer to how the mutation was found: X indicates translated BLAST; P indicates protein BLAST; and N indicates nucleotide BLAST (nucleotide BLAST is used only for non-coding mutations such as 16S or promoter mutations). AMRFinderPlus does not report all point mutations in those genes, only ones that have been identified in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
 
 ## Element Type and Subtype
 
@@ -152,8 +153,11 @@ will be identified.
 ## Class and Subclass
 
 These are classifications of the effect of the gene on resistance to various
-stresses. Be aware that genotype and phenotype may not correspond (see also [note regarding genotype and phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)). The class and subclass fields are also used to add typing information in the cases
-of stx and intimins. These fields are blank for many "plus" genes.
+stresses. Be aware that AMRFinderPlus identifies genetic elements, but genotype
+and phenotype may not correspond (see also [note regarding genotype and
+phenotype](https://github.com/ncbi/amr/wiki/Interpreting-results#note-regarding-genotype-vs-phenotype)).
+The class and subclass fields are also used to add typing information in the
+cases of stx and intimins. These fields are blank for many "plus" genes.
 
 For a list of all possible combinations of class and subclass see
 [[class-subclass]].  For AMR genes "Class" can be thought of as drug class, and
