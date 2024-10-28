@@ -3,7 +3,7 @@
 [![Latest AMRFinderPlus version](https://img.shields.io/github/v/release/ncbi/amr)](https://github.com/ncbi/amr/releases/latest) [![Latest Anaconda version](https://img.shields.io/conda/vn/bioconda/ncbi-amrfinderplus)](https://anaconda.org/bioconda/ncbi-amrfinderplus) [![Latest DockerHub version](https://img.shields.io/docker/v/ncbi/amr/latest?label=docker%20hub)](https://hub.docker.com/r/ncbi/amr)
 <!-- See https://github.com/badges/shields -->
 
-## Overview for AMRFinderPlus 3.11 
+## Overview for AMRFinderPlus 4.0
 
 This software and the accompanying database identify acquired antimicrobial
 resistance genes in bacterial protein and/or assembled nucleotide sequences as
@@ -31,8 +31,8 @@ recent release version of the database before using. See [[New in AMRFinderPlus]
 - Results and names are based on _protein_ sequence, not _nucleotide_ sequence because function is dependent on protein sequence.
 
 ### Why not use AMRFinderPlus?
-- It only supports contigs, not reads.
-- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
+- It only supports assembled contigs, not reads.
+- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes from the 'core' database (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
 - It is usually slower than tools that just run one of blastn, blastp, or HMMER.
 
 Other options: [ABRicate](https://github.com/tseemann/abricate), [Ariba](https://github.com/sanger-pathogens/ariba), [Resfinder](https://cge.cbs.dtu.dk/services/ResFinder/), [RGI](https://card.mcmaster.ca/analyze/rgi), [SRST2](https://github.com/katholt/srst2), etc.

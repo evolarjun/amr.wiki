@@ -30,11 +30,12 @@ whitespace character on the defline). To interpret the output of
 option.
 
 - `--organism <organism>` or `-O <organism>` Taxon used for screening known
-resistance causing point mutations and blacklisting of common, non-informative
-genes. `amrfinder -l` will list the possible values for this option. Note that
-rRNA mutations will not be screened if only a protein file is provided. To
-screen known Shigella mutations use Escherichia as the organism. See [Organism
-option](#--organism-option) below for more details.
+  resistance causing point mutations specific typing (Stx Type for
+  _Escherichia) and blacklisting of common, non-informative genes. `amrfinder
+  -l` will list the possible values for this option. Note that rRNA mutations
+  will not be screened if only a protein file is provided. To screen known
+  Shigella mutations use Escherichia as the organism. See [Organism
+  option](#--organism-option) below for more details.
 
 - `--list_organisms` or `-l` Print the list of all possible taxonomy groups used
 with the `-O/--organism` option.
@@ -54,8 +55,10 @@ existing directory.
 stress-response genes, etc. See [AMRFinderPlus
 database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for details.
 
-- `--database_version` or `-V` Print out complete version information of both the database
-and software.
+- `--database_version` or `-V` Print out complete version information of both
+  the database and software.
+
+- `--print_node` <a name="option--print_node"></a> Add an additional "Hierarchy node" column to the output with the node identifier used for naming this hit in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
 
 ## Less frequently used options:
 
@@ -86,13 +89,13 @@ the full AMRFinderPlus database files. It is possible to create your own custom
 databases, but it is not a trivial exercise. See [[AMRFinderPlus database]] for
 details on the format.
 
-- `--print_node` <a name="option--print_node"></a> Add an additional "Hierarchy node" column to the output with the node identifier used for naming this hit in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
-
 - `--threads <#>` The number of threads to use for processing. AMRFinderPlus defaults
 to 4 on hosts with >= 4 cores. Setting this number higher than the number of
 cores on the running host may cause `blastp` to fail. Using more than 4 threads
 may speed up searches with nucleotide sequences, but will have little effect if
 only protein is used as the input.
+
+- `--version` or `-v` Print out just the software version. For more complete information we recommend you use the `-V` command described above, but this is here to maintain backward compatibility.
 
 - `--mutation_all <point_mut_report>` Report genotypes at all locations screened
 for point mutations. This file allows you to distinguish between called point
@@ -449,7 +452,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 - __Element subtype__ - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
 - __Class__ - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
 - __Subclass__ - If more specificity about drugs within the drug class is known it is elaborated here. 
-- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide.
+- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide. See [The Method column](/ncbi/amr/wiki/Interpreting-results#the-method-column) for more information.
   - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinderPlus database.
   - EXACT - 100% sequence match over 100% of length to a protein in the database that is not a named allele.
   - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinderPlus database.
@@ -467,7 +470,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ         NimIJ family 
 - __Name of closest protein__ - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
 - __HMM id__ - Accession for the HMM, NA if none.
 - __HMM description__ - The family name associated with the HMM, NA if none.
-- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Only appears when the `--print_node` option is used.
+- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Fusion genes and stx operons with multiple genes will have multiple values separated by '::'. This field only appears when the `--print_node` option is used.
 
 ## Common errors and what they mean
 
