@@ -47,6 +47,7 @@ You should update your sources to the latest release version of the software (e.
 or download the latest sources from the [latest release](https://github.com/ncbi/amr/releases/latest). For example:
     
     git pull
+    git submodule update
     make clean
     make
 

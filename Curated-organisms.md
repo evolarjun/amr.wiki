@@ -14,7 +14,7 @@ Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) for the
 naming hierarchy which includes the relationship between HMMs and gene
 sequences.
 
-Note that for AMRFinderPlus to identify mutational resistance (point mutations) the specific `--organism` option should be used. See the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option) for more information on how to use that.
+Note that for AMRFinderPlus to identify mutational resistance (point mutations) the specific `--organism` option should be used. The organism option is only used where we have organism specific curation, **see the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option)** for more information on how to use that.
 
  | Organism                       | Acquired resistance | Mutational resistance | Virulence genes | Stress response genes | Notes         |
  | :----------------------------- | :-----------------: | :-------------------: | :-------------: | :-------------------: | :------------ |

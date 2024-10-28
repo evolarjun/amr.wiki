@@ -3,9 +3,9 @@
 
 # Manual installation summary
 
-If you want to compile AMRFinderPlus yourself you'll need [gcc](https://gcc.gnu.org/) and [GNU make](https://www.gnu.org/software/make/) to compile the software as well as the other prerequisites [BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [libcurl](https://curl.haxx.se/libcurl/). We have only tested compiling AMRFinderPlus with GNU tools on Linux. Your mileage may vary. 
+If you want to compile AMRFinderPlus yourself you'll need a C compiler such as [gcc](https://gcc.gnu.org/) and [GNU make](https://www.gnu.org/software/make/) to compile the software as well as the other prerequisites [BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK279690/), [HMMER](http://hmmer.org/), and [libcurl](https://curl.haxx.se/libcurl/). We officially support only compiling AMRFinderPlus with GNU tools on Linux on x86. However we have had success compiling on Linux and MacOS on both x86 and ARM architectures. Your mileage may vary, but let us know if you are having problems.
 
-AMRFinderPlus was developed with g++ (GCC) 4.9.3 and libcurl 7.29.0
+AMRFinderPlus was developed with g++ (GCC) 7.3.0 and libcurl 7.61.1
 
 To install binaries see [[Installing AMRFinder]].
 
@@ -16,9 +16,8 @@ You can clone the repository using
 git clone https://github.com/ncbi/amr.git
 cd amr
 git checkout master
+git submodule update --init
 ```
-
-Or download the source from the [AMRFinderPlus github site](https://github.com/ncbi/amr).
 
 # Compiling
 
@@ -33,9 +32,7 @@ make clean
 make DEFAULT_DB_DIR=/usr/local/share/amrfinder/data
 ```
 
-**NOTE**: Right now when using a `DEFAULT_DB_DIR` AMRFinderPlus will print a WARNING message about $CONDA_PREFIX. Please ignore this warning, it will go away in the next release.
-
-You may also have to adjust flags in the Makefile for libcurl and for different versions of GCC.
+You may also have to adjust flags in the Makefile for libcurl and for different versions of GCC or other compilers.
 
 # Installation
 
