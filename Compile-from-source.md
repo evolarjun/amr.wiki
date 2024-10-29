@@ -45,9 +45,9 @@ will copy the AMRFinderPlus executables to `/usr/local/share/amrfinder`. To chan
 make install INSTALL_DIR=$HOME/amrfinder
 ```
 
-# Run `amrfinder -U`
+# Get an AMRFinderPlus database
 
-Remember you will need to get the latest AMRFinderPlus database version in order to run AMRFinderPlus.
+Remember you will need to get an AMRFinderPlus database in order to run AMRFinderPlus.
 
 You can do that by running `amrfinder -U`
 
