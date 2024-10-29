@@ -18,6 +18,8 @@ surveillance. See the [Note regarding Genotype vs.
 Phenotype](Interpreting-results#note-regarding-genotype-vs-phenotype) for more
 information.
 
+As of version 4.0 AMRFinderPlus includes [StxTyper](https://github.com/ncbi/stxtyper).
+
 Run amrfinder -u to get the most
 recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.
 
