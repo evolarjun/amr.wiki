@@ -40,6 +40,46 @@ A few other changes have been made:
  | HMM description  |   |
  | Hierarchy node  |   |
 
+__WARNING:__ This version has a different database format from versions 1.0-3.9, and is not compatible with those database versions (Database releases 2018-03-30.1 to 2020-12-17.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
+
+Note that as of database release 2021-09-30.1 we renamed the _fam_id_ and _parent_fam_id_ to _node_id_ and _parent_node_id_ to maintain consistency with the new _node_id_, _parent_node_id_, and _hierarchy_node_ columns of [[ReferenceGeneHierarchy.txt|AMRFinderPlus database#referencegenehierarchytxt]] and [[ReferenceGeneCatalog.txt|AMRFinderPlus database#referencegenecatalogtxt]]. 
+
+## Upgrading
+
+See [[Upgrading]] for instructions on how to update to the latest version of the software and database.
+
+See [[Installing AMRFinder]] for help with new installations.
+
+## Known issues
+
+* The association between GFF lines and FASTA entries is fragile. AMRFinderPlus works with NCBI produced GFF and protein files, but possibly not others. See the --pgap option to use AMRFinderPlus with annotation files created with [PGAP](https://github.com/ncbi/pgap/wiki)
+* Customers installing from the binary distribution have sometimes had linking problems because of glibc versions and libcurl. Please let us know if you have problems. Bioconda installations should avoid these issues.
+
+# Usage: 
+
+    # print a list of command-line options
+    amrfinder --help 
+
+    # Download the latest AMRFinderPlus database
+    amrfinder -u
+    
+    # Protein AMRFinderPlus
+    amrfinder -p <protein.fa> 
+
+    # Translated nucleotide AMRFinderPlus
+    amrfinder -n <assembly.fa>
+
+    # protein AMRFinderPlus using GFF to get genomic coordinates
+    amrfinder -p <protein.fa> -g <protein.gff> 
+
+    # search for AMR genes and Campylobacter protein mutations
+    amrfinder -p <protein.fa> -O Campylobacter 
+
+    # Search for everything AMRFinderPlus can find:
+    # AMR genes, plus genes, protein and nucleotide point mutations, skip blacklisted genes and combine results
+    amrfinder -p <protein.fa> -g <protein.gff> -n <assembly.fa> -O Campylobacter 
+
+# Help
 
 Please open a GitHub issue or email us at pd-help@ncbi.nlm.nih.gov if you any questions or concerns.
 
