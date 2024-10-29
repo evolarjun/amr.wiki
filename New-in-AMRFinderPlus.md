@@ -14,7 +14,8 @@ A few other changes have been made:
 - The ability to have different curated blast cutoffs at multiple levels of the hierarchy with the same reference protein has been added
 - Output field names have changed as below to make them more uniform across our outputs including MicroBIGG-E:
 
- || Field  || New name ||
+ | Field  | New name |
+ | ------ | -------- |
  | Protein identifier  | Protein id |
  | Contig id  | Contig id |
  | Start  |   |
