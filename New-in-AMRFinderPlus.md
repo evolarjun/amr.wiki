@@ -4,7 +4,7 @@ __WARNING:__ This version has a different database format from versions 1.0-3.12
 
 Version 4.0 includes [StxTyper](https://github.com/ncbi/stxtyper/) to accurately type stx operons. We hope to have a manuscript describing this soon.
 
-Because this version includes other software the [source installation process](Compile-from-source) has changed slightly.
+Because this version includes other software the [source installation process](Compile-from-source) has changed. You may have to update your scripts.
 
 A few other changes have been made:
 
