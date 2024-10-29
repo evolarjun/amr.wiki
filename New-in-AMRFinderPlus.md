@@ -1,7 +1,6 @@
 # AMRFinderPlus 4.0
 
-__WARNING:__ This version has a different database format from versions 1.0-3.12 and is not compatible with those database versions (Database releases 2018-03-30.1 to 2024-07-22.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
-
+__WARNING:__ This version has a different database format from versions 1.0-3.12 and is not compatible with those database versions (ie. this is not compatible with database releases before 2024-07-22.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 
 Version 4.0 includes [StxTyper](https://github.com/ncbi/stxtyper/) to accurately type stx operons. We hope to have a manuscript describing this soon.
 
