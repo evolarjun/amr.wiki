@@ -51,4 +51,6 @@ Remember you will need to get an AMRFinderPlus database in order to run AMRFinde
 
 You can do that by running `amrfinder -U`
 
+# Test your installation
+
 See [[Test your installation]] for information on how to run tests.
