@@ -56,7 +56,7 @@ stress-response genes, etc. See [AMRFinderPlus
 database](/ncbi/amr/wiki/AMRFinderPlus-database#types-of-proteins-covered) for details.
 
 - `--database_version` or `-V` Print out complete version information of both
-  the database and software.
+  the database and software. This information is printed to STDERR by default when running AMRFinderPlus on files (using `-n` or `-p`), and this option should appear alone if it is used.
 
 - `--print_node` <a name="option--print_node"></a> Add an additional "Hierarchy node" column to the output with the node identifier used for naming this hit in the AMRFinderPlus reference gene hierarchy. See our [Reference Gene Hierarchy help](https://www.ncbi.nlm.nih.gov/pathogens/docs/gene_hierarchy/) for more information.
 
