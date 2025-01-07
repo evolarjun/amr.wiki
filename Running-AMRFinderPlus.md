@@ -182,7 +182,7 @@ purposes:
 1. To screen for point mutations
 2. To filter out genes that are nearly universal in a group and uninformative
 3. To identify divergent _Streptococcus pneumoniae_ and _Neisseria gonorrhoeae_ pbp proteins that are usually penicillin resistant (`-O Streptococcus_pneumoniae` or `-O Neisseria_gonorrhoeae`)
-4. To run StxTyper to type Stx operons (`-O Escherichia`)
+4. To run [StxTyper](https://github.com/ncbi/stxtyper) to type Stx operons (`-O Escherichia`).
 
 We currently curate a limited set of organisms for point mutations and/or
 blacklisting of some [[plus genes|AMRFinderPlus-database#plus-proteins]] that
