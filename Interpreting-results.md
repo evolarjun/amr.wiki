@@ -185,7 +185,7 @@ When the `--organism Escherichia` option is used and Nucleotide input is provide
 
 ### Fusion genes
 
-Handling of fusion genes is still under active development. Known fusion genes
+Handling of fusion genes is still not finalized. Known fusion genes
 are presented on one line with a '/' in between each gene symbol (e.g.,
 aac(6')-Ie/aph(2'')-If2). The class and subclass are presented as a combination
 of what they would be for each of the individual genes. Two node IDs will be
