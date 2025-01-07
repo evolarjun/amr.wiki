@@ -460,10 +460,10 @@ nimIJ_hmm                  contigX       1  501      + nimIJ          NimIJ fami
 - __Sequence name__ - Full-text name for the protein, RNA, or point mutation.
 - __Scope__ - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
 - __Element type__ - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE.
-- __Element subtype__ - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN) if more specific category is available, otherwise he element is repeated.
+- __Element subtype__ - Further elaboration of functional category into (ANTIGEN, BIOCIDE, HEAT, METAL, PORIN, STX_TYPE) if more specific category is available, otherwise he element is repeated.
 - __Class__ - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
 - __Subclass__ - If more specificity about drugs within the drug class is known it is elaborated here. 
-- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide. See [The Method column](/ncbi/amr/wiki/Interpreting-results#the-method-column) for more information.
+- __Method__ - Type of hit found by AMRFinder. A suffix of 'P' or 'X' is appended to "Methods" that could be found by protein or nucleotide. See [The Method column](/ncbi/amr/wiki/Interpreting-results#the-method-column) for more information on standard AMRFinderPlus "Methods" and how they are determined. For StxTyper output there are a slightly different set of "Methods" because of differences in operon typing. See the [StxTyper output documentation](https://github.com/ncbi/stxtyper#output) for details.
   - ALLELE - 100% sequence match over 100% of length to a protein named at the allele level in the AMRFinderPlus database.
   - EXACT - 100% sequence match over 100% of length to a protein in the database that is not a named allele.
   - BLAST - BLAST alignment is > 90% of length and > 90% identity to a protein in the AMRFinderPlus database.
@@ -473,15 +473,15 @@ nimIJ_hmm                  contigX       1  501      + nimIJ          NimIJ fami
   - INTERNAL_STOP - Translated blast reveals a stop codon that occurred before the end of the protein. This can only be assessed if the `-n <nucleotide_fasta>` option is used.
   - POINT - Point mutation identified by blast.  
 - __Target length__ - The length of the query protein or gene. The length will be in amino-acids if the reference sequence is a protein, but nucleotide if the reference sequence is nucleotide.
-- __Reference sequence length__ - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA.
-- __% Coverage of reference sequence__ - % of reference covered by blast hit if a blast alignment was detected, otherwise NA.
-- __% Identity to reference sequence__ - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA.
+- __Reference sequence length__ - The length of the Reference protein or nucleotide in the database if a blast alignment was detected, otherwise NA. Stx operons have this field as blank or NA because the references used are protein sequences for the two subunits.
+- __% Coverage of reference sequence__ - % of reference covered by blast hit if a blast alignment was detected, otherwise NA. Stx operons have this field as blank or NA to avoid confusion about the way % identities are calculated for Stx Typing. See the [StxTyper documentation](https://github.com/ncbi/stxtyper/blob/main/README.md) for details.
+- __% Identity to reference sequence__ - % amino-acid identity to reference protein or nucleotide identity for nucleotide reference if a blast alignment was detected, otherwise NA. For Stx operons this is the combined amino-acid identity of the two subunits.
 - __Alignment length__ - Length of BLAST alignment in amino-acids or nucleotides if nucleotide reference if a blast alignment was detected, otherwise NA.
-- __Accession of closest protein__ - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes.
+- __Accession of closest protein__ - RefSeq accession for reference hit by BLAST if a blast alignment was detected otherwise NA. Note that only one reference will be chosen if the blast hit is equidistant from multiple references. For point mutations the reference is the sensitive "wild-type" allele, and the element symbol describes the specific mutation. Check the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) for more information on specific mutations or reference genes. For Stx operons this is comma-separated accessions of the reference proteins for the stxA and stxB subunits (if both are present).
 - __Name of closest protein__ - Full name assigned to the closest reference hit if a blast alignment was detected, otherwise NA.
 - __HMM id__ - Accession for the HMM, NA if none.
 - __HMM description__ - The family name associated with the HMM, NA if none.
-- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Fusion genes and stx operons with multiple genes will have multiple values separated by '::'. This field only appears when the `--print_node` option is used.
+- __Hierarchy node__ (optional) - The node in the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) that this hit was assigned to for naming. Fusion genes and stx operons with multiple hierarchy types will have multiple values separated by '::'. This field only appears when the `--print_node` option is used.
 
 ## Common errors and what they mean
 
