@@ -25,7 +25,7 @@ The [[bioconda installation|Install with bioconda]] doesn't yet include the test
 Then to test the version of `amrfinder` that is in your `PATH` (e.g., installed with Bioconda) type
 
 ```bash
-bash test_amrfinder.sh path
+bash test_amrfinder.sh -p
 ```
 
 Or if you're in the source or binary directory you downloaded from github and want to test `./amrfinder` use:
