@@ -127,6 +127,7 @@ Within each database directory there are the following files
   protein id to suppress
 * `AMRProt-susceptible.tsv` - Tab-delimited file of proteins that are only
   reported when forms are more divergent
+* `mapgenelist.txt` - Tab-delimited file used to categorize gene symbols for the Element symbol filter in the MicroBIGG-E Map
 
 # File formats
 
@@ -512,6 +513,14 @@ Fields are separated by tab characters and columns are as follows:
 1. __taxgroup__: The "--organism" option value
 2. __gpipe_taxgroup__: The NCBI Pathogen Detection taxonomic group
 3. __number_of_nucl_ref_genes__: A count of the number of nucleotide references included for that taxgroup
+
+## `mapgenelist.txt`
+
+This file manually curated and is primarily intended for internal use to organize genes the interface for the [MicroBIGG-E Map](https://www.ncbi.nlm.nih.gov/pathogens/microbigge_map/) and its contents or format may change depending on the needs of that interface. It has three tab-delimited columns:
+
+1. __parent_symbol__: The symbol to print at the top level in the 2-level Element symbol filter list
+2. __child_symbol__: The symbol to print at the child-level in the 2-level Element symbol filter list
+3. __hierarchy_nodes__: A comma-delimited list of hierarchy nodes at the child-level
 
 # Database curation methods
 
