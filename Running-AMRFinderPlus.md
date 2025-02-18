@@ -215,7 +215,7 @@ For information on which organisms our curators have specifically worked on and 
 | Enterobacter_asburiae           | X                 |                            |               | 
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
-| Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_, will also run StxTyper if nucleotide input is included. |
+| Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_, will also run StxTyper if `--nucleotide` and `--plus` are used. |
 | Haemophilus_influenzae          | X                 |                            |               |
 | Klebsiella_oxytoca              | X                 | X                          |   |
 | Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_             |
