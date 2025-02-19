@@ -29,6 +29,7 @@
 * [[AMRFinderPlus "Method" column|Interpreting results#the-method-column]]
 * [[Element type and Subtype|Interpreting results#element-type-and-subtype]]
 * [[Class and Subclass|Interpreting results#class-and-subclass]]
+* [[StxTyper output|Interpreting results#stxtyper-output]]
 
 
 **[[Methods]]**  

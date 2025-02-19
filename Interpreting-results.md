@@ -179,7 +179,7 @@ typing information where possible. The two subunit genes (stxA and stxB) will ha
 
 ## StxTyper output
 
-When the `--organism Escherichia` option is used and Nucleotide input is provided AMRFinderPlus will run [StxTyper](https://github.com/ncbi/stxtyper) on the assembly. If an Stx operon is found by StxTyper there will be a line with an element symbol of **stx\_operon** such as stx2a_operon and the Subclass field will also have the Stx type. Note that StxTyper will only subtype operons that are full length down to the subtype, otherwise it will just call stx1_operon or stx2_operon with no additional specificity. See [StxTyper](https://github.com/ncbi/stxtyper) for more information on how StxTyper works.
+When the `--organism Escherichia` option is used and Nucleotide input is provided AMRFinderPlus will run [StxTyper](https://github.com/ncbi/stxtyper) on the assembly. If an Stx operon is found by StxTyper there will be a line with an element symbol of **stx\_operon** such as stx2a_operon and the Subclass field will also have the Stx type. Note that StxTyper will only subtype operons that are full length down to the subtype, otherwise it will just call stx1_operon or stx2_operon with no additional specificity. The [Method column](#method-column-for-stxtyper) will contain the contents of the "operon" field of StxTyper. See See [StxTyper](https://github.com/ncbi/stxtyper) for more information on how StxTyper works. Note that the reference accessions in stx_operon calls from StxTyper are determined by StxTyper and may not match those identified by AMRFinderPlus because of differences in blast parameters, HMM searches, and differences in source database accessions.
 
 ## Known Issues
 
