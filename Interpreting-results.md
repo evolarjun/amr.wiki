@@ -179,7 +179,13 @@ typing information where possible. The two subunit genes (stxA and stxB) will ha
 
 ## StxTyper output
 
-When the `--organism Escherichia` option is used and Nucleotide input is provided AMRFinderPlus will run [StxTyper](https://github.com/ncbi/stxtyper) on the assembly. If an Stx operon is found by StxTyper there will be a line with an element symbol of **stx\_operon** such as stx2a_operon and the Subclass field will also have the Stx type. Note that StxTyper will only subtype operons that are full length down to the subtype, otherwise it will just call stx1_operon or stx2_operon with no additional specificity. The [Method column](#method-column-for-stxtyper) will contain the contents of the "operon" field of StxTyper. See See [StxTyper](https://github.com/ncbi/stxtyper) for more information on how StxTyper works. Note that the reference accessions in stx_operon calls from StxTyper are determined by StxTyper and may not match those identified by AMRFinderPlus because of differences in blast parameters, HMM searches, and differences in source database accessions.
+When the `--organism Escherichia` option is used and nucleotide input is provided, AMRFinderPlus will run [StxTyper](https://github.com/ncbi/stxtyper) on the assembly. If an Stx operon is found by StxTyper there will be a line with an element symbol of **stx\_operon** such as stx2a_operon and the Subclass field will also have the Stx type. Note that StxTyper will only subtype operons that are full length down to the subtype, otherwise it will just call stx1_operon or stx2_operon with no additional specificity. 
+
+The [Method column](#method-column-for-stxtyper) will contain the contents of the "operon" field of StxTyper. See [StxTyper](https://github.com/ncbi/stxtyper) for more information on how StxTyper works. 
+
+The "Closest reference accession" column will contain two accessions separated by a ',' where available; one accession for each of the protein references for the A and B subunits. These accessions are determined by StxTyper and may not match those identified by AMRFinderPlus because of differences in blast parameters, HMM searches, and source database accessions.
+
+The "% coverage of reference" and "% identity to reference" are left blank because StxTyper results are based on combining multiple independent translated blast hits. The % identity to the reference refers to the combined percent identity in amino acids of the alignable portion of the stxA and stxB subunits and is used in cutoffs by the StxTyping algorithm. See [StxTyper](https://github.com/ncbi/stxtyper) for more details.
 
 ## Known Issues
 
