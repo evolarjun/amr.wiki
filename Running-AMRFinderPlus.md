@@ -107,8 +107,8 @@ database (identifiable by [UNKNOWN] in the Sequence name field) have offsets
 that are relative to the start of the sequence indicated in the field
 "Accession of closest sequence" while "Gene symbols" from known point-mutation
 sites have gene symbols that match the
-[Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/) 
-[standardized nomenclature for point mutations](Point-mutation-nomenclature)
+[Pathogen Detection Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/).  See 
+ [standardized nomenclature for point mutations](Point-mutation-nomenclature) for an explanation of the point mutations nomenclature used.
 
 - `--name <identifier>` Prepend a column containing an identifier for this run of 
 AMRFinderPlus. For example this can be used to add a sample name column to the 

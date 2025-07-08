@@ -30,6 +30,9 @@ inclusion of that gene in the database. The Sequence name, Type, Subtype,
 Class, and Subclass provides an estimation of the category and
 function for the gene.
 
+Element symbols are generated based on the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) except for point mutations which are curated and listed in the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#subtype:POINT) along with more information about the curated [reference proteins](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#*:*%20AND%20NOT%20subtype:POINT) for genes. 
+
+
 ## The "Scope" column and the `--plus` option
 
 AMRFinderPlus splits the database into two subsets. By default it only returns genes in the 'core' subset.
@@ -117,7 +120,7 @@ meet the BLAST cutoffs will show up as HMM-only hits.
 
 ### POINTX, POINTP, and POINTN
 
-These methods are indicated when AMRFinderPlus detects a mutation; mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. The suffixes X, N, and P refer to how the mutation was found: X indicates translated BLAST; P indicates protein BLAST; and N indicates nucleotide BLAST (nucleotide BLAST is used only for non-coding mutations such as 16S or promoter mutations). AMRFinderPlus does not report all point mutations in those genes, only ones that have been identified in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
+These methods are indicated when AMRFinderPlus detects a mutation; mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. The suffixes X, N, and P refer to how the mutation was found: X indicates translated BLAST; P indicates protein BLAST; and N indicates nucleotide BLAST (nucleotide BLAST is used only for non-coding mutations such as 16S or promoter mutations). AMRFinderPlus does not report all point mutations in those genes, only ones that have been identified in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations, and for an explanation of the format we use see our [Point utation nomenclature](Point-mutation-nomenclature). The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
 
 ### Method column for StxTyper results (stx_operon)
 
