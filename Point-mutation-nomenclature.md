@@ -9,7 +9,7 @@ Point mutation nomenclature for AMRFinderPlus is as follows. The basic format is
 
 - `<reference>` - This is the reference sequence that is replaced. Usually it will be a single amino-acid or nucleotide, but for deletions it may be multiple amino-acids.
 
-- `<position>` - The position relative to the start of the gene. Promoter mutations will have a negative number e.g., [mtrR_G-131A](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:mtrR_G-131A).
+- `<position>` - The position relative to the start of the gene. Promoter mutations will have a negative number e.g., [mtrR_G-131A](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:mtrR_G-131A) which means the G 131 nucleotides before the start codon becomes an A.
 
 - `<mutation>` - This varies depending on the type of mutation and is sometimes composed of multiple parts
    - An amino acid or nucleotide sequence as in [gyrA_S83I](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:gyrA_S83I).
