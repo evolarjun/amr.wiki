@@ -36,6 +36,9 @@
 **[[Methods]]**  
 * **[[AMRFinderPlus database]]**  
     * [[Availability|AMRFinderPlus database#availability]]
+        * [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/)
+        * [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/)
+        * [Reference HMM Catalog](https://www.ncbi.nlm.nih.gov/pathogens/hmm/)
     * [[Database Files|AMRFinderPlus database#files]]
     * [[File Formats|AMRFinderPlus database#file-formats]]
     * [[Database curation methods|AMRFinderPlus database#database-curation-methods]]
