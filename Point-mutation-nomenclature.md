@@ -14,7 +14,7 @@ Point mutation nomenclature for AMRFinderPlus is as follows. The basic format is
 - `<mutation>` - This varies depending on the type of mutation and is sometimes composed of multiple parts
    - An amino acid or nucleotide sequence as in [gyrA_S83I](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:gyrA_S83I).
    - For a nonsense mutation, the string STOP for a stop codon as in [mgrB_Q30STOP](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:mgrB_Q30STOP) which means the Q at position 30 is now a stop.
-   - Frame shifts in protein-coding genes are reported with the format fsTer<number> where <number> is the number of amino-acids until the stop codon, e.g., [cirA_Y253CfsTer5](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:cirA_Y253CfsTer5) which means there is a stop codon five residues after the frameshift occurring at position 253.
+   - Frame shifts in protein-coding genes are reported with the format fsTer\<number\> where \<number\> is the number of amino-acids until the stop codon, e.g., [cirA_Y253CfsTer5](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:cirA_Y253CfsTer5) which means there is a stop codon five residues after the frameshift occurring at position 253.
    - Deletions will have a "del" for the replacement e.g., [pmrB_ALNQLV129del](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:pmrB_ALNQLV129del) which means the amino acid sequence "ALNQLV" that begins at position 129 is missing.
    - Insertions will have multiple inserted amino acids after the reference e.g., [folP_P64PSFLY](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:folP_P64PSFLY) which means that the P at position 64 is followed by the inserted sequence SFLY.
 
