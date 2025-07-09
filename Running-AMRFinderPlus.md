@@ -209,16 +209,16 @@ For information on which organisms our curators have specifically worked on and 
 | Burkholderia_pseudomallei       | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
 | Campylobacter                   | X                 |                            | Use for _C. coli_ and _C. jejuni_ | 
 | Citrobacter_freundii            | X                 |                            |               |
-| Corynebacterium_diphtheriae.    | X                 |                            |               |
 | Clostridioides_difficile        | X                 |                            |               |
-| Enterobacter_cloacae            | X                 |                            |               |
+| Corynebacterium_diphtheriae     | X                 |                            |               |
 | Enterobacter_asburiae           | X                 |                            |               | 
+| Enterobacter_cloacae            | X                 |                            |               |
 | Enterococcus_faecalis           | X                 |                            |               |
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_, will also run StxTyper if `--nucleotide` and `--plus` are used. |
 | Haemophilus_influenzae          | X                 |                            |               |
 | Klebsiella_oxytoca              | X                 | X                          |   |
-| Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_             |
+| Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ |
 | Neisseria_gonorrhoeae           | X                 |                            |               |
 | Neisseria_meningitidis          | X                 |                            |               |
 | Pseudomonas_aeruginosa          | X                 |                            |               |
@@ -230,10 +230,10 @@ For information on which organisms our curators have specifically worked on and 
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
 | Streptococcus_pyogenes          | X                 |                            |               |
 | Vibrio_cholerae                 | X                 | X                          |               |
-| Vibrio_vulnificus               | X                 |                            |               |
 | Vibrio_parahaemolyticus         | X                 |                            |               |
+| Vibrio_vulnificus               | X                 |                            |               |
 
-Note that variant detection for Streptococcus\_pneumoniae PBPs uses a new mechanism
+Note that variant detection for Streptococcus\_pneumoniae PBPs uses a mechanism
 identifying divergent alleles. See [[Interpreting Results|Interpreting results#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae]] for more
 information.
 
