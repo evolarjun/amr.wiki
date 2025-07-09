@@ -124,7 +124,7 @@ These methods are indicated when AMRFinderPlus detects a mutation; mutation dete
 
 ### Method column for StxTyper results (stx_operon)
 
-When run with the `--organism Escherichia` and `--nucleotide` options, StxTyper will be run. If it finds an Stx operon AMRFinderPlus will put the contents of the "operon" column into the "Method column". The values can be COMPLETE, PARTIAL, PARTIAL\_CONTIG\_END, EXTENDED, INTERNAL_STOP, FRAMESHIFT, AMBIGUOUS, and COMPLETE\_NOVEL. See https://github.com/ncbi/stxtyper for a description of what those mean.
+When run with the `--organism Escherichia` and `--nucleotide` options, StxTyper will be run. If it finds an Stx operon AMRFinderPlus will put the contents of the "operon" column into the "Method column". The values can be **COMPLETE**, **PARTIAL**, **PARTIAL\_CONTIG\_END**, **EXTENDED**, **INTERNAL_STOP**, **FRAMESHIFT**, **AMBIGUOUS**, and **COMPLETE\_NOVEL**. See https://github.com/ncbi/stxtyper for a description of what those mean.
 
 ## Element Type and Subtype
 
