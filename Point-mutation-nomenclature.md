@@ -1,6 +1,8 @@
 Point mutation nomenclature
 =============================
 
+Note that the point mutation nomenclature is not totally standard because we have tried to conform to the literature so that point mutations with extensive literature are named in a way that a reader of the literature should recognize. This means that in a few cases coordinates reported may differ from how they are identified in the reference data using the software. 
+
 Point mutation nomenclature for AMRFinderPlus is as follows. The basic format is:
 
     <gene_symbol>_<reference><position><mutation>
@@ -9,7 +11,7 @@ Point mutation nomenclature for AMRFinderPlus is as follows. The basic format is
 
 - `<reference>` - This is the reference sequence that is replaced. Usually it will be a single amino-acid or nucleotide, but for deletions it may be multiple amino-acids.
 
-- `<position>` - The position in the reference of the reference sequence relative to the start of the gene. Promoter mutations will have a negative number e.g., [mtrR_G-131A](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:mtrR_G-131A). Note that these positions are designed to match the literature, and as you might imagine from the above promoter mutation the position won't necessarily be an offset from the start of the reference sequence used by AMRFinderPlus. 
+- `<position>` - The position in the reference of the reference sequence relative to the start of the gene. Promoter mutations will have a negative number e.g., [mtrR_G-131A](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:mtrR_G-131A). Note that these positions are designed to match the literature, and as you might imagine from the above promoter mutation the position won't necessarily be an offset from the start of the reference sequence used by AMRFinderPlus. One non-standard example is the promoter mutations for blaTEM which use an offset from an identified reference start in order to match the [Sutcliff numbering system](https://pubmed.ncbi.nlm.nih.gov/358200/) e.g., [blaTEMp_C141G](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#blaTEMp_C141G).
 
 - `<mutation>` - This varies depending on the type of mutation and is sometimes composed of multiple parts
    - An amino acid or nucleotide sequence as in [gyrA_S83I](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#allele:gyrA_S83I).
