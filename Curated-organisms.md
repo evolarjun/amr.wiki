@@ -24,7 +24,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Aeromonas sobria               | X                   |                       |                 |                       |
  | Aeromonas veronii              | X                   |                       |                 |                       |
  | Bacillus cereus                | X                   |                       | X               |                       |
- | Bordetella pertussis           |                     |                       |                 |                       |
+ | Bordetella pertussis           |                     | X                     |                 |                       | Point mutations are not fully curated |
  | Burkholderia cepacia complex   | X                   | X                     | X               |                       |
  | Burkholderia mallei            | X                   | X                     |                 |                       |
  | Burkholderia pseudomallei group| X                   | X                     | X               |                       |
