@@ -121,7 +121,9 @@ See our our [AMRFinderPlus paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8
 
 ## How to cite
 
-To make your methods repeatable you should state both the version of the software and the version of the database that you used in your work. For example: "We used AMRFinderPlus version 3.11.11 with database version 2023-04-17.1 to identify antimicrobial resistance genes and point mutations in the assemblies (Feldgarden et al. 2021)."
+To make your methods repeatable you should state both the version of the software and the version of the database that you used in your work. You can get the software and database version information by running `amrfinder -V`
+
+For example: "We used AMRFinderPlus version 3.11.11 with database version 2023-04-17.1 to identify antimicrobial resistance genes and point mutations in the assemblies (Feldgarden et al. 2021)."
 
 ### Citation
 
