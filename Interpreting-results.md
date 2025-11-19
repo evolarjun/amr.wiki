@@ -135,13 +135,23 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | AMR           | AMR               | Antimicrobial resistance gene |
 | AMR           | AMR-SUSCEPTIBLE   | Not used in AMRFinderPlus output, but in the Reference Gene Catalog (see [note](#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae) below) |
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
+| AMR           | POINT_DISRUPT     | Point mutations that were not specifically curated, but that look likely to disrupt the function of a gene that is known to increase resistance when gene function is disrupted |
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
 | VIRULENCE     | STX\_TYPE         | StxTyper operon type. See also https://github.com/ncbi/stxtyper. |
 | STRESS        | ACID              | Acid resistance gene |
 | STRESS        | BIOCIDE           | Biocide resistance gene |
 | STRESS        | HEAT              | Heat resistance gene |
-| STRESS        | METAL             | Metal resistance gene | 
+| STRESS        | METAL             | Metal resistance gene |
+
+#### A note about POINT_DISRUPT
+
+AMRFinderPlus version 4.2 added the ability for AMRFinderPlus to identify novel
+putatively function disrupting mutations in genes known to affect resistance
+when disrupted. It should detect some, but not all frame shift, indel, and
+nonsense mutations in those genes and report them with this subtype. Since
+these mutations are not curated there may not be evidence of the effect of
+these mutations in the literature.
 
 #### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ and _Neisseria gonorrhoeae_
 
@@ -207,11 +217,12 @@ elements of the fusion.  This behavior is subject to change.
 
 ### Frame shifted proteins
 
-AMRFinderPlus has no explicit detection of frame shifts. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it.
+AMRFinderPlus has no explicit detection of frame shifts in normal gene detection. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it. The POINT_DISRUPT functionality does detect frame shifts that putatively disrupt protein function in those genes, but that detection is not yet enabled on regular aquired AMR genes.
 
 ### Input file formats
 
-File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
+File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and error messages.
 
-If you find bugs or have other questions/comments please email
-us at pd-help@ncbi.nlm.nih.gov.
+If you find bugs or have other questions/comments that haven't been addressed
+in the documentation please email us at pd-help@ncbi.nlm.nih.gov or create an
+[issue](/ncbi/amr/issues) on GitHub.

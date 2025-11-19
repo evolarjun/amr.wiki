@@ -65,7 +65,7 @@ For example to filter for 'core' genes only:
 
 To use the technique described here you need to know what column number you
 want to filter on. For example to filter a run for only beta-lactam resistance
-genes: For a combined (protein + nucleotide) of AMRFinderPlus the "Class"
+genes with a combined (protein + nucleotide) run of AMRFinderPlus the "Class"
 column is column 11. (This uses the [AMRFinderPlus test
 data](https://raw.githubusercontent.com/ncbi/amr/master/test_both.expected)
 included with the source code)
@@ -90,7 +90,7 @@ AMRFinderPlus reads and writes some fairly large temporary files in `/tmp`, so i
 
 
 ### Using Prokka or RAST GFF files with AMRFinderPlus 
-__DEPRICATED__
+__DEPRICATED, use the [`--annotation_format`](Running-AMRFinderPlus#the---annotation_format-format-option) option for these annotations__
 
 As of version 3.10.38 AMRFinderPlus includes an `--annotation_format` option ([See documentation](Running-AMRFinderPlus#input-file-formats))to automatically parse the output of [Prokka](https://github.com/tseemann/prokka) and [RAST](https://rast.nmpdr.org/).  This section is maintained becuase it illustrates a way of making other annotation outputs compatible with AMRFinderPlus.
 

@@ -5,7 +5,7 @@
 ## AMRFinderPlus database
 
 For more information on the format and methods used to compile the database see
-the [[AMRFinderPlus database page|AMRFinderPlus-database]].
+the [[AMRFinderPlus database documentation|AMRFinderPlus-database]].
 
 The AMRFinderPlus database is generated at NCBI and curation is ongoing. The
 most recent versions are available at
@@ -48,9 +48,18 @@ hierarchy exists, it must match at least one HMM up the hierarchy at above cutof
 
 ## Translated DNA searches (-n)
 
-Translated AMRFinder can help to identify partial, split or unannotated AMR proteins. It runs BLASTX of the assembly genomic sequences against the AMR protein database with the parameters: `-word_size 3 -evalue 1e-10 -query_gencode <GENCODE> -seg no -comp_based_stats 0 -max_target_seqs 10000 -show_gis`. The algorithm for selecting hits is as described above for proteins, but HMM searches are not performed.
+Translated AMRFinder can help to identify partial, split or unannotated AMR
+proteins. It runs BLASTX of the assembly genomic sequences against the AMR
+protein database with the parameters: `-word_size 3 -evalue 1e-10
+-query_gencode <GENCODE> -seg no -comp_based_stats 0 -max_target_seqs 10000
+-show_gis`. The algorithm for selecting hits is as described above for
+proteins, but HMM searches are not performed.
 
 ## Point mutation identification
+
+Point mutations are curated on an
+[`--organism`](Running-AMRFinderPlus#--organism-option) specific basis and are
+identified when AMRFinderPlus is run with the curated `--organism` option.
 
 Point mutations are identified by blastn alignments that must cover at least 50%
 of the reference (or `--coverage_min` if set) at 90% identity (or `--ident_min`
@@ -58,6 +67,26 @@ if set). Offsets are calculated relative to the beginning of the reference and
 reported in that coordinate system. That is if there are indels within the
 query sequence the coordinates of the point mutation will reflect the offset
 from the start codon in the reference rather than in the query sequence.
+
+### POINT\_DISRUPT point mutations
+
+Mutations in some genes that are known to be associated with resistance when
+dirupted are detected by AMRFinderPlus and have the subtype POINT_DISRUPT. See
+the Reference Gene Catalog for a [list of POINT\_DISRUPT
+genes](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#POINT_DISRUPT) and in
+what taxa they are searched for (add the "whitelisted taxa" column to see which
+organisms are curated for each of the genes). AMRFinderPlus identifies these
+disrupted genes using translated BLAST against nucleotides to be able to
+correctly identify frame shifts and indels where translation may not be
+complete and annotations may miss these non-functional genes. This means that
+they are only identified when the `--nucleotide` option is used along with the
+corresponding [`--organism`](Running-AMRFinderPlus#--organism-option).
+
+Because translated BLAST is used to identify the disrupting mutations it is
+possible that some mutations may be missed, especially if they occur at the
+ends of genes where not enough identical sequence may be present for BLAST to
+detect an aligning fragment. Very large insertions may only show up as partial
+alignments and may not be reported.
 
 ## AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ PBP genes
 

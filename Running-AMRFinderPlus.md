@@ -204,7 +204,7 @@ For information on which organisms our curators have specifically worked on and 
 | Organism option                 | Point mutations   | Blacklisted `--plus` genes | Notes         |
 | :-------------------------------| :---------------: | :------------------------: | :------------ |
 | Acinetobacter_baumannii         | X                 |                            | Use for the [_A. baumannii-calcoaceticus_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=909768) |
-| Bordetella_pertussis            | X.                |.                           |
+| Bordetella_pertussis            | X                 |                            |
 | Burkholderia_cepacia            | X                 |                            | Use for the [_Burkholderia cepacia_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=87882) |
 | Burkholderia_mallei             | X                 |                            |               |
 | Burkholderia_pseudomallei       | X                 |                            | Use for the [_Burkholderia pseudomallei_ species complex](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111527) |
@@ -442,7 +442,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ          NimIJ family
 
 ### Fields:
 
-- __Protein id - This is from the FASTA defline for the protein or DNA sequence.
+- __Protein id__ - This is from the FASTA defline for the protein or DNA sequence.
 - __Contig id__ - (optional) Contig name.
 - __Start__ - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig.
 - __Stop__ - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig.  Note that for protein hits (where the Method is HMM or ends in P) the coordinates are taken from the GFF, which means that for circular contigs when the protein spans the contig break the stop coordinate may be larger than the contig size (see the [GFF3 standard](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) for details)
@@ -450,7 +450,7 @@ nimIJ_hmm                contigX       1  501      + nimIJ          NimIJ family
 - __Element symbol__ - Gene or gene-family symbol for protein or nucleotide hit. For point mutations it is a combination of the gene symbol and the SNP definition separated by "\_", for stx operons it is the operon type/subtype followed by "\_operon". Point mutations are the gene followed by "\_" then the mutation. See also [StxTyper README](https://github.com/ncbi/stxtyper/blob/main/README.md) and [[Point mutation nomenclature]].
 - __Element name__ - Full-text name for the protein, RNA, or point mutation.
 - __Scope__ - The AMRFinderPlus database is split into 'core' AMR proteins that are expected to have an effect on resistance and 'plus' proteins of interest added with less stringent inclusion criteria. These may or may not be expected to have an effect on phenotype. 
-- __Type__ - AMRFinder+ genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE. See [Element Type and Subtype](Interpreting-results#element-type-and-subtype) for more details.
+- __Type__ - AMRFinderPlus genes are placed into functional categories based on predominant function AMR, STRESS, or VIRULENCE. See [Element Type and Subtype](Interpreting-results#element-type-and-subtype) for more details.
 - __Subtype__ - Further elaboration of functional category into (ACID, AMR, BIOCIDE, HEAT, METAL, POINT, POINT_DISRUPT, STX_TYPE) if more specific category is available, otherwise he element is repeated. See [Element Type and Subtype](Interpreting-results#element-type-and-subtype) for more details.
 - __Class__ - For AMR genes this is the class of drugs that this gene is known to contribute to resistance of. 
 - __Subclass__ - If more specificity about drugs within the drug class is known it is elaborated here. 
