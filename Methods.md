@@ -77,8 +77,7 @@ genes](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#POINT_DISRUPT) and in
 what taxa they are searched for (add the "whitelisted taxa" column to see which
 organisms are curated for each of the genes). AMRFinderPlus identifies these
 disrupted genes using translated BLAST against nucleotides to be able to
-correctly identify frame shifts and indels where translation may not be
-complete and annotations may miss these non-functional genes. This means that
+correctly identify nonsense mutations, indels, and frame shifts. This means that
 they are only identified when the `--nucleotide` option is used along with the
 corresponding [`--organism`](Running-AMRFinderPlus#--organism-option).
 
