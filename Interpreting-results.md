@@ -148,10 +148,10 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 
 AMRFinderPlus version 4.2 added the ability for AMRFinderPlus to identify novel
 putatively function disrupting mutations in genes known to affect resistance
-when disrupted. It should detect some, but not all frame shift, indel, and
+when disrupted. AMRFinderPlus will detect frame shift, indel, and
 nonsense mutations in those genes and report them with this subtype. Since
 these mutations are not curated there may not be evidence of the effect of
-these mutations in the literature.
+these mutations in the literature. See [Methods](Methods#point_disrupt-point-mutations) for more details.
 
 #### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ and _Neisseria gonorrhoeae_
 
