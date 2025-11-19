@@ -135,7 +135,7 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | AMR           | AMR               | Antimicrobial resistance gene |
 | AMR           | AMR-SUSCEPTIBLE   | Not used in AMRFinderPlus output, but in the Reference Gene Catalog (see [note](#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae) below) |
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
-| AMR           | POINT_DISRUPT     | Point mutations that were not specifically curated, but that look likely to disrupt the function of a gene that is known to increase resistance when gene function is disrupted |
+| AMR           | POINT_DISRUPT     | Point mutations that were not specifically curated, but that look likely to disrupt the function of a gene that is known to increase resistance when gene function is disrupted (see [note](#a-note-about-point_disrupt) below)|
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
 | VIRULENCE     | STX\_TYPE         | StxTyper operon type. See also https://github.com/ncbi/stxtyper. |
