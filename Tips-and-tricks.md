@@ -60,9 +60,9 @@ This requires that the `--name` option be used to identify each assembly.
 
 Use the short perl script [amr2matrix.pl](amr2matrix.pl). E.g.:
 
-  amrfinder -n assembly1.fa --name assembly1 > assembly1.amrfinder
-  amrfinder -n assembly2.fa --name assembly2 > assembly2.amrfinder
-  perl amr2matrix.pl *.amrfinder > matrix.tsv
+      amrfinder -n assembly1.fa --name assembly1 > assembly1.amrfinder
+      amrfinder -n assembly2.fa --name assembly2 > assembly2.amrfinder
+      perl amr2matrix.pl *.amrfinder > matrix.tsv
 
 ## Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
 
