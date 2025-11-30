@@ -1,7 +1,9 @@
 #!/usr/bin/env perl
+
 # Note that this was mostly vibe coded and that it is released under
 # the same public domain license as AMRFinderPlus
 # See https://github.com/ncbi/amr/blob/master/LICENSE
+
 use strict;
 use warnings;
 my $usage_msg = <<END;
