@@ -2,6 +2,7 @@
 * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
 * [Combine mutliple AMRFinderPlus output files](#combine-mutliple-amrfinderplus-output-files)
 * [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
+* [Convert AMRFinderPlus output files to a presence/absence matrix](#convert-amrfinderplus-output-files-to-a-presenceabsence-matrix)
 * [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
 * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
 * [Using Prokka or RAST GFF files with AMRFinderPlus (depricated)](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
@@ -57,7 +58,7 @@ Note that this obscures a lot of detail that could affect your determination of 
 
 This requires that the `--name` option be used to identify each assembly.
 
-Use the short perl script [amr2matrix.pl]. E.g.:
+Use the short perl script [amr2matrix.pl](amr2matrix.pl). E.g.:
 
   amrfinder -n assembly1.fa --name assembly1 > assembly1.amrfinder
   amrfinder -n assembly2.fa --name assembly2 > assembly2.amrfinder
