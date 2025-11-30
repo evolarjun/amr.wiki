@@ -51,6 +51,18 @@ head -1 $(ls *.amrfinder | head -1) > combined.tsv
 grep -h -v 'Protein identifier' *.amrfinder >> combined.tsv
 ```
 
+### Convert AMRFinderPlus output files to a presence/absence matrix
+
+Note that this obscures a lot of detail that could affect your determination of the functional impact of AMRFinderPlus hits.
+
+This requires that the `--name` option be used to identify each assembly.
+
+Use the short perl script [amr2matrix.pl]. E.g.:
+
+  amrfinder -n assembly1.fa --name assembly1 > assembly1.amrfinder
+  amrfinder -n assembly2.fa --name assembly2 > assembly2.amrfinder
+  perl amr2matrix.pl *.amrfinder > matrix.tsv
+
 ### Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
 
 There are, of course, many ways to do this. Ex:
