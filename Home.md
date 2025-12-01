@@ -29,20 +29,20 @@ recent release version of the database before using. See [[New in AMRFinderPlus]
 
 - blaKPC-2 is not the same as blaKPC-52. AMRFinderPlus answers the question "What is this gene?", not what it looks like it might be. Heirarchical database and parameters are designed to deliver accurate names and symbols. 
 - Our database is lovingly curated by senior microbiologists with over 50 years of collective annotation experience. 
-- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
+- The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes from the core set (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
 - Results and names are based on _protein_ sequence, not _nucleotide_ sequence because function is dependent on protein sequence.
 
 ### Why not use AMRFinderPlus?
 - It only supports assembled contigs, not reads.
 - The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes from the 'core' database (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
-- It is usually slower than tools that just run one of blastn, blastp, or HMMER.
+- It may be slower than tools that just run one of blastn, blastp, or HMMER.
 
 Other options: [ABRicate](https://github.com/tseemann/abricate), [Ariba](https://github.com/sanger-pathogens/ariba), [Resfinder](https://cge.cbs.dtu.dk/services/ResFinder/), [RGI](https://card.mcmaster.ca/analyze/rgi), [SRST2](https://github.com/katholt/srst2), etc.
 -->
 
 # Installation
 
-AMRFinder requires BLAST and HMMER. We provide instructions using BioConda to
+AMRFinderPlus requires BLAST and HMMER. We provide instructions using BioConda to
 install the prerequisites.
 
 [[Installation Instructions|Installing-AMRFinder]]
@@ -55,7 +55,7 @@ install the prerequisites.
 
 # Methods
 
-AMRFinder can be run in multiple modes with protein sequence as input and/or
+AMRFinderPlus can be run in multiple modes with protein sequence as input and/or
 with DNA sequence as input. To get maximum information it should be run with
 both protein and nucleotide. When run with protein sequence it uses both BLASTP
 and HMMER to search protein sequences for AMR genes along with a hierarchical
