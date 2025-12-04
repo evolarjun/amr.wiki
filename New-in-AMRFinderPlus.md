@@ -1,4 +1,4 @@
-# AMRFinderPlus 4.2.4
+# AMRFinderPlus 4.2
 
 __WARNING:__ This version has a different database format from versions 1.0-4.0 and is not compatible with those database versions (ie. this is not compatible with database releases before 2025-12-03.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 

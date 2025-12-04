@@ -48,6 +48,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Flavobacterium psychrophilum   | X                   |                       |                 |                       |
  | Francisella tularemia          |                     |                       |                 |                       |
  | Haemophilus influenzae         | X                   | X                     |                 |                       |
+ | Helicobacter pylori            | X                   | X                     |                 |                       | Point mutations are not fully curated
  | Klebsiella aerogenes           | X                   | X                     |                 |                       |
  | Klebsiella oxytoca             | X                   | X                     | X               |                       |
  | Klebsiella penumoniae          | X                   | X                     | X               |                       |
