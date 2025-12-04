@@ -3,7 +3,7 @@
 [![Latest AMRFinderPlus version](https://img.shields.io/github/v/release/ncbi/amr)](https://github.com/ncbi/amr/releases/latest) [![Latest Anaconda version](https://img.shields.io/conda/vn/bioconda/ncbi-amrfinderplus)](https://anaconda.org/bioconda/ncbi-amrfinderplus) [![Latest DockerHub version](https://img.shields.io/docker/v/ncbi/amr/latest?label=docker%20hub)](https://hub.docker.com/r/ncbi/amr)
 <!-- See https://github.com/badges/shields -->
 
-## Overview for AMRFinderPlus 4.0
+## Overview for AMRFinderPlus 4.2
 
 This software and the accompanying database identify acquired antimicrobial
 resistance genes in bacterial protein and/or assembled nucleotide sequences as
@@ -18,10 +18,10 @@ surveillance. See the [Note regarding Genotype vs.
 Phenotype](Interpreting-results#note-regarding-genotype-vs-phenotype) for more
 information.
 
-As of version 4.0 AMRFinderPlus includes [StxTyper](https://github.com/ncbi/stxtyper).
-
-Run amrfinder -u to get the most
-recent release version of the database before using. See [[New in AMRFinderPlus]] and the [list of releases](https://github.com/ncbi/amr/releases) for more information on what's new.
+Run amrfinder -u to get the most recent release version of the database before
+using. See [[New in AMRFinderPlus]] and the [list of
+releases](https://github.com/ncbi/amr/releases) for more information on what's
+new.
 
 <!--
 
