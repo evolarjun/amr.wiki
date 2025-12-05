@@ -346,6 +346,8 @@ Fields in the defline are separated by '|' characters and are as follows:
 7. Resistance mechanism type
 8. Protein name with ' ' replaced by '_'
 
+These fields are followed by a space then the source of the sequence in the format <accession>:<start>-<stop> (e.g., AF461173.1:329-1288).
+
 ## `AMR.LIB`
 HMM library in HMMER3 ASCII text format. Each model in the AMR.LIB has a format similar to the HMMs of Pfam (see http://pfam.xfam.org ).
 
