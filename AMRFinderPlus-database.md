@@ -336,10 +336,9 @@ these sequences include the stop codon.  Note that as in the `AMRProt.fa` file
 there are duplicated sequences (for fusion genes).
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein GI that this sequence codes for
-2. Protein accession
-3. DNA accession
-4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
+1. Protein accession
+2. DNA accession
+3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
 6. The parent node\_id if the protein is an allele, otherwise the same node\_id as
