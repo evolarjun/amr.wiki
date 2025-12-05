@@ -19,6 +19,8 @@ The [[bioconda installation|Install with bioconda]] doesn't yet include the test
        -O ${BASE_URL}/test_dna.expected \
        -O ${BASE_URL}/test_dna_mut_all.expected \
        -O ${BASE_URL}/test_prot.expected \
+       -O ${BASE_URL}/test_disrupt.fa \
+       -O ${BASE_URL}/test_disrupt.expected \
        -O ${BASE_URL}/test_amrfinder.sh
 ```
 
