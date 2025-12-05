@@ -307,12 +307,23 @@ of the gene/allele that we have assigned them. This FASTA file has a custom
 formatted defline with additional metadata used by AMRFinderPlus to name
 elements. Protein sequences are terminated with a "\*" character for the stop
 codon. Fusion proteins have two FASTA entries, one describing the activity of
-each component. Point mutation references may also be present in mutant forms
-to aid in blast-based detection of frame-shifts and mutations within one
-amino-acid of the amino- or carboxy-terminals. 
+each component. 
+
+Point mutation references may also be present in mutant forms to aid in
+blast-based detection These will have the first field in the format:
+\<accession\>:\<position\>:\<mutation\> e.g.,
+WP\_004179093.1:129:pmrB\_ALNQLV129del. The following cases are when mutated
+references are included in AMRProt.fa:
+
+- have a frame shift, or
+- have a deletion with length >= 5 aa, or
+- have an insertion with length >= 5 aa, or
+- have a mutation at position <= 1 aa, or
+- have a mutation at position >= length - 1 aa.
+
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field. E.g.: WP\_004179093.1:129:pmrB\_ALNQLV129del
+1. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field (see above)
 2. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 3. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 4. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
