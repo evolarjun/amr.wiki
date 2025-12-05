@@ -126,7 +126,7 @@ Within each database directory there are the following files
 * `AMRProt-suppress.tsv` - Tab-delimited file of `-O/--organism` argument and
   protein id to suppress
 * `AMRProt-susceptible.tsv` - Tab-delimited file of proteins that are only
-  reported when forms are more divergent
+  reported when forms are more divergent. This also includes POINT_DISRUPT genes that are associated with resistance when disrupted.
 * `mapgenelist.txt` - Tab-delimited file used to categorize gene symbols for the Element symbol filter in the MicroBIGG-E Map
 
 # File formats
@@ -480,7 +480,7 @@ variants
 1. __taxgroup__: `--organism` to report these genes
 2. __gene_symbol__: Gene symbol to report
 3. __accession_version__: Accession of the reference protein
-4. __resistance_cutoff__: Only report genes more divergent then this cutoff
+4. __resistance_cutoff__: Only report genes more divergent then this cutoff. A value of 0 indictes that this gene is used for POINT_DISRUPT functionality and will only be reported if there is a lesion. See [POINT_DISRUPT](https://github.com/evolarjun/amr/wiki/Methods#point_disrupt-point-mutations) for more details.
 5. __class__: The functional "class" for this gene when reported (see [[Class
    and subclass|Interpreting-results#class-and-subclass]] for an explanation)
 6. __subclass__: The functional "subclass" for this gene when reported (see
