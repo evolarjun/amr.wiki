@@ -312,7 +312,7 @@ each component.
 Point mutation references may also be present in mutant forms to aid in
 blast-based detection These will have the first field in the format:
 \<accession\>:\<position\>:\<mutation\> e.g.,
-WP\_004179093.1:129:pmrB\_ALNQLV129del. The following cases are when mutated
+`WP\_004179093.1:129:pmrB\_ALNQLV129del`. The following cases are when mutated
 references are included in AMRProt.fa:
 
 - have a frame shift, or
