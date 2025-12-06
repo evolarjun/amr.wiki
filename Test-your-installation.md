@@ -11,17 +11,7 @@ The [[bioconda installation|Install with bioconda]] doesn't yet include the test
 
 ```bash
     BASE_URL=https://raw.githubusercontent.com/ncbi/amr/master
-    curl --silent -L \
-       -O ${BASE_URL}/test_dna.fa \
-       -O ${BASE_URL}/test_prot.fa \
-       -O ${BASE_URL}/test_prot.gff \
-       -O ${BASE_URL}/test_both.expected \
-       -O ${BASE_URL}/test_dna.expected \
-       -O ${BASE_URL}/test_dna_mut_all.expected \
-       -O ${BASE_URL}/test_prot.expected \
-       -O ${BASE_URL}/test_disrupt.fa \
-       -O ${BASE_URL}/test_disrupt.expected \
-       -O ${BASE_URL}/test_amrfinder.sh
+    curl --silent --location -O ${BASE_URL}/test_amrfinder.sh
 ```
 
 Then to test the version of `amrfinder` that is in your `PATH` (e.g., installed with Bioconda) type
@@ -70,4 +60,4 @@ conda update -c bioconda -y ncbi-amrfinderplus
 
 ## Email
 
-If you are still having trouble installing AMRFinderPlus or have any questions let us know by emailing us at pd-help@ncbi.nlm.nih.gov. 
+If you are still having trouble installing AMRFinderPlus or have any questions let us know by opening an [issue on GitHub](https://github.com/ncbi/amr/issues?q=is%3Aissue) or emailing us at pd-help@ncbi.nlm.nih.gov. 
