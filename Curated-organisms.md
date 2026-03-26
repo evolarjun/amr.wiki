@@ -69,6 +69,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Shewanella algae               | X                   |                       |                 |                       |
  | Shigella                       | X                   | X                     | X               | X                     |
  | Staphylococcus aureus          | X                   | X                     | X               | X                     |
+ | Staphylococcus epidermidis     | X                   |                       |                 |                       | Point mutations are not fully curated |
  | Staphylococcus pseudintermedius| X                   | X                     | X               |                       |
  | Streptococcus agalactiae       | X                   | X                     |                 |                       |
  | Streptococcus iniae            | X                   |                       |                 |                       |
