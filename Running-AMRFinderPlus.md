@@ -226,6 +226,7 @@ For information on which organisms our curators have specifically worked on and 
 | Salmonella                      | X                 | X                          |               |
 | Serratia_marcescens             | X                 |                            |               |
 | Staphylococcus_aureus           | X                 |                            |               |
+| Staphylococcus_epidermidis.     | X                 |                            |               | 
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
