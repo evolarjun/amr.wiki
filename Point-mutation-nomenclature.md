@@ -7,7 +7,7 @@ Point mutation nomenclature for AMRFinderPlus is as follows. The basic format is
 
     <gene_symbol>_<reference><position><mutation>
 
-- `<gene_symbol>` - Gene symbol for the reference "wildtype" protein (e.g., parC, 23S)
+- `<gene_symbol>` - Gene symbol for the reference "wildtype" gene (e.g., parC, 23S)
 
 - `<reference>` - This is the reference sequence that is replaced. Usually it will be a single amino-acid or nucleotide, but for deletions it may be multiple amino-acids.
 
