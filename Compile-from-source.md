@@ -9,6 +9,19 @@ AMRFinderPlus was developed with g++ (GCC) 7.3.0 and libcurl 7.61.1
 
 To install binaries see [[Installing AMRFinder]].
 
+# TLDR / Quickstart
+```bash
+git clone https://github.com/ncbi/amr.git
+cd amr
+git checkout master
+git submodule update --init
+make
+./amrfinder -u  # optional
+make test       # optional
+make install
+amrfinder -u
+```
+
 # Downloading
 
 You can clone the repository using 
@@ -32,7 +45,7 @@ make clean
 make DEFAULT_DB_DIR=/usr/local/share/amrfinder/data
 ```
 
-You may also have to adjust flags in the Makefile for libcurl and for different versions of GCC or other compilers.
+You may have to adjust flags in the Makefile for libcurl and for different versions of GCC or other compilers.
 
 # Installation
 
@@ -47,7 +60,7 @@ make install INSTALL_DIR=$HOME/amrfinder
 
 # Get an AMRFinderPlus database
 
-Remember you will need to get an AMRFinderPlus database in order to run AMRFinderPlus.
+Remember you will need to download an AMRFinderPlus database before you can run AMRFinderPlus.
 
 You can do that by running `amrfinder -U`
 
