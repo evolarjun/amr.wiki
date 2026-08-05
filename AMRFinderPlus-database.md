@@ -10,9 +10,15 @@ on acquired or intrinsic AMR gene products including point mutations in a limite
 
 The 'plus' subset include a less-selective set of genes of interest including genes involved in virulence, biocide, heat, metal, and acid resistance. 
 
-The most recent database release can be found in <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest> and a log of changes with each release is available in the [changes.txt](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changes.txt) file. Note that this database is compiled as part of the National Database of
-Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the
-data is available at
+The most recent database release can be found in
+<https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest>
+and a log of changes with each release is available in the
+[changes.txt](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changes.txt)
+file, and for previous releases in the
+[changelogs/](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changelogs/)
+directory on FTP.. Note that this database is compiled as part of the National
+Database of Antibiotic Resistant Organisms (NDARO) and more user-friendly
+access to the data is available at
 https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of
 this document describes the format and structure of the database as it used by
 AMRFinderPlus. 
@@ -65,13 +71,14 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
                         |- changes.txt
                         |- min_software_version.txt
                         |- version.txt
-                        |- changes.txt
                         |- taxgroup.tsv
                         |- ReferenceGeneCatalog.txt
                         |- ReferenceGeneHierarchy.txt
                         |- amr_targets.fa
                         |- database_format_version.txt
                         |- mapgenelist.txt
+                        |- changelogs/
+                               |- <database_version>.txt 
                    |- YYYY-MM-DD.#
                    ...
 
@@ -113,6 +120,7 @@ Within each database directory there are the following files
 * `AMR_DNA-*.tab` - Tab-delimited file of nucleotide point-mutation information
 * `changes.txt` - A human-readable log listing the updates/changes with each
   release of the database
+* `changelogs/*.txt` Change logs from previous versions of ARMFinderPlus
 * `min_software_version.txt` - To enable software to detect compatible database
   this is the database format version
 * `taxgroup.tsv` - For NCBI Pathogen Detection taxonomic group -> organism
