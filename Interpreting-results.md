@@ -30,6 +30,9 @@ inclusion of that gene in the database. The Sequence name, Type, Subtype,
 Class, and Subclass provides an estimation of the category and
 function for the gene.
 
+Element symbols are generated based on the [Reference Gene Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) except for point mutations which are curated and listed in the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#subtype:POINT) along with more information about the curated [reference proteins](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#*:*%20AND%20NOT%20subtype:POINT) for genes. 
+
+
 ## The "Scope" column and the `--plus` option
 
 AMRFinderPlus splits the database into two subsets. By default it only returns genes in the 'core' subset.
@@ -49,17 +52,17 @@ AMRFinderPlus splits the database into two subsets. By default it only returns g
 
 Important information about how likely the hit is to be functional and/or how
 novel a hit is can be found in the "method" column. A description of possible
-values is listed on the [[Running AMRFinderPlus page|Running-AMRFinderPlus#fields]]. 
-Note that for BLAST-based "Methods" there is a suffix of either 'X' or 'P'
-that indicates whether it was found using translated genomic sequence or
-protein sequence. 
+values is listed on the [[Running AMRFinderPlus
+page|Running-AMRFinderPlus#fields]].  Note that for most of the BLAST-based
+"Methods" there is a suffix of either 'X' or 'P' that indicates whether it was
+found using translated genomic sequence or protein sequence. 
 
 ### X, P, or N suffix
 
 The methods that can apply to either nucleotide or protein sequence have
 a suffix appended to designate which type of search was used for that line in
 the report. The suffix indicates whether the line was identified in a protein
-(_P_) or nucleotide translated (_X_) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits.  
+(_P_) or nucleotide translated (_X_) input file. Nucleotide BLAST (BLASTN) is used to identify nucleotide point mutations and POINTN is used as the Method for those hits. 
 
 Note as of version 3.10.11 BLASTX / POINTX / EXACTX results may actually come from `tblastn`. Tblastn is used instead of blastx to increase speed in some cases.
 
@@ -117,7 +120,11 @@ meet the BLAST cutoffs will show up as HMM-only hits.
 
 ### POINTX, POINTP, and POINTN
 
-These methods are indicated when AMRFinderPlus detects a mutation; mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. The suffixes X, N, and P refer to how the mutation was found: X indicates translated BLAST; P indicates protein BLAST; and N indicates nucleotide BLAST (nucleotide BLAST is used only for non-coding mutations such as 16S or promoter mutations). AMRFinderPlus does not report all point mutations in those genes, only ones that have been identified in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations. The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
+These methods are indicated when AMRFinderPlus detects a mutation; mutation detection is only enabled when an `--organism` option is included for a particular taxonomic group. The suffixes X, N, and P refer to how the mutation was found: X indicates translated BLAST; P indicates protein BLAST; and N indicates nucleotide BLAST (nucleotide BLAST is used only for non-coding mutations such as 16S or promoter mutations). AMRFinderPlus does not report all point mutations in those genes, only ones that have been identified in papers describing their functional relevance. Thus the absence of a POINTP, POINTX, or POINTN result does not mean that there are no functional point mutations, only that AMRFinderPlus was unable to find a gene with known point mutations. This could be either because the gene does not exist in the assembly, or the functional point mutation was not one included in the database. See [The Pathogen Detection Reference Gene Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates#/refgene/subtype:POINT) for a list of known point mutations, and for an explanation of the format we use see our [Point mutation nomenclature](Point-mutation-nomenclature). The `--mutation_all` option will create a file with all genotype calls made by AMRFinderPlus. With that output you can assess whether or not a specific gene was identified in the query sequence. 
+
+### Method column for StxTyper results (stx_operon)
+
+When run with the `--organism Escherichia` and `--nucleotide` options, StxTyper will be run. If it finds an Stx operon AMRFinderPlus will put the contents of the "operon" column into the "Method column". The values can be **COMPLETE**, **PARTIAL**, **PARTIAL\_CONTIG\_END**, **EXTENDED**, **INTERNAL_STOP**, **FRAMESHIFT**, **AMBIGUOUS**, and **COMPLETE\_NOVEL**. See https://github.com/ncbi/stxtyper for a description of what those mean.
 
 ## Element Type and Subtype
 
@@ -128,14 +135,25 @@ These fields describe the classification of the AMRFinderPlus gene. "Element typ
 | AMR           | AMR               | Antimicrobial resistance gene |
 | AMR           | AMR-SUSCEPTIBLE   | Not used in AMRFinderPlus output, but in the Reference Gene Catalog (see [note](#a-note-about-subtype-amr-susceptible-and-streptococcus-pneumoniae) below) |
 | AMR           | POINT             | Known point mutation associated with antimicrobial resistance |
+| AMR           | POINT_DISRUPT     | Point mutations that were not specifically curated, but that look likely to disrupt the function of a gene that is known to increase resistance when gene function is disrupted (see [note](#a-note-about-point_disrupt) below)|
 | VIRULENCE     | VIRULENCE         | Virulence gene |
 | VIRULENCE     | ANTIGEN           | Gene codes for a known antigen (these are often used for typing) |
+| VIRULENCE     | STX\_TYPE         | StxTyper operon type. See also https://github.com/ncbi/stxtyper. |
 | STRESS        | ACID              | Acid resistance gene |
 | STRESS        | BIOCIDE           | Biocide resistance gene |
 | STRESS        | HEAT              | Heat resistance gene |
-| STRESS        | METAL             | Metal resistance gene | 
+| STRESS        | METAL             | Metal resistance gene |
 
-#### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_
+#### A note about POINT_DISRUPT
+
+AMRFinderPlus version 4.2 added the ability for AMRFinderPlus to identify novel
+putatively function disrupting mutations in genes known to affect resistance
+when disrupted. AMRFinderPlus will detect frame shift, indel, and
+nonsense mutations in those genes and report them with this subtype. Since
+these mutations are not curated there may not be evidence of the effect of
+these mutations in the literature. See [Methods](Methods#point_disrupt-point-mutations) for more details.
+
+#### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ and _Neisseria gonorrhoeae_
 
 This is used for Pencillin-resistant Streptococcus pneumoniae pbp alleles,
 which are defined as those alleles which are below a protein identity threshold
@@ -163,46 +181,48 @@ For a list of all possible combinations of class and subclass see
 [[class-subclass]].  For AMR genes "Class" can be thought of as drug class, and
 'Subclass' contains a more specific drug designations where known. While most subclass designations are self-explanatory, a few others have particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase activity, but it might or might not confer resistance to other beta-lactams; "QUARTERNARY AMMONIUM" are quarternary ammonium compounds. Where the phenotypic information is incomplete, contradictory, or unclear, the "Class" value is used for the "Subclass" value.
 
-For some
-antigen and virulence genes that are often referred to by type, specific type
-information is included here as follows:
+For some antigen and virulence genes that are often referred to by type,
+specific type information is included here as follows:
 
 For eae (Intimin) genes the "Class" is INTIMIN, while the subclass contains the
 intimin type (ALPHA, BETA, EPSILON, GAMMA, IOTA, LAMBDA, or RHO).
 
 For stx (Siga toxin) genes the possibilities for "Class" and "Subclass" provide
-typing information as follows:
+typing information where possible. The two subunit genes (stxA and stxB) will have subclasses in lower case like 'stxB2a'. These may be less specific (e.g., 'stxA2') because some subunits can appear in multiple subclasses of stx. If the `-O Escherichia` option is used and StxTyper is run StxTyper is run and the subclass for the whole operon will be in all upper case. Only "COMPLETE" operons will be type to a subclass. See https://github.com/ncbi/stxtyper for more information.
 
-| Class | Subclass |
-| ----- | -------- |
-| STX1  |  STX1A   |
-| STX1  |  STX1B   |
-| STX1  |  STX1C   |
-| STX1  |  STX1D   |
-| STX2  |  STX2A   |
-| STX2  |  STX2B   |
-| STX2  |  STX2C   |
-| STX2  |  STX2D   |
-| STX2  |  STX2E   |
-| STX2  |  STX2F   |
-| STX2  |  STX2G   |
+## StxTyper output
+
+When the `--organism Escherichia` option is used and nucleotide input is provided, AMRFinderPlus will run [StxTyper](https://github.com/ncbi/stxtyper) on the assembly. If an Stx operon is found by StxTyper there will be a line with an element symbol of **stx\_operon** such as stx2a_operon and the Subclass field will also have the Stx type. Note that StxTyper will only subtype operons that are full length down to the subtype, otherwise it will just call stx1_operon or stx2_operon with no additional specificity. 
+
+The [Method column](#method-column-for-stxtyper) will contain the contents of the "operon" field of StxTyper. See [StxTyper](https://github.com/ncbi/stxtyper) for more information on how StxTyper works. 
+
+The "Closest reference accession" column will contain two accessions separated by a ',' where available; one accession for each of the protein references for the A and B subunits. These accessions are determined by StxTyper and may not match those identified by AMRFinderPlus because of differences in blast parameters, HMM searches, and source database accessions.
+
+The "% coverage of reference" and "% identity to reference" are left blank because StxTyper results are based on combining multiple independent translated blast hits. The % identity to the reference refers to the combined percent identity in amino acids of the alignable portion of the stxA and stxB subunits and is used in cutoffs by the StxTyping algorithm. See [StxTyper](https://github.com/ncbi/stxtyper) for more details.
 
 ## Known Issues
 
 ### Fusion genes
 
-Handling of fusion genes is still under active development. Currently they are
-reported as two lines, one for each portion of the fusion. Gene symbol, Protein
-name, Name of closest protein, HMM id, and HMM description are reported with respect to
-the individual elements of the fusion. This behavior is subject to change.
+Handling of fusion genes is still not finalized. Known fusion genes
+are presented on one line with a '/' in between each gene symbol (e.g.,
+aac(6')-Ie/aph(2'')-If2). The class and subclass are presented as a combination
+of what they would be for each of the individual genes. Two node IDs will be
+reported in the 'Hierarchy node" column separated by '::'. 
+
+Novel fusions of genes in our database will be presented on two lines, one for
+each portion of the fusion. Gene symbol, Protein name, Name of closest protein,
+HMM id, and HMM description are reported with respect to the individual
+elements of the fusion.  This behavior is subject to change.
 
 ### Frame shifted proteins
 
-AMRFinderPlus has no explicit detection of frame shifts. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it.
+AMRFinderPlus has no explicit detection of frame shifts in normal gene detection. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it. The POINT_DISRUPT functionality does detect frame shifts that putatively disrupt protein function in those genes, but that detection is not yet enabled on regular aquired AMR genes.
 
 ### Input file formats
 
-File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and messages.
+File format checking is rudimentary. Software behavior with incorrect input files is not defined, and error messages may be cryptic. Email us if you have questions or issues and we'll be happy to help and use your input to improve our error checking and error messages.
 
-If you find bugs or have other questions/comments please email
-us at pd-help@ncbi.nlm.nih.gov.
+If you find bugs or have other questions/comments that haven't been addressed
+in the documentation please email us at pd-help@ncbi.nlm.nih.gov or create an
+[issue](/ncbi/amr/issues) on GitHub.

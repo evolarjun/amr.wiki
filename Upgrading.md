@@ -25,7 +25,7 @@ Instructions for upgrading AMRFinderPlus depend on how it was installed in the f
 Bioconda installations
 ----------------------
 
-For Bioconda installations upgrading is simple:
+For Bioconda installations:
 
 If necessary
 
@@ -34,6 +34,16 @@ If necessary
 Then
 
     conda update -c conda-forge -c bioconda ncbi-amrfinderplus
+
+Sometimes conda refuses to `update` because it doesn't want to update dependencies. Force a specific version where `<version>` is replaced with the latest version:
+
+    conda install -c conda-forge -c bioconda ncbi-amrfinderplus=<version>
+
+E.g.:
+    
+    conda install -c conda-forge -c bioconda ncbi-amrfinderplus=4.2.5
+
+
 
 Binary installations
 --------------------
@@ -47,6 +57,7 @@ You should update your sources to the latest release version of the software (e.
 or download the latest sources from the [latest release](https://github.com/ncbi/amr/releases/latest). For example:
     
     git pull
+    git submodule update
     make clean
     make
 

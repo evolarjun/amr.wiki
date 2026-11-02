@@ -6,15 +6,19 @@ by the [Pathogen Detection](https://ncbi.nlm.nih.gov/pathogens/) isolate
 analysis system to provide results to the [Isolates
 browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates) and [MicroBIGG-E](https://www.ncbi.nlm.nih.gov/pathogens/microbigge) as well as the
 command-line version of [[AMRFinderPlus|home]]. The 'core' subset version focuses
-on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa.
+on acquired or intrinsic AMR gene products including point mutations in a limited set of taxa. As of version 4.0 AMRFinderPlus also includes [StxTyper](https://github.com/ncbi/stxtyper) which has a separate [DNA-sequence database](https://github.com/ncbi/stxtyper/blob/main/stx.prot) and [algorithm](https://github.com/ncbi/stxtyper/blob/main/METHODS.md) for typing Stx operons.
 
-The 'plus' subset include a less-selective set of genes of interest including
-genes involved in virulence, biocide, heat, metal, and acid
-resistance. 
+The 'plus' subset include a less-selective set of genes of interest including genes involved in virulence, biocide, heat, metal, and acid resistance. 
 
-The most recent database release can be found in <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest> and a log of changes with each release is available in the [changes.txt](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changes.txt) file. Note that this database is compiled as part of the National Database of
-Antibiotic Resistant Organisms (NDARO) and more user-friendly access to the
-data is available at
+The most recent database release can be found in
+<https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest>
+and a log of changes with each release is available in the
+[changes.txt](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changes.txt)
+file, and for previous releases in the
+[changelogs/](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/changelogs/)
+directory on FTP.. Note that this database is compiled as part of the National
+Database of Antibiotic Resistant Organisms (NDARO) and more user-friendly
+access to the data is available at
 https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/. The rest of
 this document describes the format and structure of the database as it used by
 AMRFinderPlus. 
@@ -55,23 +59,26 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
          |- database 
              |- <database format version> e.g., 3.10
                    |- YYYY-MM-DD.#
-                        |- fam.tab
-                        |- AMRProt
-                        |- AMRProt-mutation.tab
-                        |- AMRProt-suppress
-                        |- AMRProt-susceptible.tab
+                        |- fam.tsv
+                        |- AMRProt.fa
+                        |- AMRProt-mutation.tsv
+                        |- AMRProt-suppress.tsv
+                        |- AMRProt-susceptible.tsv
+                        |- AMR_CDS.fa
                         |- AMR.LIB
-                        |- AMR_CDS
-                        |- AMR_DNA-<organism>
-                        |- AMR_DNA-<organism>.tab
+                        |- AMR_DNA-<organism>.fa
+                        |- AMR_DNA-<organism>.tsv
                         |- changes.txt
                         |- min_software_version.txt
                         |- version.txt
-                        |- changes.txt
-                        |- taxgroup.tab
+                        |- taxgroup.tsv
                         |- ReferenceGeneCatalog.txt
                         |- ReferenceGeneHierarchy.txt
                         |- amr_targets.fa
+                        |- database_format_version.txt
+                        |- mapgenelist.txt
+                        |- changelogs/
+                               |- <database_version>.txt 
                    |- YYYY-MM-DD.#
                    ...
 
@@ -100,12 +107,12 @@ Within each database directory there are the following files
   organize and relate the genes and HMMs in the Pathogen Detection Reference
   Gene Catalog and Pathogen Detection Reference HMM Catalog. This hierarchy
   drives the gene idenfication and naming algorithm of AMRFinderPlus.
-* `fam.tab` - Tab-delimited file used internally by AMRFinderPlus to define the
+* `fam.tsv` - Tab-delimited file used internally by AMRFinderPlus to define the
   hierarchical structure behind the AMRFinderPlus database.
-* `AMRProt` - Curated AMR proteins in FASTA format with a custom formatted
+* `AMRProt.fa` - Curated AMR proteins in FASTA format with a custom formatted
   defline containing metadata used by AMRFinderPlus for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs.
-* `AMR_CDS` - Coding sequences for each protein in `AMRProt`. This file is not
+* `AMR_CDS.fa` - Coding sequences for each protein in `AMRProt.fa`. This file is not
   directly used by AMRFinderPlus, but is included because it is helpful in
   other analyses.
 * `AMR_DNA-*` - Curated resistance causing nucleotide sequences for point
@@ -113,20 +120,22 @@ Within each database directory there are the following files
 * `AMR_DNA-*.tab` - Tab-delimited file of nucleotide point-mutation information
 * `changes.txt` - A human-readable log listing the updates/changes with each
   release of the database
+* `changelogs/*.txt` Change logs from previous versions of ARMFinderPlus
 * `min_software_version.txt` - To enable software to detect compatible database
   this is the database format version
-* `taxgroup.tab` - For NCBI Pathogen Detection taxonomic group -> organism
+* `taxgroup.tsv` - For NCBI Pathogen Detection taxonomic group -> organism
   mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
 * `amr_targets.fa` - The set of targets with reduced sequence redundancy used
   for the Pathogen Detection guided assembler prcess (SAUTE). These are derived
   from 'core' genes plus stx only. 
-* `AMRProt-mutation.tab` - Tab-delimited file of protein point mutation
+* `AMRProt-mutation.tsv` - Tab-delimited file of protein point mutation
   information
-* `AMRProt-suppress` - Tab-delimited file of `-O/--organism` argument and
+* `AMRProt-suppress.tsv` - Tab-delimited file of `-O/--organism` argument and
   protein id to suppress
-* `AMRProt-susceptible.tab` - Tab-delimited file of proteins that are only
-  reported when forms are more divergent
+* `AMRProt-susceptible.tsv` - Tab-delimited file of proteins that are only
+  reported when forms are more divergent. This also includes POINT_DISRUPT genes that are associated with resistance when disrupted.
+* `mapgenelist.txt` - Tab-delimited file used to categorize gene symbols for the Element symbol filter in the MicroBIGG-E Map
 
 # File formats
 
@@ -299,32 +308,42 @@ Tab-delimited fields are as follows:
     and the name/symbol of the parent node would be returned by AMRFinderPlus).
 14. __db_version__: The database version of this entry. 
 
-## `AMRProt`
+## `AMRProt.fa`
 
 FASTA formatted file containing curated Protein sequences along with the name
 of the gene/allele that we have assigned them. This FASTA file has a custom
 formatted defline with additional metadata used by AMRFinderPlus to name
 elements. Protein sequences are terminated with a "\*" character for the stop
 codon. Fusion proteins have two FASTA entries, one describing the activity of
-each component. Point mutation references may also be present in mutant forms
-to aid in blast-based detection of frame-shifts and mutations within one
-amino-acid of the amino- or carboxy-terminals. 
+each component. 
+
+Point mutation references may also be present in mutant forms to aid in
+blast-based detection These will have the first field in the format:
+\<accession\>:\<position\>:\<mutation\> e.g.,
+`WP_004179093.1:129:pmrB_ALNQLV129del`. The following cases are when mutated
+references are included in AMRProt.fa:
+
+- have a frame shift, or
+- have a deletion with length >= 5 aa, or
+- have an insertion with length >= 5 aa, or
+- have a mutation at position <= 1 aa, or
+- have a mutation at position >= length - 1 aa.
+
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein GI (0 if GI does not exist).
-2. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field. E.g.: WP\_004179093.1:129:pmrB\_ALNQLV129del
-3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
-4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
-5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
-6. The parent\_node\_id if the protein is an allele, otherwise the same node\_id as
+1. Protein accession-version. Mutant point-mutation references indicate the position and name of the mutation with ':' separated values in this field (see above)
+2. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
+3. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
+4. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
+5. The parent\_node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
-7. Resistance mechanism type
-8. Reportability level (0 - do not report, 1 - plus, 2 - core)
-9. Subclass
-10. Class
-11. Protein name with ' ' replaced by '\_'
+6. Resistance mechanism type
+7. Reportability level (0 - do not report, 1 - plus, 2 - core)
+8. Subclass
+9. Class
+10. Protein name with ' ' replaced by '\_'
 
-## `AMR_CDS`
+## `AMR_CDS.fa`
 
 FASTA formatted file containing coding sequences for curated Protein sequences
 along with the name of the gene/allele that they code for. This FASTA file has
@@ -332,20 +351,21 @@ a custom formatted defline with additional metadata. Note that there is only
 one coding sequence included per protein in the database, and the coding
 sequence included here may not be a common one. This file is currently not used
 by AMRFinderPlus, but is included because it is often requested. Also note that
-these sequences include the stop codon.  Note that as in the `AMRProt` file
+these sequences include the stop codon.  Note that as in the `AMRProt.fa` file
 there are duplicated sequences (for fusion genes).
 
 Fields in the defline are separated by '|' characters and are as follows:
-1. Protein GI that this sequence codes for
-2. Protein accession
-3. DNA accession
-4. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
+1. Protein accession
+2. DNA accession
+3. Fusion gene part number (1 or 2 for a fusion gene, 1 if not a fusion gene)
 4. Total number of fusion parts (2 for a fusion gene, 1 if not a fusion gene)
 5. node\_id (see [fam.tab](#famtab)) or allele symbol for named alleles
 6. The parent node\_id if the protein is an allele, otherwise the same node\_id as
    in field 5
 7. Resistance mechanism type
 8. Protein name with ' ' replaced by '_'
+
+These fields are followed by a space then the source of the sequence in the format \<accession\>:\<start\>-\<stop\> (coords are 1-based inclusive e.g., AF461173.1:329-1288).
 
 ## `AMR.LIB`
 HMM library in HMMER3 ASCII text format. Each model in the AMR.LIB has a format similar to the HMMs of Pfam (see http://pfam.xfam.org ).
@@ -409,9 +429,9 @@ AMRFinderPlus hit (0 = do not report, 1 = 'plus' gene/family, 2 = AMRFinder
 Note that the only Blast rule cutoffs used by AMRFinderPlus are fields 7
 (Complete target identity) and 10 (Partial identity).
 
-## `AMRProt-mutation.tab`
+## `AMRProt-mutation.tsv`
 
-This contains point mutation information. The sequence of the reference allele is in AMRProt.
+This contains point mutation information. The sequence of the reference allele is in AMRProt.fa.
 
 Fields are separated by tab characters and columns are as follows:
 
@@ -421,31 +441,33 @@ Fields are separated by tab characters and columns are as follows:
    for this mutation. This may differ from the position listed in the mutation
    symbol where the reference sequence doesn't match the traditional numbering
    system.
-3. __mutation_symbol__: The "gene symbol" that will be printed when this
-   mutation is found
-4. __class__: The functional "class" for this mutation (see [[Class and
+3. __standard_mutation_symbol__: The "gene symbol" in our standardized format.
+   Format is <gene_symbol>_<ref_allele><pos><mutant_allele>.
+4. __reported_mutation_symbol__: The symbol that is reported when this mutation
+   is found. Usually the value is the same as in column 3
+5. __class__: The functional "class" for this mutation (see [[Class and
    subclass|Interpreting-results#class-and-subclass]]) for an explanation
-5. __subclass__: The functional "subclass" for this mutation (see [[Class and
+6. __subclass__: The functional "subclass" for this mutation (see [[Class and
    subclass|Interpreting-results#class-and-subclass]]) for an explanation
-6. __mutated_protein_name__: The contents of the "Sequence name" column when
+7. __mutated_protein_name__: The contents of the "Sequence name" column when
    this mutation is found
 
-## `AMR_DNA-<organism>`
+## `AMR_DNA-<organism>.fa`
 
 FASTA formatted file containing DNA reference sequences for the point mutations
 in non-protein-coding genes or regions. This FASTA file has a custom formatted
 defline with additional metadata. This includes the accession for the source of
 the sequence, some naming information, and is the first column in
-`AMR_DNA-<organism>.tab file`. Fields are separated by '@' symbols and are as
+`AMR_DNA-<organism>.tsv file`. Fields are separated by '@' symbols and are as
 follows. 
 
 1. The nucleotide accession that this sequence was derived from
 2. The name of the gene or promoter region for the point mutation, ' ' is replaced with '\_'
-3. A colon (:) separated field with the gene symbol for the gene and the location within the sequence pointed at by the accession in the first field. See the description below for the __accession_version@gene_name:start-stop__ field in `AMR_DNA-<organism>.tab` file.
+3. A colon (:) separated field with the gene symbol for the gene and the location within the sequence pointed at by the accession in the first field. See the description below for the __accession_version@gene_name:start-stop__ field in `AMR_DNA-<organism>.tsv` file.
 
-## `AMR_DNA-<organism>.tab`
+## `AMR_DNA-<organism>.tsv`
 
-This file contains DNA point-mutation information similar to `AMRProt-mutation.tab`
+This file contains DNA point-mutation information similar to `AMRProt-mutation.tsv`
 
 Fields other than the first are separated by tab characters and columns are as follows:
 
@@ -469,7 +491,7 @@ subclass|Interpreting-results#class-and-subclass]]) for an explanation
 6. __mutated_gene_name__: The contents of the "Sequence name" column when this
 mutation is found
 
-## `AMRProt-susceptible.tab`
+## `AMRProt-susceptible.tsv`
 
 This file lists proteins that are reported only when a protein in the query
 sequence aligns, but is more divergent than a cutoff. These proteins are only
@@ -479,7 +501,7 @@ variants
 1. __taxgroup__: `--organism` to report these genes
 2. __gene_symbol__: Gene symbol to report
 3. __accession_version__: Accession of the reference protein
-4. __resistance_cutoff__: Only report genes more divergent then this cutoff
+4. __resistance_cutoff__: Only report genes more divergent then this cutoff. A value of 0 indictes that this gene is used for POINT_DISRUPT functionality and will only be reported if there is a lesion. See [POINT_DISRUPT](https://github.com/evolarjun/amr/wiki/Methods#point_disrupt-point-mutations) for more details.
 5. __class__: The functional "class" for this gene when reported (see [[Class
    and subclass|Interpreting-results#class-and-subclass]] for an explanation)
 6. __subclass__: The functional "subclass" for this gene when reported (see
@@ -487,7 +509,7 @@ variants
    explanation)
 7. __resistance_protein_name__: Element name for this protein when reported
 
-## `AMRProt-suppress`
+## `AMRProt-suppress.tsv`
 
 This file lists organisms and genes to not report because for a given
 `--organism` because they do not provide additional information for that
@@ -498,7 +520,7 @@ organism)
 2. __protein_accession__: Accession of the reference protein
 3. __protein_gi__: gi of the reference protein
 
-## `taxgroup.tab`
+## `taxgroup.tsv`
 
 This file contains a mapping of "taxgroups" used by NCBI Pathogen Detection
 (see https://www.ncbi.nlm.nih.gov/pathogens) to `--organism` option values, and
@@ -510,6 +532,14 @@ Fields are separated by tab characters and columns are as follows:
 1. __taxgroup__: The "--organism" option value
 2. __gpipe_taxgroup__: The NCBI Pathogen Detection taxonomic group
 3. __number_of_nucl_ref_genes__: A count of the number of nucleotide references included for that taxgroup
+
+## `mapgenelist.txt`
+
+This file manually curated and is primarily intended for internal use to organize genes the interface for the [MicroBIGG-E Map](https://www.ncbi.nlm.nih.gov/pathogens/microbigge_map/) and its contents or format may change depending on the needs of that interface. It has three tab-delimited columns:
+
+1. __parent_symbol__: The symbol to print at the top level in the 2-level Element symbol filter list
+2. __child_symbol__: The symbol to print at the child-level in the 2-level Element symbol filter list
+3. __hierarchy_nodes__: A comma-delimited list of hierarchy nodes at the child-level
 
 # Database curation methods
 

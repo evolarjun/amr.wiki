@@ -14,7 +14,7 @@ Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/) for the
 naming hierarchy which includes the relationship between HMMs and gene
 sequences.
 
-Note that for AMRFinderPlus to identify mutational resistance (point mutations) the specific `--organism` option should be used. See the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option) for more information on how to use that.
+Note that for AMRFinderPlus to identify mutational resistance (point mutations) the specific `--organism` option should be used. The organism option is only used where we have organism specific curation, **see the [`--organism` option documentation](Running-AMRFinderPlus#--organism-option)** for more information on how to use that.
 
  | Organism                       | Acquired resistance | Mutational resistance | Virulence genes | Stress response genes | Notes         |
  | :----------------------------- | :-----------------: | :-------------------: | :-------------: | :-------------------: | :------------ |
@@ -24,7 +24,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Aeromonas sobria               | X                   |                       |                 |                       |
  | Aeromonas veronii              | X                   |                       |                 |                       |
  | Bacillus cereus                | X                   |                       | X               |                       |
- | Bordetella pertussis           |                     |                       |                 |                       |
+ | Bordetella pertussis           |                     | X                     |                 |                       | Point mutations are not fully curated |
  | Burkholderia cepacia complex   | X                   | X                     | X               |                       |
  | Burkholderia mallei            | X                   | X                     |                 |                       |
  | Burkholderia pseudomallei group| X                   | X                     | X               |                       |
@@ -47,6 +47,8 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Escherichia                    | X                   | X                     | X               | X                     |
  | Flavobacterium psychrophilum   | X                   |                       |                 |                       |
  | Francisella tularemia          |                     |                       |                 |                       |
+ | Haemophilus influenzae         | X                   | X                     |                 |                       |
+ | Helicobacter pylori            | X                   | X                     |                 |                       | Point mutations are not fully curated
  | Klebsiella aerogenes           | X                   | X                     |                 |                       |
  | Klebsiella oxytoca             | X                   | X                     | X               |                       |
  | Klebsiella penumoniae          | X                   | X                     | X               |                       |
@@ -67,6 +69,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Shewanella algae               | X                   |                       |                 |                       |
  | Shigella                       | X                   | X                     | X               | X                     |
  | Staphylococcus aureus          | X                   | X                     | X               | X                     |
+ | Staphylococcus epidermidis     | X                   |                       |                 |                       | Point mutations are not fully curated |
  | Staphylococcus pseudintermedius| X                   | X                     | X               |                       |
  | Streptococcus agalactiae       | X                   | X                     |                 |                       |
  | Streptococcus iniae            | X                   |                       |                 |                       |

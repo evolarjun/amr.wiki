@@ -1,7 +1,7 @@
 * [[Install with binary]]
 * [[Compile from source]]
 
-AMRFinderPlus supports installation to Linux and MacOS via bioconda
+AMRFinderPlus supports installation to Linux and MacOS via bioconda, though or the moment bioconda doesn't have an [osx-arm64 package for BLAST](https://anaconda.org/bioconda/blast). If you have an ARM Mac, you should be able to follow the instructions on [GitHub Issue 12](https://github.com/ncbi/amr/issues/161#issuecomment-2631592039) to install the prerequisites with homebrew instead and compile AMRFinderPlus from source.
 
 There are two steps.
 
