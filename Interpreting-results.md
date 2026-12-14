@@ -85,6 +85,15 @@ coverage > 90%. The percent identity cutoff is, by default, 90%, but may be
 higher or lower if it was manually curated. Manual curation of BLAST parameters
 usually occurrs for 'plus' genes where no HMM and cutoff have been curated. 
 
+### HMM
+
+HMM-only hits happen when the criteria for a BLAST hit is not met and an HMM
+match is above the curated cutoff for an HMM that has been created for that
+gene or gene family. These will usually be distant relatives of known gene
+families and may be candidates for a new gene family. Occasionally, partial
+proteins that have diverged enough from known database proteins to not
+meet the BLAST cutoffs will show up as HMM-only hits.
+
 ### PARTIALX, PARTIALP, PARTIAL_CONTIG_ENDX, and PARTIAL_CONTIG_ENDP
 
 Hits < 90% of the length of the database protein are called either "PARTIAL" if
@@ -109,14 +118,15 @@ These are genes that when translated from genomic sequence have a stop codon
 before the end of the database protein. These are less likely to be functional,
 and can only be assessed if the `-n <nucleotide_fasta>` option is used.
 
-### HMM
+### FRAMESHIFT
 
-HMM-only hits happen when the criteria for a BLAST hit is not met and an HMM
-match is above the curated cutoff for an HMM that has been created for that
-gene or gene family. These will usually be distant relatives of known gene
-families and may be candidates for a new gene family. Occasionally, partial
-proteins that have diverged enough from known database proteins to not
-meet the BLAST cutoffs will show up as HMM-only hits.
+As of version 4.2.22 AMRFinderPlus detects frame shift mutations in AMR,
+VIRULENCE, and STRESS genes, not just for POINT_DISRUPT. This is done by
+combining multiple blastx HSPs to a larger alignment. Note that % identities
+and % coverage are calcculated from the aligning region, so a frame-shifting
+insertion could report 100% identity and 100% coverage. There may be some
+changes in hit length and "Method" for genes detected by previous versions of
+AMRFinderPlus. 
 
 ### POINTX, POINTP, and POINTN
 
