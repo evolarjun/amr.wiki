@@ -83,7 +83,7 @@ contain the protein.
 "BLAST" hits are hits that are < 100% identical to a database protein, but at
 coverage > 90%. The percent identity cutoff is, by default, 90%, but may be
 higher or lower if it was manually curated. Manual curation of BLAST parameters
-usually occurrs for 'plus' genes where no HMM and cutoff have been curated. 
+usually occurs for 'plus' genes where no HMM and cutoff have been curated. 
 
 ### HMM
 
@@ -123,7 +123,7 @@ and can only be assessed if the `-n <nucleotide_fasta>` option is used.
 As of version 4.2.22 AMRFinderPlus detects frame shift mutations in AMR,
 VIRULENCE, and STRESS genes, not just for POINT_DISRUPT. This is done by
 combining multiple blastx HSPs to a larger alignment. Note that % identities
-and % coverage are calcculated from the aligning region, so a frame-shifting
+and % coverage are calculated from the aligning region, so a frame-shifting
 insertion could report 100% identity and 100% coverage. There may be some
 changes in hit length and "Method" for genes detected by previous versions of
 AMRFinderPlus. 
@@ -165,7 +165,7 @@ these mutations in the literature. See [Methods](Methods#point_disrupt-point-mut
 
 #### A note about subtype AMR-SUSCEPTIBLE and _Streptococcus pneumoniae_ and _Neisseria gonorrhoeae_
 
-This is used for Pencillin-resistant Streptococcus pneumoniae pbp alleles,
+This is used for Penicillin-resistant Streptococcus pneumoniae pbp alleles,
 which are defined as those alleles which are below a protein identity threshold
 to a set of pbp1a, pbp2b, or pbp2x reference alleles: the thresholds are 99%,
 99%, and 98% for pbp1a, pbp2b, and pbp2x respectively. The susceptible
@@ -197,7 +197,7 @@ specific type information is included here as follows:
 For eae (Intimin) genes the "Class" is INTIMIN, while the subclass contains the
 intimin type (ALPHA, BETA, EPSILON, GAMMA, IOTA, LAMBDA, or RHO).
 
-For stx (Siga toxin) genes the possibilities for "Class" and "Subclass" provide
+For stx (Shiga toxin) genes the possibilities for "Class" and "Subclass" provide
 typing information where possible. The two subunit genes (stxA and stxB) will have subclasses in lower case like 'stxB2a'. These may be less specific (e.g., 'stxA2') because some subunits can appear in multiple subclasses of stx. If the `-O Escherichia` option is used and StxTyper is run StxTyper is run and the subclass for the whole operon will be in all upper case. Only "COMPLETE" operons will be type to a subclass. See https://github.com/ncbi/stxtyper for more information.
 
 ## StxTyper output
@@ -208,7 +208,7 @@ The [Method column](#method-column-for-stxtyper) will contain the contents of th
 
 The "Closest reference accession" column will contain two accessions separated by a ',' where available; one accession for each of the protein references for the A and B subunits. These accessions are determined by StxTyper and may not match those identified by AMRFinderPlus because of differences in blast parameters, HMM searches, and source database accessions.
 
-The "% coverage of reference" and "% identity to reference" are left blank because StxTyper results are based on combining multiple independent translated blast hits. The % identity to the reference refers to the combined percent identity in amino acids of the alignable portion of the stxA and stxB subunits and is used in cutoffs by the StxTyping algorithm. See [StxTyper](https://github.com/ncbi/stxtyper) for more details.
+The "% coverage of reference" and "% identity to reference" are left blank because StxTyper results are based on combining multiple independent translated blast hits. The % identity to the reference refers to the combined percent identity in amino acids of the alignable portion of the stxA and stxB subunits and is used in cutoffs by the StxTyper algorithm. See [StxTyper](https://github.com/ncbi/stxtyper) for more details.
 
 ## Known Issues
 
@@ -227,7 +227,7 @@ elements of the fusion.  This behavior is subject to change.
 
 ### Frame shifted proteins
 
-AMRFinderPlus has no explicit detection of frame shifts in normal gene detection. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it. The POINT_DISRUPT functionality does detect frame shifts that putatively disrupt protein function in those genes, but that detection is not yet enabled on regular aquired AMR genes.
+AMRFinderPlus has no explicit detection of frame shifts in normal gene detection. Frame shift mutations in nucleotide inputs will usually result in genes detected with the "method" INTERNAL_STOP or PARTIAL, but that will depend on the nature of the frame shift and the sequence following it. The POINT_DISRUPT functionality does detect frame shifts that putatively disrupt protein function in those genes, but that detection is not yet enabled on regular acquired AMR genes.
 
 ### Input file formats
 
