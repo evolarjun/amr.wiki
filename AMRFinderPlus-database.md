@@ -45,7 +45,7 @@ The AMRFinderPlus database is publicly available at https://ftp.ncbi.nlm.nih.gov
  Files on the FTP site are in the structure:
 
     |- /AMRFinderPlus
-         |- data  # depricated
+         |- data  # deprecated
               |- latest
               |- YYYY-MM-DD.#
                    |- fam.tab
@@ -106,7 +106,7 @@ Within each database directory there are the following files
   arrangement of genes, families, and upstream nodes that our curators use to
   organize and relate the genes and HMMs in the Pathogen Detection Reference
   Gene Catalog and Pathogen Detection Reference HMM Catalog. This hierarchy
-  drives the gene idenfication and naming algorithm of AMRFinderPlus.
+  drives the gene identification and naming algorithm of AMRFinderPlus.
 * `fam.tsv` - Tab-delimited file used internally by AMRFinderPlus to define the
   hierarchical structure behind the AMRFinderPlus database.
 * `AMRProt.fa` - Curated AMR proteins in FASTA format with a custom formatted
@@ -127,7 +127,7 @@ Within each database directory there are the following files
   mapping (used with `--gpipe_org` option)
 * `version.txt` - The database version
 * `amr_targets.fa` - The set of targets with reduced sequence redundancy used
-  for the Pathogen Detection guided assembler prcess (SAUTE). These are derived
+  for the Pathogen Detection guided assembler process (SAUTE). These are derived
   from 'core' genes plus stx only. 
 * `AMRProt-mutation.tsv` - Tab-delimited file of protein point mutation
   information
@@ -192,7 +192,7 @@ Tab-delimited fields are as follows:
    particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the
    Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase
    activity, but it might or might not confer resistance to other beta-lactams;
-   "QUARTERNARY AMMONIUM" are quaternary ammonium compounds. In addition, stx
+   "QUATERNARY AMMONIUM" are quaternary ammonium compounds. In addition, stx
    subtypes (e.g., STX2E) and intimin subtypes (e.g., ALPHA) are defined for
    Shiga toxin proteins (class of STX1 or STX2) and intimins (class of INTIMIN)
    respectively. Where the phenotypic information is incomplete, contradictory,
@@ -253,7 +253,7 @@ Hierarchy](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/).  The
 Reference Gene Hierarchy is the arrangement of genes, families, and upstream
 nodes that our curators use to organize and relate the genes and HMMs in the
 Pathogen Detection Reference Gene Catalog, Pathogen Detection Reference HMM
-Catalog. This hierarchy drives the gene idenfication and naming algorithm of
+Catalog. This hierarchy drives the gene identification and naming algorithm of
 AMRFinderPlus.
 
 Tab-delimited fields are as follows:
@@ -268,7 +268,7 @@ Tab-delimited fields are as follows:
 4. __num_prots__: The number of proteins assigned to this node or below.
 5. __hmm_acc__: Accession for the HMM assigned to this node (if any)
 6. __prot_acc__: For allelic nodes the accession of the protein at that allele.
-   Multiple proteins can exist at nodes that are non-alleleic, and those can be
+   Multiple proteins can exist at nodes that are non-allelic, and those can be
    seen by going to that node in the ReferenceGeneCatalog.txt
 7. __scope__: The data subset to which this row belongs. It will either be
    'core' (highly curated, AMR-specific genes and point mutations) or 'plus'
@@ -290,7 +290,7 @@ Tab-delimited fields are as follows:
     particular meanings. Specifically, "CEPHALOSPORIN" is equivalent to the
     Lahey 2be definition; "CARBAPENEM" means the protein has carbapenemase
     activity, but it might or might not confer resistance to other
-    beta-lactams; "QUARTERNARY AMMONIUM" are quaternary ammonium compounds. In
+    beta-lactams; "QUATERNARY AMMONIUM" are quaternary ammonium compounds. In
     addition, stx subtypes (e.g., STX2E) and intimin subtypes (e.g., ALPHA) are
     defined for Shiga toxin proteins (class of STX1 or STX2) and intimins
     (class of INTIMIN) respectively. Where the phenotypic information is
@@ -406,7 +406,7 @@ Fields are separated by tab characters and columns are as follows:
 3. __Gene symbol__: The symbol to be reported for hits at this level
 4. __HMM identifier__: The internal identifier (NAME) used to identify the HMM
    (if any) that is used at this level in the hierarchy
-5. __HMM trusted cutoff 1__: Trusted cutoff for full_score (minmum match for
+5. __HMM trusted cutoff 1__: Trusted cutoff for full_score (minimum match for
    whole HMM, both cutoffs must be met for a hit)
 6. __HMM trusted cutoff 2__: Trusted cutoff for domain_score (minimum match for
    a region, both cutoffs must be met for a hit)
@@ -501,7 +501,7 @@ variants
 1. __taxgroup__: `--organism` to report these genes
 2. __gene_symbol__: Gene symbol to report
 3. __accession_version__: Accession of the reference protein
-4. __resistance_cutoff__: Only report genes more divergent then this cutoff. A value of 0 indictes that this gene is used for POINT_DISRUPT functionality and will only be reported if there is a lesion. See [POINT_DISRUPT](https://github.com/evolarjun/amr/wiki/Methods#point_disrupt-point-mutations) for more details.
+4. __resistance_cutoff__: Only report genes more divergent than this cutoff. A value of 0 indicates that this gene is used for POINT_DISRUPT functionality and will only be reported if there is a lesion. See [POINT_DISRUPT](https://github.com/evolarjun/amr/wiki/Methods#point_disrupt-point-mutations) for more details.
 5. __class__: The functional "class" for this gene when reported (see [[Class
    and subclass|Interpreting-results#class-and-subclass]] for an explanation)
 6. __subclass__: The functional "subclass" for this gene when reported (see
@@ -623,7 +623,7 @@ proteins identified far more difficult to read and understand.
 
 As part of the 'core' database, known resistance-associated point
 mutations are included for some organisms, but others remain
-not-covered. See [[--organism option docuemntation|Running-AMRFinderPlus#--organism-option]]
+not-covered. See [[--organism option documentation|Running-AMRFinderPlus#--organism-option]]
 for more which organism groups are covered. Files provided will not help much
 in finding sources of resistance in _Mycobacterium tuberculosis_, where nearly
 all the recent increase in antimicrobial resistance is attributable to

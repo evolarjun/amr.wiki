@@ -1,11 +1,11 @@
 ## Contents
 * [Use a bash loop to run on a number of files serially](#use-a-bash-loop-to-run-on-a-number-of-files-serially)
-* [Combine mutliple AMRFinderPlus output files](#combine-mutliple-amrfinderplus-output-files)
+* [Combine multiple AMRFinderPlus output files](#combine-multiple-amrfinderplus-output-files)
 * [Combine the above two tricks to run AMRFinderPlus on a series of files and combine the results](#combine-the-above-two-tricks-to-run-amrfinderplus-on-a-series-of-files-and-combine-the-results)
 * [Convert AMRFinderPlus output files to a presence/absence matrix](#convert-amrfinderplus-output-files-to-a-presenceabsence-matrix)
-* [Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specfic-typesubtypescopeclass-etc-using-awk)
+* [Filter AMRFinderPlus output for a specific type/subtype/scope/class, etc. using awk.](#filter-amrfinderplus-output-for-a-specific-typesubtypescopeclass-etc-using-awk)
 * [Considerations for HPC and maximizing throughput](#considerations-for-hpc-and-maximizing-throughput)
-* [Using Prokka or RAST GFF files with AMRFinderPlus (depricated)](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
+* [Using Prokka or RAST GFF files with AMRFinderPlus (deprecated)](#using-prokka-or-RAST-gff-files-with-amrfinderplus)
 
 ## Use a loop to run on a number of files serially
 
@@ -22,7 +22,7 @@ do
 done
 ```
 
-## Combine mutliple AMRFinderPlus output files
+## Combine multiple AMRFinderPlus output files
 
 When running AMRFinderPlus on many assemblies it is often useful to combine the output from many runs into one file with an additional column for an assembly identifier. There are a few ways to do this outlined in [issue 25](https://github.com/ncbi/amr/issues/25). 
 
@@ -64,7 +64,7 @@ Use the short perl script [amr2matrix.pl](amr2matrix.pl). E.g.:
       amrfinder -n assembly2.fa --name assembly2 > assembly2.amrfinder
       perl amr2matrix.pl *.amrfinder > matrix.tsv
 
-## Filter AMRFinderPlus output for a specfic type/subtype/scope/class, etc. using awk.
+## Filter AMRFinderPlus output for a specific type/subtype/scope/class, etc. using awk.
 
 There are, of course, many ways to do this. Ex:
 
@@ -103,9 +103,9 @@ AMRFinderPlus reads and writes some fairly large temporary files in `/tmp`, so i
 
 
 ## Using Prokka or RAST GFF files with AMRFinderPlus 
-__DEPRICATED, use the [`--annotation_format`](Running-AMRFinderPlus#the---annotation_format-format-option) option for these annotations__
+__DEPRECATED, use the [`--annotation_format`](Running-AMRFinderPlus#the---annotation_format-format-option) option for these annotations__
 
-As of version 3.10.38 AMRFinderPlus includes an `--annotation_format` option ([See documentation](Running-AMRFinderPlus#input-file-formats))to automatically parse the output of [Prokka](https://github.com/tseemann/prokka) and [RAST](https://rast.nmpdr.org/).  This section is maintained becuase it illustrates a way of making other annotation outputs compatible with AMRFinderPlus.
+As of version 3.10.38 AMRFinderPlus includes an `--annotation_format` option ([See documentation](Running-AMRFinderPlus#input-file-formats))to automatically parse the output of [Prokka](https://github.com/tseemann/prokka) and [RAST](https://rast.nmpdr.org/).  This section is maintained because it illustrates a way of making other annotation outputs compatible with AMRFinderPlus.
 
 Using GFF files output from [Prokka](https://github.com/tseemann/prokka) or [RAST](https://rast.nmpdr.org/) will not work by default because their formats are different from what AMRFinderPlus expects. Running the following perl one-liner will convert the Prokka/RAST output into a GFF file that AMRFinderPlus can read (replace <prokka_output.gff> with the GFF file you wish to use and <amrfinder.gff> with the name you wish to use for the AMRFinderPlus-compatible GFF file):
 

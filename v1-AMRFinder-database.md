@@ -29,14 +29,14 @@ Where [data/latest](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistan
 Within each database directory there are the following files
 
 * `fam.tab` - Tab-delimited file used internally by AMRFinder to define the hierarchical structure behind the AMRFinder database.
-* `AMRProt` - A FASTA file of curated AMR protiens with a custom formatted defline containing metadata used by AMRFinder for each sequence.
+* `AMRProt` - A FASTA file of curated AMR proteins with a custom formatted defline containing metadata used by AMRFinder for each sequence.
 * `AMR.LIB` - A file of curated AMR HMMs with trusted cutoffs
 * `changes.txt` - A human-readable log listing the updates/changes with each release of the database
 
 # File formats
 
 ## `AMRProt`
-FASTA formatted file containing curated AMR Protein sequences along with thename of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
+FASTA formatted file containing curated AMR Protein sequences along with the name of the gene/allele that we have assigned them. This FASTA file has a custom formatted defline with additional metadata to aid in gene naming. Fusion proteins have two FASTA entries, one describing the activity of each component.
 
 Fields in the defline are separated by '|' characters and are as follows:
 1. Protein GI
@@ -59,7 +59,7 @@ Some notes on how we use the descriptive fields in the AMR.LIB file:
 
 * `DESC`	The name applied to sequences hit by this HMM if no more specific HMM
 	or BLAST hit applies.  See the section on fam.tab for details about
-	the heirarchical structure behind some of our HMMs.
+	the hierarchical structure behind some of our HMMs.
 
 * `NAME`	Contains an internal node identifier that matches a FAM.id in the
 	fam.tab file below.
@@ -69,7 +69,7 @@ The `TC` field is the only one of the cutoffs used by and universally curated in
 
 ## `fam.tab`
 
-Tab-delimited file used internally by AMRFinder to define the heirarchical gene/protein family structure behind the AMRFinder database.
+Tab-delimited file used internally by AMRFinder to define the hierarchical gene/protein family structure behind the AMRFinder database.
 
 Fields are separated by tab characters and contain as follows:
 
@@ -81,7 +81,7 @@ another line describing the parent FAM.id. The root has an empty value.
 iii. **Gene symbol** - The gene symbol to be reported for hits at this level.
 
 iv. **HMM identifier** - The internal identifier (NAME) used to identify the HMM (if
-any) that is used at this level in the heirarchy.
+any) that is used at this level in the hierarchy.
 
 v. **HMM trusted cutoff 1** - Trusted cutoff for full_score
 
@@ -114,7 +114,7 @@ https://www.ncbi.nlm.nih.gov/pathogens/submit-beta-lactamase/
 
 ## Types of AMR proteins covered.
 
-This collection covers AMR resistance proteins only if they confer resistance in bacteria. Alleles for AMR proteins are included in the data set only if they are naturally-occurring. The antibiotic affected by the AMR protein does not need to be used clinically as an antibiotic in human patients.  Our collection includes proteins that contribute to resistance quaternary ammonium compounds (which are not antibiotics, strictly speaking) and to antibiotics whose use is restricted to agricultural or veterinary applications, e.q. olaquindox.  Source databases we drew from (e.g. CARD) contained a large number of intrinsic proteins that contribute weakly to resistance (loss-of-function mutants show increased susceptibility), and that may contribute more strongly after mutational events increase their expression. We avoided including such proteins in the release, for now, since flagging such proteins makes the reports on AMR proteins identified far more difficult to read and understand.
+This collection covers AMR resistance proteins only if they confer resistance in bacteria. Alleles for AMR proteins are included in the data set only if they are naturally-occurring. The antibiotic affected by the AMR protein does not need to be used clinically as an antibiotic in human patients.  Our collection includes proteins that contribute to resistance quaternary ammonium compounds (which are not antibiotics, strictly speaking) and to antibiotics whose use is restricted to agricultural or veterinary applications, e.g. olaquindox.  Source databases we drew from (e.g. CARD) contained a large number of intrinsic proteins that contribute weakly to resistance (loss-of-function mutants show increased susceptibility), and that may contribute more strongly after mutational events increase their expression. We avoided including such proteins in the release, for now, since flagging such proteins makes the reports on AMR proteins identified far more difficult to read and understand.
 
 At present, we provide no analysis of adaptive resistance, in which mutational processes rather than gene acquisition or intrinsic function are responsible of the resistance that may be observed. Thus, the files provided will not help much in finding sources of resistance in Mycobacterium tuberculosis, where nearly all the recent increase in antimicrobial resistance is attributable to mutational changes. We expect analysis of adaptive resistance to become a feature in future versions of AMRFinder.
 

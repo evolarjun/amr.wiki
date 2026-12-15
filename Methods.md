@@ -71,7 +71,7 @@ from the start codon in the reference rather than in the query sequence.
 ### POINT\_DISRUPT point mutations
 
 Mutations in some genes that are known to be associated with resistance when
-dirupted are detected by AMRFinderPlus and have the subtype POINT_DISRUPT. See
+disrupted are detected by AMRFinderPlus and have the subtype POINT_DISRUPT. See
 the Reference Gene Catalog for a [list of POINT\_DISRUPT
 genes](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#POINT_DISRUPT) and in
 what taxa they are searched for (add the "whitelisted taxa" column to see which

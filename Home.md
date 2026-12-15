@@ -27,7 +27,7 @@ new.
 
 ### Why use AMRFinderPlus?
 
-- blaKPC-2 is not the same as blaKPC-52. AMRFinderPlus answers the question "What is this gene?", not what it looks like it might be. Heirarchical database and parameters are designed to deliver accurate names and symbols. 
+- blaKPC-2 is not the same as blaKPC-52. AMRFinderPlus answers the question "What is this gene?", not what it looks like it might be. Hierarchical database and parameters are designed to deliver accurate names and symbols. 
 - Our database is lovingly curated by senior microbiologists with over 50 years of collective annotation experience. 
 - The "core" database is curated to relevant proteins, we don't include everything anyone ever said is an AMR gene. We remove genes from the core set (like mcr-9) when evidence accumulates that they are not AMR genes in the real world.
 - Results and names are based on _protein_ sequence, not _nucleotide_ sequence because function is dependent on protein sequence.

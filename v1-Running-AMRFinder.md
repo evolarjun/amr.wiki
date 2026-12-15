@@ -52,7 +52,7 @@ Fields:
 - Target Identifier - This is from the FASTA defline for the protein or DNA sequence
 - Contig id - (optional) Contig name
 - Start - (optional) 1-based coordinate of first nucleotide coding for protein in DNA sequence on contig
-- Stop - (optional) 1-based corrdinate of last nucleotide coding for protein in DNA sequence on contig
+- Stop - (optional) 1-based coordinate of last nucleotide coding for protein in DNA sequence on contig
 - Gene symbol - Gene or gene-family symbol for protein hit
 - Protein name - Full-text name for the protein
 - Method - Type of hit found by AMRFinder one of five options
@@ -66,7 +66,7 @@ Fields:
 - % Coverage of reference protein - % covered by blast hit (NA if HMM-only hit)
 - % Identity to reference protein - % amino-acid identity to reference protein (NA if HMM-only hit)
 - Alignment length - Length of BLAST alignment in amino-acids (NA if HMM-only hit)
-- Accession of closest protein - RefSeq accession for protin hit by BLAST (NA if HMM-only hit)
+- Accession of closest protein - RefSeq accession for protein hit by BLAST (NA if HMM-only hit)
 - Name of closest protein - Full name assigned to the AMRFinder database protein (NA if HMM-only hit)
 - HMM id - Accession for the HMM
 - HMM description - The family name associated with the HMM

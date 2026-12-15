@@ -51,7 +51,7 @@ Note that for AMRFinderPlus to identify mutational resistance (point mutations) 
  | Helicobacter pylori            | X                   | X                     |                 |                       | Point mutations are not fully curated
  | Klebsiella aerogenes           | X                   | X                     |                 |                       |
  | Klebsiella oxytoca             | X                   | X                     | X               |                       |
- | Klebsiella penumoniae          | X                   | X                     | X               |                       |
+ | Klebsiella pneumoniae          | X                   | X                     | X               |                       |
  | Kluyvera intermedia            | X                   |                       |                 |                       |
  | Legionella pneumophila         | X                   |                       |                 |                       |
  | Listeria monocytogenes         | X                   |                       |                 | X                     |
