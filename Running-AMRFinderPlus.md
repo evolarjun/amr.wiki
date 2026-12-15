@@ -218,6 +218,7 @@ For information on which organisms our curators have specifically worked on and 
 | Enterococcus_faecium            | X                 |                            | Use for _E. hirae_              |
 | Escherichia                     | X                 | X                          | Use for _Shigella_ and _Escherichia_, will also run StxTyper if `--nucleotide` and `--plus` are used. |
 | Haemophilus_influenzae          | X                 |                            |               |
+| Helicobacter_pylori             | X                 |                            | Curation of point mutations is not complete	                           |
 | Klebsiella_oxytoca              | X                 | X                          |   |
 | Klebsiella_pneumoniae           | X                 | X                          | Use for _K. pneumoniae_ species complex and _K. aerogenes_ |
 | Neisseria_gonorrhoeae           | X                 |                            |               |
@@ -226,7 +227,7 @@ For information on which organisms our curators have specifically worked on and 
 | Salmonella                      | X                 | X                          |               |
 | Serratia_marcescens             | X                 |                            |               |
 | Staphylococcus_aureus           | X                 |                            |               |
-| Staphylococcus_epidermidis.     | X                 |                            |               | 
+| Staphylococcus_epidermidis      | X                 |                            | Curation of point mutations is not complete	              | 
 | Staphylococcus_pseudintermedius | X                 | X                          |               |
 | Streptococcus_agalactiae        | X                 |                            |               |
 | Streptococcus_pneumoniae        | X                 |                            | Use for _S. pneumoniae_ and _S. mitis_              |
